@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo Black", "Arial Black", sans-serif;
+  /* kept as an alias so older markup still resolves */
+  --font-serif: "Archivo Black", "Arial Black", sans-serif;
+
+  --shadow-hard: 4px 4px 0 0 #111111;
+  --shadow-hard-sm: 3px 3px 0 0 #111111;
+  --shadow-hard-lg: 6px 6px 0 0 #111111;
+
+  --color-paper: #ffe56a;
+  --color-paper-deep: #ffd000;
+  --color-card: #ffffff;
+  --color-ink: #111111;
+  --color-muted: #242424;
+  --color-line: #111111;
+  --color-forest: #ff3b81;
+  --color-forest-deep: #111111;
+  --color-moss: #c8ff4d;
+  --color-sky: #7ad7ff;
+
+  --radius-sm: 0.35rem;
+  --radius-md: 0.45rem;
+  --radius-lg: 0.55rem;
+  --radius-xl: 0.65rem;
+  --radius-2xl: 0.75rem;
+  --radius-3xl: 0.85rem;
+}
+
+/* Scoop's structural vocabulary: one border weight, one shadow, everywhere. */
+@utility border-thick {
+  border-width: 3px;
+  border-style: solid;
+  border-color: var(--color-ink);
+}
+
+@utility border-b-thick {
+  border-bottom-width: 3px;
+  border-bottom-style: solid;
+  border-bottom-color: var(--color-ink);
+}
+
+@utility border-t-thick {
+  border-top-width: 3px;
+  border-top-style: solid;
+  border-top-color: var(--color-ink);
+}
+
+@utility border-r-thick {
+  border-right-width: 3px;
+  border-right-style: solid;
+  border-right-color: var(--color-ink);
+}
+
+/* A bordered block that sits up off the page. */
+@utility chunky {
+  border-width: 3px;
+  border-style: solid;
+  border-color: var(--color-ink);
+  box-shadow: var(--shadow-hard);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.45;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-forest);
+    color: var(--color-paper);
+  }
+}
+
+@layer components {
+  .press {
+    transition: transform 80ms ease, box-shadow 80ms ease, background-color 80ms ease;
+  }
+
+  .press:hover:not(:disabled) {
+    transform: translate(-2px, -2px);
+  }
+
+  .press:active:not(:disabled) {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 #111;
+  }
+
+  .field {
+    width: 100%;
+    border: 3px solid #111;
+    border-radius: 0.55rem;
+    background: #fff;
+    box-shadow: 4px 4px 0 #111;
+    padding: 0.7rem 0.9rem;
+    font-size: 1rem;
+    line-height: 1.4;
+    color: #111;
+  }
+
+  .field:focus {
+    outline: none;
+    background: #fffce4;
+  }
+
+  .slab {
+    border: 3px solid #111;
+    border-radius: 0.7rem;
+    background: #fff;
+    box-shadow: 6px 6px 0 #111;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    border: 3px solid #111;
+    border-radius: 0.5rem;
+    background: #fff;
+    padding: 0.2rem 0.8rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #111;
+    box-shadow: 3px 3px 0 #111;
+    text-align: left;
+  }
+
+  .chip-on {
+    background: #111;
+    color: #ffe56a;
+    box-shadow: 3px 3px 0 #ff3b81;
+  }
+
+  .tag {
+    display: inline-flex;
+    border: 2px solid #111;
+    border-radius: 0.35rem;
+    background: #c8ff4d;
+    padding: 0.15rem 0.45rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #111;
+  }
+
+  .dock {
+    padding-bottom: max(0.25rem, env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press:hover:not(:disabled),
+  .press:active:not(:disabled) {
+    transform: none;
+  }
+}

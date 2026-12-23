@@ -1,0 +1,289 @@
+import { useEffect } from "react";
+import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
+import type { ChatMessage, CommunityPost, ConnectionState, MeProfile, PostKind } from "@/lib/types";
+import type { AiExplanation } from "@/lib/types";
+
+export const SEED_ME: MeProfile = {
+  name: "Sanjay Kundu",
+  area: "Ballygunge",
+  bio: "Happy to trade a careful read, a walk, or an introduction. Still learning how to ask the neighbourhood for help out loud.",
+  skills: ["Writing", "Product thinking", "Neighbourhood walks"],
+  interests: ["Food", "Cities", "Books"],
+  services: ["Edit a paragraph", "Talk through a half-formed idea"],
+  resources: ["A quiet desk most afternoons"],
+  openToRequests: true,
+  showSkills: true,
+  showOffers: true,
+  visibleInSearch: true,
+  accountKind: "personal",
+  practice: "Neighbourhood product help",
+  hours: "Evenings and weekends",
+  acceptingClients: false,
+};
+
+export const SEED_CONNECTIONS: Record<string, ConnectionState> = {
+  "tara-fernandes": "connected",
+  "nisha-roy": "incoming",
+  "kabir-ahmed": "outgoing",
+};
+
+export const SEED_NOTES: Record<string, string> = {
+  "nisha-roy":
+    "Morning stretch by Triangular Park this week, if you want company. No experience needed.",
+  "kabir-ahmed": "Laptop charger cuts out if the cable moves. Can you look before Thursday?",
+};
+
+const SEED_THREADS: Record<string, ChatMessage[]> = {
+  "tara-fernandes": [
+    {
+      id: "tara-1",
+      from: "them",
+      text: "The reading circle is Sunday at the lake, if you want a low-key way in.",
+      at: 0,
+      label: "Yesterday",
+    },
+    {
+      id: "tara-2",
+      from: "me",
+      text: "I’ll come. Should I bring the Ray essay, or just listen?",
+      at: 0,
+      label: "Yesterday",
+    },
+    {
+      id: "tara-3",
+      from: "them",
+      text: "Just listen the first time. Bring fruit if you like.",
+      at: 0,
+      label: "Yesterday",
+    },
+  ],
+};
+
+const REPLIES = [
+  "I can do that. Want to meet somewhere public nearby?",
+  "Happy to help. Afternoons are easiest for me.",
+  "Send a little more detail and I’ll tell you if it’s a fit.",
+];
+
+type AiStatus = "idle" | "loading" | "done" | "error";
+
+type RelayState = {
+  hydrated: boolean;
+  me: MeProfile;
+  connections: Record<string, ConnectionState>;
+  notes: Record<string, string>;
+  threads: Record<string, ChatMessage[]>;
+  posts: CommunityPost[];
+  aiByQuery: Record<string, AiExplanation>;
+  aiStatus: Record<string, AiStatus>;
+  aiError: Record<string, string>;
+  setHydrated: (value: boolean) => void;
+  updateMe: (patch: Partial<MeProfile>) => void;
+  requestConnection: (id: string, note?: string) => void;
+  acceptConnection: (id: string) => void;
+  declineConnection: (id: string) => void;
+  sendMessage: (personId: string, text: string) => void;
+  addPost: (input: { kind: PostKind; title: string; body: string }) => void;
+  setAiStatus: (key: string, status: AiStatus, error?: string) => void;
+  saveAi: (key: string, explanation: AiExplanation) => void;
+  resetDemo: () => void;
+  startChat: (id: string) => void;
+  pendingCompose: boolean;
+  requestCompose: () => void;
+  takeCompose: () => void;
+};
+
+const seedSlice = {
+  me: SEED_ME,
+  connections: SEED_CONNECTIONS,
+  notes: SEED_NOTES,
+  threads: SEED_THREADS,
+  posts: [] as CommunityPost[],
+  aiByQuery: {} as Record<string, AiExplanation>,
+};
+
+export const useRelay = create<RelayState>()(
+  persist(
+    (set, get) => ({
+      hydrated: false,
+      ...seedSlice,
+      aiStatus: {},
+      aiError: {},
+      pendingCompose: false,
+      setHydrated: (value) => set({ hydrated: value }),
+      updateMe: (patch) => set({ me: { ...get().me, ...patch } }),
+      requestConnection: (id, note) => {
+        const current = get().connections[id];
+        if (current === "connected" || current === "outgoing") return;
+        if (current === "incoming") {
+          get().acceptConnection(id);
+          return;
+        }
+        set({
+          connections: { ...get().connections, [id]: "outgoing" },
+          notes: note?.trim()
+            ? { ...get().notes, [id]: note.trim() }
+            : get().notes,
+        });
+      },
+      acceptConnection: (id) => {
+        const note = get().notes[id];
+        const threads = { ...get().threads };
+        if (!threads[id]) {
+          threads[id] = note
+            ? [
+                {
+                  id: `${id}-note`,
+                  from: "them",
+                  text: note,
+                  at: Date.now(),
+                  label: "Just now",
+                },
+              ]
+            : [];
+        }
+        set({
+          connections: { ...get().connections, [id]: "connected" },
+          threads,
+        });
+      },
+      startChat: (id) => {
+        if (get().connections[id] !== "connected") get().acceptConnection(id);
+      },
+      requestCompose: () => set({ pendingCompose: true }),
+      takeCompose: () => set({ pendingCompose: false }),
+      declineConnection: (id) => {
+        const connections = { ...get().connections };
+        const notes = { ...get().notes };
+        delete connections[id];
+        delete notes[id];
+        set({ connections, notes });
+      },
+      sendMessage: (personId, text) => {
+        const trimmed = text.trim();
+        if (!trimmed) return;
+        if (get().connections[personId] !== "connected") return;
+        const mine: ChatMessage = {
+          id: crypto.randomUUID(),
+          from: "me",
+          text: trimmed,
+          at: Date.now(),
+        };
+        const existing = get().threads[personId] ?? [];
+        set({ threads: { ...get().threads, [personId]: [...existing, mine] } });
+        const reply = REPLIES[existing.length % REPLIES.length] ?? REPLIES[0];
+        window.setTimeout(() => {
+          const current = get().threads[personId] ?? [];
+          if (current.some((message) => message.id === `${mine.id}-reply`)) return;
+          const them: ChatMessage = {
+            id: `${mine.id}-reply`,
+            from: "them",
+            text: reply ?? "Thanks — I’ll reply properly when I can.",
+            at: Date.now(),
+          };
+          set({ threads: { ...get().threads, [personId]: [...(get().threads[personId] ?? []), them] } });
+        }, 700);
+      },
+      addPost: ({ kind, title, body }) => {
+        const post: CommunityPost = {
+          id: crypto.randomUUID(),
+          kind,
+          title: title.trim(),
+          body: body.trim(),
+          authorId: "me",
+          area: get().me.area.trim() || "Nearby",
+          when: "Today",
+        };
+        if (!post.title || !post.body) return;
+        set({ posts: [post, ...get().posts] });
+      },
+      setAiStatus: (key, status, error) =>
+        set({
+          aiStatus: { ...get().aiStatus, [key]: status },
+          aiError: error
+            ? { ...get().aiError, [key]: error }
+            : get().aiError,
+        }),
+      saveAi: (key, explanation) => {
+        const next = { ...get().aiByQuery, [key]: explanation };
+        const keys = Object.keys(next);
+        while (keys.length > 8) {
+          const oldest = keys.shift();
+          if (oldest) delete next[oldest];
+        }
+        set({
+          aiByQuery: next,
+          aiStatus: { ...get().aiStatus, [key]: "done" },
+        });
+      },
+      resetDemo: () =>
+        set({
+          ...seedSlice,
+          me: { ...SEED_ME, skills: [...SEED_ME.skills], interests: [...SEED_ME.interests], services: [...SEED_ME.services], resources: [...SEED_ME.resources] },
+          connections: { ...SEED_CONNECTIONS },
+          notes: { ...SEED_NOTES },
+          threads: {
+            "tara-fernandes": SEED_THREADS["tara-fernandes"].map((message) => ({ ...message })),
+          },
+          posts: [],
+          aiByQuery: {},
+          aiStatus: {},
+          aiError: {},
+          hydrated: true,
+        }),
+    }),
+    {
+      name: "relay-demo-v1",
+      skipHydration: true,
+      storage: createJSONStorage(() => localStorage),
+      partialize: (state) => ({
+        me: state.me,
+        connections: state.connections,
+        notes: state.notes,
+        threads: state.threads,
+        posts: state.posts,
+        aiByQuery: state.aiByQuery,
+      }),
+      merge: (persisted, current) => {
+        const stored = (persisted ?? {}) as Partial<RelayState>;
+        const base = current as RelayState;
+        const me = { ...SEED_ME, ...(stored.me ?? {}) };
+        me.skills = Array.isArray(me.skills) ? me.skills : [...SEED_ME.skills];
+        me.interests = Array.isArray(me.interests) ? me.interests : [...SEED_ME.interests];
+        me.services = Array.isArray(me.services) ? me.services : [...SEED_ME.services];
+        me.resources = Array.isArray(me.resources) ? me.resources : [...SEED_ME.resources];
+        me.accountKind = me.accountKind === "professional" ? "professional" : "personal";
+        me.practice = typeof me.practice === "string" ? me.practice : SEED_ME.practice;
+        me.hours = typeof me.hours === "string" ? me.hours : SEED_ME.hours;
+        me.acceptingClients = Boolean(me.acceptingClients);
+        return {
+          ...base,
+          ...stored,
+          me,
+          hydrated: true,
+        };
+      },
+    },
+  ),
+);
+
+let hydrateStarted = false;
+
+export function useHydrateRelay() {
+  useEffect(() => {
+    if (hydrateStarted) return;
+    hydrateStarted = true;
+    const finish = () => useRelay.getState().setHydrated(true);
+    const pending = useRelay.persist.rehydrate();
+    if (pending && typeof (pending as Promise<unknown>).then === "function") {
+      void (pending as Promise<unknown>).then(finish, finish);
+    } else {
+      finish();
+    }
+  }, []);
+}
+
+export function normQuery(query: string): string {
+  return query.trim().toLowerCase().replace(/\s+/g, " ");
+}
