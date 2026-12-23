@@ -1,7 +1,8 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { CtaBand, PublicShell } from "@/components/public-shell";
 import { EXAMPLE_NEEDS, SearchComposer } from "@/components/search-composer";
-import { openMatch } from "@/lib/run-search";
+import { rankNeighbours, type RankedNeighbour } from "@/lib/match";
 
 export const Route = createFileRoute("/")({ component: Landing });
 
@@ -12,7 +13,17 @@ const JOBS = [
 ];
 
 function Landing() {
-  const navigate = useNavigate();
+  // The demo stays on this page: the landing never sends you into the app.
+  const [query, setQuery] = useState("");
+  const [results, setResults] = useState<RankedNeighbour[] | null>(null);
+
+  function runDemo(next: string) {
+    const trimmed = next.trim();
+    if (trimmed.length < 2) return;
+    setQuery(trimmed);
+    setResults(rankNeighbours(trimmed).slice(0, 3));
+  }
+
   return (
     <PublicShell>
 
@@ -25,26 +36,56 @@ function Landing() {
             <h1 className="mt-4 max-w-xl text-5xl md:text-7xl">The useful person is already nearby.</h1>
             <p className="mt-5 max-w-md text-lg font-medium">Describe a need. Relay introduces someone close who can help.</p>
             <div className="mt-8">
-              <SearchComposer ask={false} />
+              <SearchComposer ask={false} onSearch={runDemo} />
             </div>
             <div className="mt-3 flex flex-wrap gap-2">
               {EXAMPLE_NEEDS.map((example) => (
-                <button key={example} type="button" className="chip press" onClick={() => openMatch(example, navigate, false)}>
+                <button key={example} type="button" className="chip press" onClick={() => runDemo(example)}>
                   {example}
                 </button>
               ))}
             </div>
           </div>
-          <aside className="slab rotate-0 p-4 md:mt-8">
+          <aside className="slab rotate-0 p-4 md:mt-8" aria-live="polite">
             <p className="border-thick bg-moss px-2 py-1 text-xs font-bold uppercase">Live demo</p>
-            <p className="mt-4 font-display text-3xl leading-none">Try it on this page.</p>
-            <ul className="mt-4 grid gap-2 text-sm font-bold">
-              {["Tailors", "Cooks", "Repairs", "Tutors", "Advice", "Shared tools"].map((item) => (
-                <li key={item} className="border-thick bg-paper px-3 py-2">
-                  {item}
-                </li>
-              ))}
-            </ul>
+            <p className="mt-4 font-display text-3xl leading-none">
+              {results ? "Who could help" : "Try it on this page."}
+            </p>
+
+            {results === null ? (
+              <ul className="mt-4 grid gap-2 text-sm font-bold">
+                {["Tailors", "Cooks", "Repairs", "Tutors", "Advice", "Shared tools"].map((item) => (
+                  <li key={item} className="border-thick bg-paper px-3 py-2">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            ) : results.length === 0 ? (
+              <p className="mt-4 border-thick bg-paper px-3 py-3 text-sm font-bold">
+                Nobody lists that yet. Try “torn sleeve”, “block dinner” or “laptop”.
+              </p>
+            ) : (
+              <>
+                <p className="mt-3 text-xs font-bold uppercase">{query}</p>
+                <ul className="mt-2 grid gap-2">
+                  {results.map((item) => (
+                    <li key={item.person.id} className="border-thick bg-paper px-3 py-2">
+                      <p className="font-display text-lg leading-tight">{item.person.name}</p>
+                      <p className="text-xs font-bold">
+                        {item.person.role} · {item.person.walkMins} min walk
+                      </p>
+                      <p className="mt-1 text-xs font-medium">{item.why}</p>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  to="/discover"
+                  className="mt-4 inline-flex min-h-10 items-center border-thick bg-card px-3 text-sm font-bold shadow-hard-sm"
+                >
+                  Open Relay to ask them
+                </Link>
+              </>
+            )}
           </aside>
         </section>
 

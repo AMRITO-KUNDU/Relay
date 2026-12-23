@@ -13,10 +13,13 @@ export const EXAMPLE_NEEDS = [
 export function SearchComposer({
   initial = "",
   ask = true,
+  onSearch,
 }: {
   initial?: string;
   ask?: boolean;
   compact?: boolean;
+  /** When given, the page keeps the query — used by the landing demo. */
+  onSearch?: (query: string) => void;
 }) {
   const navigate = useNavigate();
   const [value, setValue] = useState(initial);
@@ -29,6 +32,10 @@ export function SearchComposer({
     <form
       onSubmit={(event) => {
         event.preventDefault();
+        if (onSearch) {
+          onSearch(value);
+          return;
+        }
         openMatch(value, navigate, ask);
       }}
     >
