@@ -40,10 +40,10 @@ export function AppShell({ children, fill = false }: { children: ReactNode; fill
                 key={item.to}
                 to={item.to}
                 className={cn(
-                  "chunky flex min-h-11 items-center gap-3 border-thick px-3 text-sm font-bold",
+                  "flex min-h-11 items-center gap-3 border-thick px-3 text-sm font-bold",
                   active
                     ? "border-ink bg-moss text-ink shadow-hard-sm"
-                    : "border-transparent hover:border-ink hover:bg-paper",
+                    : "border-transparent hover:border-ink hover:bg-card",
                 )}
               >
                 <Icon className="size-4" aria-hidden="true" />

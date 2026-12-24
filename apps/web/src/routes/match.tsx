@@ -82,7 +82,7 @@ function MatchPage() {
         </div>
       ) : (
         <>
-          <h1 className="mt-6 max-w-3xl text-4xl md:text-5xl">{q}</h1>
+          <h1 className="mt-6 max-w-3xl text-4xl md:text-5xl">“{q.charAt(0).toUpperCase() + q.slice(1)}”</h1>
 
           <div className="mt-5 flex flex-wrap gap-2">
             <FilterChip pressed={closer} onClick={() => setCloser((value) => !value)}>
@@ -119,12 +119,12 @@ function MatchPage() {
           ) : (
             <ul className="mt-6 grid gap-3">
               {visible.map((item) => (
-                <li key={item.person.id} className="slab flex items-center gap-3 p-3">
+                <li key={item.person.id} className="slab flex flex-wrap items-center gap-3 p-3 md:flex-nowrap">
                   <Link
                     to="/person/$personId"
                     params={{ personId: item.person.id }}
                     search={{ q }}
-                    className="flex min-w-0 flex-1 items-center gap-3"
+                    className="flex min-w-0 flex-1 basis-full items-center gap-3 md:basis-auto"
                   >
                     <Monogram name={item.person.name} id={item.person.id} />
                     <span className="min-w-0">
@@ -135,7 +135,7 @@ function MatchPage() {
                       <span className="mt-1 block line-clamp-2 text-sm">{item.why}</span>
                     </span>
                   </Link>
-                  <div className="flex shrink-0 flex-col gap-2">
+                  <div className="flex w-full shrink-0 gap-2 md:w-auto md:flex-col">
                     <CallButton personId={item.person.id} />
                     <ChatButton personId={item.person.id} />
                   </div>

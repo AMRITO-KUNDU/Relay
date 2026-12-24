@@ -106,7 +106,9 @@ function CrewPage() {
                       <p className="text-sm text-muted">
                         {member.person.role} · {member.person.walkMins} min · {member.person.area}
                       </p>
-                      <p className="mt-3 text-sm leading-relaxed">{member.part}</p>
+                      {member.part && !member.part.startsWith(member.facet) ? (
+                        <p className="mt-3 text-sm leading-relaxed">{member.part}</p>
+                      ) : null}
                     </div>
                   </div>
                   <div className="mt-4 flex flex-wrap gap-2">
