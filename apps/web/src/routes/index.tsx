@@ -47,15 +47,15 @@ function Landing() {
             </div>
           </div>
           <aside className="slab rotate-0 p-4 md:mt-8" aria-live="polite">
-            <p className="border-thick bg-moss px-2 py-1 text-xs font-bold uppercase">Live demo</p>
+            <p className="inline-block border-thick rounded-full bg-moss px-3 py-1 text-xs font-bold uppercase shadow-hard-sm">Live demo</p>
             <p className="mt-4 font-display text-3xl leading-none">
               {results ? "Who could help" : "Try it on this page."}
             </p>
 
             {results === null ? (
-              <ul className="mt-4 grid gap-2 text-sm font-bold">
+              <ul className="mt-4 flex flex-wrap gap-2 text-sm font-bold">
                 {["Tailors", "Cooks", "Repairs", "Tutors", "Advice", "Shared tools"].map((item) => (
-                  <li key={item} className="border-thick bg-paper px-3 py-2">
+                  <li key={item} className="border-thick rounded-full bg-card px-4 py-2 shadow-hard-sm">
                     {item}
                   </li>
                 ))}

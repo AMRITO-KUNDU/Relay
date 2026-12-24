@@ -3,11 +3,11 @@ import type { ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
 const buttonStyles = cva(
-  "press inline-flex min-h-11 items-center justify-center gap-2 rounded-md border-thick px-5 text-sm font-bold shadow-hard disabled:opacity-50",
+  "press inline-flex min-h-11 items-center justify-center gap-2 rounded-[12px] border-thick px-5 text-sm font-bold shadow-hard disabled:opacity-50",
   {
     variants: {
       tone: {
-        solid: "bg-forest text-paper",
+        solid: "bg-moss text-ink",
         quiet: "bg-moss text-ink",
         ghost: "bg-card text-ink shadow-none",
         line: "bg-card text-ink",

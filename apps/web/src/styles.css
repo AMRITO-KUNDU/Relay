@@ -2,31 +2,33 @@
 
 @theme {
   --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Archivo Black", "Arial Black", sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   /* kept as an alias so older markup still resolves */
-  --font-serif: "Archivo Black", "Arial Black", sans-serif;
+  --font-serif: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
 
   --shadow-hard: 4px 4px 0 0 #111111;
   --shadow-hard-sm: 3px 3px 0 0 #111111;
   --shadow-hard-lg: 6px 6px 0 0 #111111;
 
-  --color-paper: #ffe56a;
-  --color-paper-deep: #ffd000;
+  --color-paper: #faf6f0;
+  --color-paper-deep: #ffd700;
   --color-card: #ffffff;
   --color-ink: #111111;
-  --color-muted: #242424;
+  --color-muted: #3a3a3a;
   --color-line: #111111;
-  --color-forest: #ff3b81;
+  /* Scoop's accents: grape for text and primary, yolk for actions, cyan for bands */
+  --color-forest: #7b2fff;
   --color-forest-deep: #111111;
-  --color-moss: #c8ff4d;
-  --color-sky: #7ad7ff;
+  --color-moss: #ffd700;
+  --color-sky: #00d4ff;
+  --color-hot: #ff3b81;
 
-  --radius-sm: 0.35rem;
-  --radius-md: 0.45rem;
-  --radius-lg: 0.55rem;
-  --radius-xl: 0.65rem;
-  --radius-2xl: 0.75rem;
-  --radius-3xl: 0.85rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.1rem;
+  --radius-2xl: 1.375rem;
+  --radius-3xl: 1.5rem;
 }
 
 /* Scoop's structural vocabulary: one border weight, one shadow, everywhere. */
@@ -77,11 +79,20 @@
   }
 
   h1,
-  h2,
-  h3 {
-    font-family: var(--font-serif);
-    letter-spacing: -0.03em;
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.035em;
     line-height: 0.95;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
     text-wrap: balance;
   }
 
@@ -101,7 +112,7 @@
 
   ::selection {
     background: var(--color-forest);
-    color: var(--color-paper);
+    color: #fff;
   }
 }
 
@@ -122,9 +133,8 @@
   .field {
     width: 100%;
     border: 3px solid #111;
-    border-radius: 0.55rem;
+    border-radius: 10px;
     background: #fff;
-    box-shadow: 4px 4px 0 #111;
     padding: 0.7rem 0.9rem;
     font-size: 1rem;
     line-height: 1.4;
@@ -133,14 +143,14 @@
 
   .field:focus {
     outline: none;
-    background: #fffce4;
+    box-shadow: 0 0 0 3px #ffd700;
   }
 
   .slab {
     border: 3px solid #111;
-    border-radius: 0.7rem;
+    border-radius: 22px;
     background: #fff;
-    box-shadow: 6px 6px 0 #111;
+    box-shadow: 3px 3px 0 #111;
   }
 
   .chip {
@@ -148,7 +158,7 @@
     align-items: center;
     min-height: 2.75rem;
     border: 3px solid #111;
-    border-radius: 0.5rem;
+    border-radius: 999px;
     background: #fff;
     padding: 0.2rem 0.8rem;
     font-size: 0.875rem;
@@ -159,17 +169,17 @@
   }
 
   .chip-on {
-    background: #111;
-    color: #ffe56a;
-    box-shadow: 3px 3px 0 #ff3b81;
+    background: #ffd700;
+    color: #111;
+    box-shadow: 3px 3px 0 #111;
   }
 
   .tag {
     display: inline-flex;
     border: 2px solid #111;
-    border-radius: 0.35rem;
-    background: #c8ff4d;
-    padding: 0.15rem 0.45rem;
+    border-radius: 999px;
+    background: #ffd700;
+    padding: 0.15rem 0.6rem;
     font-size: 0.75rem;
     font-weight: 700;
     color: #111;

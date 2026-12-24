@@ -68,7 +68,7 @@ export function AppShell({ children, fill = false }: { children: ReactNode; fill
       </aside>
 
       <div className={fill ? "flex min-h-0 flex-1 flex-col md:pl-60" : "md:pl-60"}>
-        <header className="sticky top-0 z-10 flex shrink-0 items-center border-b-thick border-ink bg-card px-4 py-3 md:hidden">
+        <header className="sticky top-0 z-10 flex shrink-0 items-center border-b-thick border-ink bg-paper/95 px-4 py-3 md:hidden">
           <Link to="/discover" aria-label="Relay home">
             <Wordmark compact />
           </Link>
