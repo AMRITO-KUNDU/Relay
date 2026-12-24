@@ -8,9 +8,15 @@ import { Wordmark } from "@/components/logo";
  * Deliberately separate from the app shell — a marketing page has a header, a
  * footer and a call to action, not a sidebar and a dock.
  */
-const FOOTER_LINKS = [
+const FOOTER_PRODUCT = [
   { to: "/discover" as const, label: "Discover" },
   { to: "/community" as const, label: "Community" },
+  { to: "/" as const, label: "How it works", hash: "how" },
+];
+
+const FOOTER_LEGAL = [
+  { to: "/privacy" as const, label: "Privacy policy" },
+  { to: "/terms" as const, label: "Terms of use" },
 ];
 
 function SiteHeader() {
@@ -42,17 +48,41 @@ function SiteHeader() {
 function SiteFooter() {
   return (
     <footer className="border-t-thick border-ink bg-paper">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between">
-        <p className="font-display text-sm font-black uppercase tracking-tight">
-          The useful person is already nearby.
-        </p>
-        <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Footer">
-          {FOOTER_LINKS.map((item) => (
-            <Link key={item.to} to={item.to} className="text-sm font-bold underline underline-offset-4">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-[1.4fr_1fr_1fr] md:px-8">
+        <div>
+          <Wordmark />
+          <p className="mt-3 max-w-xs text-sm font-bold uppercase">The useful person is already nearby.</p>
+        </div>
+
+        <nav aria-label="Product" className="grid h-max gap-2">
+          <p className="text-xs font-bold uppercase">Product</p>
+          {FOOTER_PRODUCT.map((item) => (
+            <Link
+              key={item.label}
+              to={item.to}
+              hash={"hash" in item ? item.hash : undefined}
+              className="text-sm font-bold underline underline-offset-4 hover:text-forest"
+            >
               {item.label}
             </Link>
           ))}
         </nav>
+
+        <nav aria-label="Legal" className="grid h-max gap-2">
+          <p className="text-xs font-bold uppercase">Legal</p>
+          {FOOTER_LEGAL.map((item) => (
+            <Link key={item.to} to={item.to} className="text-sm font-bold underline underline-offset-4 hover:text-forest">
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+      </div>
+
+      <div className="border-t-thick border-ink">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4 text-xs font-bold uppercase sm:flex-row sm:items-center sm:justify-between md:px-8">
+          <p>© 2026 Relay · a client-side demo</p>
+          <p>Made in Kolkata</p>
+        </div>
       </div>
     </footer>
   );

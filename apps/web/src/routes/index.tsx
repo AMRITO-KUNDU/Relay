@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { CtaBand, PublicShell } from "@/components/public-shell";
 import { EXAMPLE_NEEDS, SearchComposer } from "@/components/search-composer";
 import { rankNeighbours, type RankedNeighbour } from "@/lib/match";
+import { POST_KIND_LABEL } from "@/lib/community";
 
 export const Route = createFileRoute("/")({ component: Landing });
 
@@ -101,6 +102,46 @@ function Landing() {
           </ol>
         </section>
 
+
+        <section className="border-y-[3px] border-ink bg-sky">
+          <div className="mx-auto w-full max-w-6xl px-4 py-14 md:px-8">
+            <h2 className="max-w-3xl text-4xl md:text-6xl">Your neighbourhood stays yours.</h2>
+            <ul className="mt-8 grid gap-4 md:grid-cols-3">
+              {[
+                ["No account", "There is nothing to sign up for. Open the page and describe what you need."],
+                ["Stays on your device", "Your profile, connections and messages live in this browser and are never sent to us."],
+                ["Yours to wipe", "Reset demo clears everything back to the seeded example data in one tap."],
+              ].map(([title, body]) => (
+                <li key={title} className="border-thick rounded-[22px] bg-card p-5 shadow-hard">
+                  <h3 className="text-2xl">{title}</h3>
+                  <p className="mt-2 text-sm font-medium">{body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="mx-auto w-full max-w-6xl px-4 py-14 md:px-8">
+          <h2 className="max-w-3xl text-4xl md:text-6xl">One sentence in. Four kinds of help out.</h2>
+          <p className="mt-4 max-w-2xl text-base font-medium">
+            Every note on the community board is one of four things. Relay reads the sentence and tells you which.
+          </p>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              ["request", "A neighbour needs something done.", "bg-moss"],
+              ["offer", "Someone has a skill, a tool or time to spare.", "bg-sky"],
+              ["activity", "A walk, a class, a game — something to join.", "bg-forest text-paper"],
+              ["collab", "Two or more people making something together.", "bg-card"],
+            ].map(([kind, body, tone]) => (
+              <li key={kind} className="slab p-5">
+                <p className={`inline-block border-thick rounded-full px-3 py-1 text-xs font-bold uppercase shadow-hard-sm ${tone}`}>
+                  {POST_KIND_LABEL[kind as keyof typeof POST_KIND_LABEL]}
+                </p>
+                <p className="mt-4 text-sm font-medium">{body}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
         <section id="how" className="mx-auto w-full max-w-6xl px-4 py-14 md:px-8">
           <h2 className="text-5xl">How it works</h2>
           <ol className="mt-8 grid gap-4 md:grid-cols-3">
@@ -118,6 +159,27 @@ function Landing() {
           </ol>
         </section>
 
+
+        <section id="faq" className="mx-auto w-full max-w-6xl px-4 py-14 md:px-8">
+          <h2 className="text-4xl md:text-6xl">Questions people ask.</h2>
+          <div className="mt-8 grid gap-3">
+            {[
+              ["Do I need an account?", "No. Relay is a demo that runs entirely in your browser — there is no sign-up, no login and no server holding your data."],
+              ["How are neighbours ranked?", "By what the sentence is asking for: their skills, what they have on hand, and how far away they are. Each match comes with a reason so you can judge it yourself."],
+              ["What if nobody fits?", "Say it a different way, or ask for a smaller piece of the job. If the board has a note that is close, you can always open it and reply there."],
+              ["Can I undo a connection?", "Yes. A request you sent can be withdrawn from the person’s page, and Reset demo on your profile puts everything back to the seeded data."],
+              ["What happens to my data?", "It stays in this browser. Nothing is sent to us. The one exception is the optional “Ask Relay to explain” button, which sends your sentence and the shortlist to xAI — see the privacy policy."],
+            ].map(([q, a]) => (
+              <details key={q} className="slab group p-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-xl font-bold">
+                  {q}
+                  <span className="border-thick rounded-full px-2 text-lg leading-8 group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-3 max-w-3xl text-sm font-medium leading-relaxed">{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
         <section className="border-t-thick bg-ink text-paper">
           <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-6 px-4 py-14 md:flex-row md:items-end md:justify-between md:px-8">
             <h2 className="max-w-xl text-4xl md:text-6xl">One problem can take more than one person.</h2>
