@@ -8,15 +8,37 @@ import { Wordmark } from "@/components/logo";
  * Deliberately separate from the app shell — a marketing page has a header, a
  * footer and a call to action, not a sidebar and a dock.
  */
-const FOOTER_PRODUCT = [
-  { to: "/discover" as const, label: "Discover" },
-  { to: "/community" as const, label: "Community" },
-  { to: "/" as const, label: "How it works", hash: "how" },
-];
+type FooterLink = { to: string; label: string; hash?: string };
 
-const FOOTER_LEGAL = [
-  { to: "/privacy" as const, label: "Privacy policy" },
-  { to: "/terms" as const, label: "Terms of use" },
+/** Every page a brand keeps in the footer, grouped the way people look for them. */
+const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
+  {
+    title: "Product",
+    links: [
+      { to: "/discover", label: "Discover" },
+      { to: "/community", label: "Local" },
+      { to: "/", label: "How it works", hash: "how" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { to: "/about", label: "About" },
+      { to: "/contact", label: "Contact" },
+      { to: "/faq", label: "FAQ" },
+      { to: "/changelog", label: "Changelog" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { to: "/privacy", label: "Privacy policy" },
+      { to: "/terms", label: "Terms of use" },
+      { to: "/cookies", label: "Cookie policy" },
+      { to: "/accessibility", label: "Accessibility" },
+      { to: "/licences", label: "Licences" },
+    ],
+  },
 ];
 
 function SiteHeader() {
@@ -30,7 +52,10 @@ function SiteHeader() {
           <Link to="/" hash="how" className="hidden text-sm font-bold underline-offset-4 hover:underline md:inline">
             How it works
           </Link>
-          <Link to="/" hash="faq" className="hidden text-sm font-bold underline-offset-4 hover:underline md:inline">
+          <Link to="/about" className="hidden text-sm font-bold underline-offset-4 hover:underline md:inline">
+            About
+          </Link>
+          <Link to="/faq" className="hidden text-sm font-bold underline-offset-4 hover:underline md:inline">
             FAQ
           </Link>
           <Link
@@ -48,34 +73,27 @@ function SiteHeader() {
 function SiteFooter() {
   return (
     <footer className="border-t-thick border-ink bg-paper">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-[1.4fr_1fr_1fr] md:px-8">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:px-8">
         <div>
           <Wordmark />
           <p className="mt-3 max-w-xs text-sm font-bold uppercase">The useful person is already nearby.</p>
         </div>
 
-        <nav aria-label="Product" className="grid h-max gap-2">
-          <p className="text-xs font-bold uppercase">Product</p>
-          {FOOTER_PRODUCT.map((item) => (
-            <Link
-              key={item.label}
-              to={item.to}
-              hash={"hash" in item ? item.hash : undefined}
-              className="text-sm font-bold underline underline-offset-4 hover:text-forest"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-
-        <nav aria-label="Legal" className="grid h-max gap-2">
-          <p className="text-xs font-bold uppercase">Legal</p>
-          {FOOTER_LEGAL.map((item) => (
-            <Link key={item.to} to={item.to} className="text-sm font-bold underline underline-offset-4 hover:text-forest">
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        {FOOTER_COLUMNS.map((column) => (
+          <nav key={column.title} aria-label={column.title} className="grid h-max gap-2">
+            <p className="text-xs font-bold uppercase">{column.title}</p>
+            {column.links.map((item) => (
+              <Link
+                key={item.label}
+                to={item.to}
+                hash={item.hash}
+                className="text-sm font-bold underline underline-offset-4 hover:text-forest"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        ))}
       </div>
 
       <div className="border-t-thick border-ink">

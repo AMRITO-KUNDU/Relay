@@ -10,10 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AccessibilityRouteImport } from './routes/accessibility'
+import { Route as ChangelogRouteImport } from './routes/changelog'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as ConnectionsRouteImport } from './routes/connections'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as CrewRouteImport } from './routes/crew'
 import { Route as DiscoverRouteImport } from './routes/discover'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as LicencesRouteImport } from './routes/licences'
 import { Route as MatchRouteImport } from './routes/match'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProfileRouteImport } from './routes/profile'
@@ -28,6 +35,21 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccessibilityRoute = AccessibilityRouteImport.update({
+  id: '/accessibility',
+  path: '/accessibility',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChangelogRoute = ChangelogRouteImport.update({
+  id: '/changelog',
+  path: '/changelog',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CommunityRoute = CommunityRouteImport.update({
   id: '/community',
   path: '/community',
@@ -38,6 +60,16 @@ const ConnectionsRoute = ConnectionsRouteImport.update({
   path: '/connections',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CookiesRoute = CookiesRouteImport.update({
+  id: '/cookies',
+  path: '/cookies',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CrewRoute = CrewRouteImport.update({
   id: '/crew',
   path: '/crew',
@@ -46,6 +78,16 @@ const CrewRoute = CrewRouteImport.update({
 const DiscoverRoute = DiscoverRouteImport.update({
   id: '/discover',
   path: '/discover',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LicencesRoute = LicencesRouteImport.update({
+  id: '/licences',
+  path: '/licences',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MatchRoute = MatchRouteImport.update({
@@ -91,10 +133,17 @@ const ProfileEditRoute = ProfileEditRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/accessibility': typeof AccessibilityRoute
+  '/changelog': typeof ChangelogRoute
   '/community': typeof CommunityRoute
   '/connections': typeof ConnectionsRoute
+  '/contact': typeof ContactRoute
+  '/cookies': typeof CookiesRoute
   '/crew': typeof CrewRoute
   '/discover': typeof DiscoverRoute
+  '/faq': typeof FaqRoute
+  '/licences': typeof LicencesRoute
   '/match': typeof MatchRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRouteWithChildren
@@ -106,10 +155,17 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/accessibility': typeof AccessibilityRoute
+  '/changelog': typeof ChangelogRoute
   '/community': typeof CommunityRoute
   '/connections': typeof ConnectionsRoute
+  '/contact': typeof ContactRoute
+  '/cookies': typeof CookiesRoute
   '/crew': typeof CrewRoute
   '/discover': typeof DiscoverRoute
+  '/faq': typeof FaqRoute
+  '/licences': typeof LicencesRoute
   '/match': typeof MatchRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRouteWithChildren
@@ -122,10 +178,17 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/accessibility': typeof AccessibilityRoute
+  '/changelog': typeof ChangelogRoute
   '/community': typeof CommunityRoute
   '/connections': typeof ConnectionsRoute
+  '/contact': typeof ContactRoute
+  '/cookies': typeof CookiesRoute
   '/crew': typeof CrewRoute
   '/discover': typeof DiscoverRoute
+  '/faq': typeof FaqRoute
+  '/licences': typeof LicencesRoute
   '/match': typeof MatchRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRouteWithChildren
@@ -139,10 +202,17 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
+    | '/accessibility'
+    | '/changelog'
     | '/community'
     | '/connections'
+    | '/contact'
+    | '/cookies'
     | '/crew'
     | '/discover'
+    | '/faq'
+    | '/licences'
     | '/match'
     | '/privacy'
     | '/profile'
@@ -154,10 +224,17 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
+    | '/accessibility'
+    | '/changelog'
     | '/community'
     | '/connections'
+    | '/contact'
+    | '/cookies'
     | '/crew'
     | '/discover'
+    | '/faq'
+    | '/licences'
     | '/match'
     | '/privacy'
     | '/profile'
@@ -169,10 +246,17 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/about'
+    | '/accessibility'
+    | '/changelog'
     | '/community'
     | '/connections'
+    | '/contact'
+    | '/cookies'
     | '/crew'
     | '/discover'
+    | '/faq'
+    | '/licences'
     | '/match'
     | '/privacy'
     | '/profile'
@@ -185,10 +269,17 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  AccessibilityRoute: typeof AccessibilityRoute
+  ChangelogRoute: typeof ChangelogRoute
   CommunityRoute: typeof CommunityRoute
   ConnectionsRoute: typeof ConnectionsRoute
+  ContactRoute: typeof ContactRoute
+  CookiesRoute: typeof CookiesRoute
   CrewRoute: typeof CrewRoute
   DiscoverRoute: typeof DiscoverRoute
+  FaqRoute: typeof FaqRoute
+  LicencesRoute: typeof LicencesRoute
   MatchRoute: typeof MatchRoute
   PrivacyRoute: typeof PrivacyRoute
   ProfileRoute: typeof ProfileRouteWithChildren
@@ -207,6 +298,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/accessibility': {
+      id: '/accessibility'
+      path: '/accessibility'
+      fullPath: '/accessibility'
+      preLoaderRoute: typeof AccessibilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/changelog': {
+      id: '/changelog'
+      path: '/changelog'
+      fullPath: '/changelog'
+      preLoaderRoute: typeof ChangelogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/community': {
       id: '/community'
       path: '/community'
@@ -221,6 +333,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConnectionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cookies': {
+      id: '/cookies'
+      path: '/cookies'
+      fullPath: '/cookies'
+      preLoaderRoute: typeof CookiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/crew': {
       id: '/crew'
       path: '/crew'
@@ -233,6 +359,20 @@ declare module '@tanstack/react-router' {
       path: '/discover'
       fullPath: '/discover'
       preLoaderRoute: typeof DiscoverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/licences': {
+      id: '/licences'
+      path: '/licences'
+      fullPath: '/licences'
+      preLoaderRoute: typeof LicencesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/match': {
@@ -307,10 +447,17 @@ const ProfileRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  AccessibilityRoute: AccessibilityRoute,
+  ChangelogRoute: ChangelogRoute,
   CommunityRoute: CommunityRoute,
   ConnectionsRoute: ConnectionsRoute,
+  ContactRoute: ContactRoute,
+  CookiesRoute: CookiesRoute,
   CrewRoute: CrewRoute,
   DiscoverRoute: DiscoverRoute,
+  FaqRoute: FaqRoute,
+  LicencesRoute: LicencesRoute,
   MatchRoute: MatchRoute,
   PrivacyRoute: PrivacyRoute,
   ProfileRoute: ProfileRouteWithChildren,
