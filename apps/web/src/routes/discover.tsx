@@ -81,7 +81,7 @@ function Discover() {
         {dinner.why ? <p className="mt-3 max-w-xl text-sm font-medium md:text-base">{dinner.why}</p> : null}
         <ul className="mt-6 grid gap-3 md:grid-cols-3">
           {dinner.members.map((member) => (
-            <li key={member.person.id} className="border-thick bg-paper px-4 py-4 text-ink shadow-[4px_4px_0_#c8ff4d]">
+            <li key={member.person.id} className="border-thick bg-paper px-4 py-4 text-ink shadow-[4px_4px_0_#ffd700]">
               <p className="text-xs font-bold uppercase">{member.facet}</p>
               <p className="mt-2 font-display text-2xl">{member.person.name}</p>
               <p className="mt-1 text-sm font-bold">{member.person.area}</p>

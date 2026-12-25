@@ -13,7 +13,7 @@ export const Route = createRootRoute({
         name: "description",
         content: "Describe a need. Relay introduces the neighbours nearby who can actually help.",
       },
-      { name: "theme-color", content: "#ffe56a" },
+      { name: "theme-color", content: "#faf6f0" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
