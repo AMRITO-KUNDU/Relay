@@ -455,9 +455,10 @@ export function assembleCrew(query: string): CrewPlan {
   const title = query.trim()
     ? `A crew for “${query.trim()}”`
     : "A crew, not a single contact";
+  const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
   const why =
     members.length >= 2
-      ? `${humanJoin(members.map((member) => firstName(member.person.name)))} cover different parts of the same problem, instead of three versions of the first match.`
+      ? `${humanJoin(members.map((member) => firstName(member.person.name)))} each bring a different part — ${humanJoin(members.map((member) => lowerFirst(member.facet)))}.`
       : "Relay could not split this into complementary parts yet. Try a more concrete need.";
 
   return { title, why, members };

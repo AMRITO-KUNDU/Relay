@@ -76,8 +76,8 @@ function Discover() {
       </section>
 
       <section className="mt-14 border-thick bg-ink px-5 py-8 text-paper shadow-[8px_8px_0_#ff3b81] md:px-8">
-        <p className="inline-block border-thick bg-moss px-2 py-1 text-xs font-bold text-ink uppercase">One problem, several neighbours</p>
-        <h2 className="mt-4 max-w-xl text-4xl md:text-5xl">A dinner is not one person.</h2>
+        <p className="inline-block border-thick bg-moss px-2 py-1 text-xs font-bold text-ink uppercase">One plan, several neighbours</p>
+        <h2 className="mt-4 max-w-xl text-4xl md:text-5xl">A dinner is better with a few neighbours.</h2>
         {dinner.why ? <p className="mt-3 max-w-xl text-sm font-medium md:text-base">{dinner.why}</p> : null}
         <ul className="mt-6 grid gap-3 md:grid-cols-3">
           {dinner.members.map((member) => (

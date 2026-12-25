@@ -215,7 +215,7 @@ function Landing() {
         </section>
         <section className="border-t-thick bg-ink text-paper">
           <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-6 px-4 py-14 md:flex-row md:items-end md:justify-between md:px-8">
-            <h2 className="max-w-xl text-4xl md:text-6xl">One problem can take more than one person.</h2>
+            <h2 className="max-w-xl text-4xl md:text-6xl">Some things are better with more than one neighbour.</h2>
             <Link
               to="/discover"
               className="press inline-flex min-h-12 items-center border-[3px] border-paper bg-moss px-5 font-bold text-ink shadow-[4px_4px_0_#fff]"
