@@ -161,13 +161,13 @@ function Landing() {
           </p>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              ["request", "A neighbour needs something done.", "bg-moss"],
-              ["offer", "Someone has a skill, a tool or time to spare.", "bg-sky"],
+              ["request", "A neighbour needs something done.", "bg-sky"],
+              ["offer", "Someone has a skill, a tool or time to spare.", "bg-moss"],
               ["activity", "A walk, a class, a game — something to join.", "bg-forest text-paper"],
-              ["collab", "Two or more people making something together.", "bg-card"],
+              ["collab", "Two or more people making something together.", "bg-[#c2185b] text-paper"],
             ].map(([kind, body, tone]) => (
-              <li key={kind} className="slab p-5">
-                <p className={`inline-block border-thick rounded-full px-3 py-1 text-xs font-bold uppercase shadow-hard-sm ${tone}`}>
+              <li key={kind} className={`rounded-[22px] border-thick p-5 shadow-hard ${tone}`}>
+                <p className="inline-block rounded-full border-thick bg-card px-3 py-1 text-xs font-bold uppercase text-ink shadow-hard-sm">
                   {POST_KIND_LABEL[kind as keyof typeof POST_KIND_LABEL]}
                 </p>
                 <p className="mt-4 text-sm font-medium">{body}</p>
@@ -182,9 +182,15 @@ function Landing() {
               ["01", "Describe the need", "Ordinary language. No categories first."],
               ["02", "Review who fits", "A reason sits next to each person."],
               ["03", "Connect", "One request. A thread opens when they accept."],
-            ].map(([n, title, body]) => (
+            ].map(([n, title, body], index) => (
               <li key={n} className="slab p-5">
-                <p className="font-display text-4xl text-forest">{n}</p>
+                <p
+                  className={`inline-block rounded-full border-thick px-3 py-1 font-display text-lg leading-none shadow-hard-sm ${
+                    ["bg-moss", "bg-sky", "bg-forest text-paper"][index] ?? "bg-moss"
+                  }`}
+                >
+                  {n}
+                </p>
                 <h3 className="mt-3 text-2xl">{title}</h3>
                 <p className="mt-2 text-sm font-medium">{body}</p>
               </li>
