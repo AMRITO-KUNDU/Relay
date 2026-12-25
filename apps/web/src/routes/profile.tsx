@@ -106,9 +106,6 @@ function YouPage() {
                 ))}
               </ul>
             )}
-            <Link to="/community" className="mt-4 inline-flex min-h-11 items-center text-sm font-bold underline underline-offset-4">
-              See the whole board
-            </Link>
           </section>
         </div>
 
