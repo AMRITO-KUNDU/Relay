@@ -22,28 +22,27 @@ apps/web/
 │   ├── routes/                 one file per screen, kebab-case, flat
 │   │   ├── __root.tsx          document, providers, error boundary
 │   │   ├── index.tsx           landing        → PublicShell
-│   │   ├── discover.tsx        product        → AppShell
+│   │   ├── discover.tsx        home           → AppShell
 │   │   ├── match.tsx           ?q=…
 │   │   ├── crew.tsx            ?q=…
-│   │   ├── community.tsx
-│   │   ├── connections.tsx
-│   │   ├── messages.tsx        inbox
+│   │   ├── community.tsx       Local: the board + the requests bell
+│   │   ├── connections.tsx     redirects to /community
+│   │   ├── messages/index.tsx  inbox
 │   │   ├── messages/$personId.tsx
 │   │   ├── person.$personId.tsx
-│   │   ├── profile.tsx
-│   │   └── profile/edit.tsx
+│   │   ├── profile.tsx         the account dashboard
+│   │   ├── profile/edit.tsx
+│   │   └── about, contact, faq, changelog, accessibility, licences,
+│   │       privacy, terms, cookies
 │   ├── components/
 │   │   ├── public-shell.tsx    marketing chrome: header, footer, CtaBand
 │   │   ├── app-shell.tsx       product chrome: sidebar, phone dock
-│   │   ├── logo.tsx            Mark + Wordmark
-│   │   ├── monogram.tsx
-│   │   ├── person-card.tsx
-│   │   ├── search-composer.tsx
-│   │   ├── chat-frame.tsx
-│   │   ├── connection-actions.tsx
-│   │   ├── contact-buttons.tsx
+│   │   ├── logo.tsx  monogram.tsx
+│   │   ├── person-card.tsx  post-card.tsx  stat-card.tsx
+│   │   ├── search-composer.tsx  chat-frame.tsx  connection-list.tsx
+│   │   ├── connection-actions.tsx  contact-buttons.tsx  legal-page.tsx
 │   │   ├── error-component.tsx
-│   │   └── ui/                 primitives: button, input, textarea, label
+│   │   └── ui/                 primitives: button
 │   ├── lib/
 │   │   ├── people.ts           the 14 neighbours
 │   │   ├── community.ts        the board's seeded notes
@@ -55,7 +54,7 @@ apps/web/
 │   │   └── types.ts
 │   └── styles.css              Tailwind v4 theme + structural utilities
 ├── public/
-└── vercel.json
+└── ../../vercel.json           the Vercel project builds from the repo root
 ```
 
 **Rules this repo follows**
@@ -78,3 +77,10 @@ apps/web/
 | Colours, type, borders | `src/styles.css` |
 
 **Reset demo** on the profile screen puts the store back to its seed.
+
+## Hackathon
+
+Built for **Cosmo Hacks 2026** (theme: technology for student and community life). Relay began as a
+neighbourhood-help prototype in November 2026; the demo, the design system, the landing and legal
+pages, the Local/account screens and the trailer were built during the hackathon window (19 Dec 2026 –
+18 Jan 2027). The people and notes are seeded examples, not real listings.
