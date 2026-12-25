@@ -1,5 +1,5 @@
 {
-  "name": "relay",
+  "name": "@relay/web",
   "private": true,
   "sideEffects": false,
   "type": "module",
@@ -85,7 +85,7 @@
     "prettier": "^3.4.0",
     "typescript-eslint": "^8.56.1"
   },
-  "description": "Relay \u2014 describe a need, meet the neighbour who can help. A client-side demo.",
+  "description": "Relay — describe a need, meet the neighbour who can help. A client-side demo.",
   "engines": {
     "node": ">=20"
   }
