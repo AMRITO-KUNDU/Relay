@@ -38,24 +38,22 @@ function Discover() {
         <h1 className="mt-3 max-w-3xl text-5xl md:text-7xl">Who around you can help?</h1>
       </div>
 
-      <section className="mt-8 slab p-4 md:p-5">
-        <p className="text-xs font-bold uppercase">What do you need?</p>
-        <div className="mt-3">
-          <SearchComposer />
-        </div>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {EXAMPLE_NEEDS.map((example) => (
-            <button
-              key={example}
-              type="button"
-              className="chip press"
-              onClick={() => openMatch(example, navigate, false)}
-            >
-              {example}
-            </button>
-          ))}
-        </div>
-      </section>
+      <div className="mt-8">
+        <SearchComposer />
+      </div>
+
+      <div className="mt-4 flex flex-wrap gap-2">
+        {EXAMPLE_NEEDS.map((example) => (
+          <button
+            key={example}
+            type="button"
+            className="chip press"
+            onClick={() => openMatch(example, navigate, false)}
+          >
+            {example}
+          </button>
+        ))}
+      </div>
 
       <section className="mt-12">
         <div className="flex items-center justify-between gap-3">
