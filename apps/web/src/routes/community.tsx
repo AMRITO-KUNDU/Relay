@@ -4,6 +4,8 @@ import { Bell, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AppShell } from "@/components/app-shell";
 import { ConnectionList } from "@/components/connection-list";
+import { PostCard } from "@/components/post-card";
+import { StatCard } from "@/components/stat-card";
 import { COMMUNITY, POST_KIND_LABEL } from "@/lib/community";
 import { neighbourById } from "@/lib/people";
 import { useRelay } from "@/lib/store";
@@ -18,13 +20,6 @@ const FILTERS: { id: "all" | PostKind; label: string }[] = [
   { id: "activity", label: "Activities" },
   { id: "collab", label: "Collaboration" },
 ];
-
-const KIND_TONE: Record<PostKind, string> = {
-  request: "bg-sky",
-  offer: "bg-moss",
-  activity: "bg-forest text-paper",
-  collab: "bg-card",
-};
 
 function CommunityPage() {
   const me = useRelay((state) => state.me);
@@ -160,49 +155,9 @@ function CommunityPage() {
         <p className="slab mt-6 p-5 text-sm font-bold">Nothing of that kind on the board yet.</p>
       ) : (
         <ul className="mt-6 grid gap-4 md:grid-cols-2">
-          {posts.map((post) => {
-            const author = post.authorId === "me" ? null : neighbourById(post.authorId);
-            const authorName = post.authorId === "me" ? me.name : author?.name ?? "A neighbour";
-            return (
-              <li key={post.id} className="slab flex flex-col p-5">
-                <div className="flex items-start justify-between gap-3">
-                  <p
-                    className={`inline-block rounded-full border-thick px-3 py-1 text-xs font-bold uppercase shadow-hard-sm ${KIND_TONE[post.kind]}`}
-                  >
-                    {POST_KIND_LABEL[post.kind]}
-                  </p>
-                  <p className="text-xs font-bold uppercase text-muted">{post.when}</p>
-                </div>
-                <h2 className="mt-4 text-3xl">{post.title}</h2>
-                <p className="mt-2 text-sm leading-relaxed">{post.body}</p>
-                <p className="mt-4 text-sm text-muted">
-                  {author ? (
-                    <Link
-                      to="/person/$personId"
-                      params={{ personId: author.id }}
-                      search={{ q: "" }}
-                      className="text-ink"
-                    >
-                      {authorName}
-                    </Link>
-                  ) : (
-                    authorName
-                  )}
-                  {" · "}
-                  {post.area}
-                </p>
-                {post.crewQuery ? (
-                  <Link
-                    to="/crew"
-                    search={{ q: post.crewQuery }}
-                    className="mt-3 inline-flex min-h-11 items-center text-sm font-bold underline"
-                  >
-                    Assemble a crew for this
-                  </Link>
-                ) : null}
-              </li>
-            );
-          })}
+          {posts.map((post) => (
+            <PostCard key={post.id} post={post} />
+          ))}
         </ul>
       )}
 
@@ -235,14 +190,5 @@ function CommunityPage() {
         </div>
       ) : null}
     </AppShell>
-  );
-}
-
-function StatCard({ label, value, tone }: { label: string; value: number; tone: string }) {
-  return (
-    <li className="slab overflow-hidden">
-      <p className={`border-b-thick px-3 py-2 text-[10px] font-bold uppercase md:px-4 md:text-xs ${tone}`}>{label}</p>
-      <p className="px-3 py-3 font-display text-4xl leading-none tabular-nums md:px-4 md:py-4 md:text-5xl">{value}</p>
-    </li>
   );
 }
