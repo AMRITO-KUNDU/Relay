@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Bell, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AppShell } from "@/components/app-shell";
 import { ConnectionList } from "@/components/connection-list";
@@ -26,7 +27,7 @@ function CommunityPage() {
   const takeCompose = useRelay((state) => state.takeCompose);
   const connections = useRelay((state) => state.connections);
   const incoming = Object.values(connections).filter((status) => status === "incoming").length;
-  const [view, setView] = useState<"board" | "connections">("board");
+  const [requestsOpen, setRequestsOpen] = useState(false);
   const [filter, setFilter] = useState<(typeof FILTERS)[number]["id"]>("all");
   const [open, setOpen] = useState(false);
   const [kind, setKind] = useState<PostKind>("request");
@@ -43,37 +44,23 @@ function CommunityPage() {
 
   return (
     <AppShell>
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex items-center justify-between gap-3">
         <h1 className="text-5xl md:text-6xl">Local</h1>
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Local">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={view === "board"}
-            className={view === "board" ? "chip chip-on press" : "chip press"}
-            onClick={() => setView("board")}
-          >
-            Board
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={view === "connections"}
-            className={view === "connections" ? "chip chip-on press" : "chip press"}
-            onClick={() => setView("connections")}
-          >
-            Connections
-            {incoming > 0 ? <span className="ml-2 tabular-nums">{incoming}</span> : null}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setRequestsOpen(true)}
+          aria-label={incoming > 0 ? `Requests, ${incoming} waiting` : "Requests"}
+          title="Requests"
+          className="press relative inline-flex size-12 shrink-0 items-center justify-center rounded-full border-thick bg-card shadow-hard"
+        >
+          <Bell className="size-5" aria-hidden="true" />
+          {incoming > 0 ? (
+            <span className="absolute -top-2 -right-2 inline-flex min-w-6 items-center justify-center rounded-full border-thick bg-hot px-1.5 py-0.5 text-xs font-bold tabular-nums">
+              {incoming}
+            </span>
+          ) : null}
+        </button>
       </div>
-
-      {view === "connections" ? (
-        <div className="mt-6">
-          <ConnectionList />
-        </div>
-      ) : (
-        <>
 
       <div className="mt-6 flex flex-wrap gap-2">
         {FILTERS.map((item) => (
@@ -188,8 +175,35 @@ function CommunityPage() {
           );
         })}
       </ul>
-        </>
-      )}
+
+      {requestsOpen ? (
+        <div
+          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-ink/70 p-4 py-10"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Requests"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setRequestsOpen(false);
+          }}
+        >
+          <div className="slab w-full max-w-xl bg-paper p-5">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-3xl">Requests</h2>
+              <button
+                type="button"
+                onClick={() => setRequestsOpen(false)}
+                aria-label="Close requests"
+                className="press inline-flex size-10 items-center justify-center rounded-[14px] border-thick bg-card shadow-hard-sm"
+              >
+                <X className="size-5" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="mt-5">
+              <ConnectionList />
+            </div>
+          </div>
+        </div>
+      ) : null}
     </AppShell>
   );
 }

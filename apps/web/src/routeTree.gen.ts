@@ -15,10 +15,10 @@ import { Route as ConnectionsRouteImport } from './routes/connections'
 import { Route as CrewRouteImport } from './routes/crew'
 import { Route as DiscoverRouteImport } from './routes/discover'
 import { Route as MatchRouteImport } from './routes/match'
-import { Route as MessagesRouteImport } from './routes/messages'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as MessagesIndexRouteImport } from './routes/messages/index'
 import { Route as MessagesPersonIdRouteImport } from './routes/messages/$personId'
 import { Route as PersonPersonIdRouteImport } from './routes/person.$personId'
 import { Route as ProfileEditRouteImport } from './routes/profile/edit'
@@ -53,11 +53,6 @@ const MatchRoute = MatchRouteImport.update({
   path: '/match',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MessagesRoute = MessagesRouteImport.update({
-  id: '/messages',
-  path: '/messages',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
@@ -73,10 +68,15 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MessagesIndexRoute = MessagesIndexRouteImport.update({
+  id: '/messages/',
+  path: '/messages/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MessagesPersonIdRoute = MessagesPersonIdRouteImport.update({
-  id: '/$personId',
-  path: '/$personId',
-  getParentRoute: () => MessagesRoute,
+  id: '/messages/$personId',
+  path: '/messages/$personId',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const PersonPersonIdRoute = PersonPersonIdRouteImport.update({
   id: '/person/$personId',
@@ -96,13 +96,13 @@ export interface FileRoutesByFullPath {
   '/crew': typeof CrewRoute
   '/discover': typeof DiscoverRoute
   '/match': typeof MatchRoute
-  '/messages': typeof MessagesRouteWithChildren
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRouteWithChildren
   '/terms': typeof TermsRoute
   '/messages/$personId': typeof MessagesPersonIdRoute
   '/person/$personId': typeof PersonPersonIdRoute
   '/profile/edit': typeof ProfileEditRoute
+  '/messages/': typeof MessagesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -111,13 +111,13 @@ export interface FileRoutesByTo {
   '/crew': typeof CrewRoute
   '/discover': typeof DiscoverRoute
   '/match': typeof MatchRoute
-  '/messages': typeof MessagesRouteWithChildren
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRouteWithChildren
   '/terms': typeof TermsRoute
   '/messages/$personId': typeof MessagesPersonIdRoute
   '/person/$personId': typeof PersonPersonIdRoute
   '/profile/edit': typeof ProfileEditRoute
+  '/messages': typeof MessagesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -127,13 +127,13 @@ export interface FileRoutesById {
   '/crew': typeof CrewRoute
   '/discover': typeof DiscoverRoute
   '/match': typeof MatchRoute
-  '/messages': typeof MessagesRouteWithChildren
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRouteWithChildren
   '/terms': typeof TermsRoute
   '/messages/$personId': typeof MessagesPersonIdRoute
   '/person/$personId': typeof PersonPersonIdRoute
   '/profile/edit': typeof ProfileEditRoute
+  '/messages/': typeof MessagesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -144,13 +144,13 @@ export interface FileRouteTypes {
     | '/crew'
     | '/discover'
     | '/match'
-    | '/messages'
     | '/privacy'
     | '/profile'
     | '/terms'
     | '/messages/$personId'
     | '/person/$personId'
     | '/profile/edit'
+    | '/messages/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -159,13 +159,13 @@ export interface FileRouteTypes {
     | '/crew'
     | '/discover'
     | '/match'
-    | '/messages'
     | '/privacy'
     | '/profile'
     | '/terms'
     | '/messages/$personId'
     | '/person/$personId'
     | '/profile/edit'
+    | '/messages'
   id:
     | '__root__'
     | '/'
@@ -174,13 +174,13 @@ export interface FileRouteTypes {
     | '/crew'
     | '/discover'
     | '/match'
-    | '/messages'
     | '/privacy'
     | '/profile'
     | '/terms'
     | '/messages/$personId'
     | '/person/$personId'
     | '/profile/edit'
+    | '/messages/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -190,11 +190,12 @@ export interface RootRouteChildren {
   CrewRoute: typeof CrewRoute
   DiscoverRoute: typeof DiscoverRoute
   MatchRoute: typeof MatchRoute
-  MessagesRoute: typeof MessagesRouteWithChildren
   PrivacyRoute: typeof PrivacyRoute
   ProfileRoute: typeof ProfileRouteWithChildren
   TermsRoute: typeof TermsRoute
+  MessagesPersonIdRoute: typeof MessagesPersonIdRoute
   PersonPersonIdRoute: typeof PersonPersonIdRoute
+  MessagesIndexRoute: typeof MessagesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -241,13 +242,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MatchRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/messages': {
-      id: '/messages'
-      path: '/messages'
-      fullPath: '/messages'
-      preLoaderRoute: typeof MessagesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
@@ -269,12 +263,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/messages/': {
+      id: '/messages/'
+      path: '/messages'
+      fullPath: '/messages/'
+      preLoaderRoute: typeof MessagesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/messages/$personId': {
       id: '/messages/$personId'
-      path: '/$personId'
+      path: '/messages/$personId'
       fullPath: '/messages/$personId'
       preLoaderRoute: typeof MessagesPersonIdRouteImport
-      parentRoute: typeof MessagesRoute
+      parentRoute: typeof rootRouteImport
     }
     '/person/$personId': {
       id: '/person/$personId'
@@ -292,18 +293,6 @@ declare module '@tanstack/react-router' {
     }
   }
 }
-
-interface MessagesRouteChildren {
-  MessagesPersonIdRoute: typeof MessagesPersonIdRoute
-}
-
-const MessagesRouteChildren: MessagesRouteChildren = {
-  MessagesPersonIdRoute: MessagesPersonIdRoute,
-}
-
-const MessagesRouteWithChildren = MessagesRoute._addFileChildren(
-  MessagesRouteChildren,
-)
 
 interface ProfileRouteChildren {
   ProfileEditRoute: typeof ProfileEditRoute
@@ -323,11 +312,12 @@ const rootRouteChildren: RootRouteChildren = {
   CrewRoute: CrewRoute,
   DiscoverRoute: DiscoverRoute,
   MatchRoute: MatchRoute,
-  MessagesRoute: MessagesRouteWithChildren,
   PrivacyRoute: PrivacyRoute,
   ProfileRoute: ProfileRouteWithChildren,
   TermsRoute: TermsRoute,
+  MessagesPersonIdRoute: MessagesPersonIdRoute,
   PersonPersonIdRoute: PersonPersonIdRoute,
+  MessagesIndexRoute: MessagesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
