@@ -26,16 +26,16 @@ function SiteHeader() {
         <Link to="/" aria-label="Relay home" className="shrink-0">
           <Wordmark compact />
         </Link>
-        <nav aria-label="Site" className="flex shrink-0 items-center gap-2">
-          <Link
-            to="/discover"
-            className="chunky hidden min-h-10 items-center border-thick bg-paper px-3 text-sm font-bold shadow-hard-sm sm:inline-flex"
-          >
-            Discover
+        <nav aria-label="Site" className="flex shrink-0 items-center gap-4">
+          <Link to="/" hash="how" className="hidden text-sm font-bold underline-offset-4 hover:underline md:inline">
+            How it works
+          </Link>
+          <Link to="/" hash="faq" className="hidden text-sm font-bold underline-offset-4 hover:underline md:inline">
+            FAQ
           </Link>
           <Link
             to="/discover"
-            className="chunky inline-flex min-h-10 items-center gap-1.5 border-thick bg-moss px-3 text-sm font-bold shadow-hard-sm"
+            className="press inline-flex min-h-10 items-center gap-1.5 rounded-[12px] border-thick bg-moss px-3 text-sm font-bold shadow-hard-sm"
           >
             Open Relay <ArrowRight className="size-4" aria-hidden="true" />
           </Link>

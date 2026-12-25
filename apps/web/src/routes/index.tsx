@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
 import { CtaBand, PublicShell } from "@/components/public-shell";
 import { EXAMPLE_NEEDS, SearchComposer } from "@/components/search-composer";
 import { rankNeighbours, type RankedNeighbour } from "@/lib/match";
@@ -30,69 +31,96 @@ function Landing() {
     <PublicShell>
 
       <main>
-        <section className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-10 md:grid-cols-[1.2fr_0.8fr] md:px-8 md:py-16">
-          <div>
-            <p className="inline-block border-thick bg-card px-2 py-1 text-xs font-bold tracking-wide uppercase">
-              People near you
-            </p>
-            <h1 className="mt-4 max-w-xl text-5xl md:text-7xl">The useful person is already nearby.</h1>
-            <p className="mt-5 max-w-md text-lg font-medium">Describe a need. Relay introduces someone close who can help.</p>
-            <div className="mt-8">
-              <SearchComposer ask={false} onSearch={runDemo} />
-            </div>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {EXAMPLE_NEEDS.map((example) => (
-                <button key={example} type="button" className="chip press" onClick={() => runDemo(example)}>
-                  {example}
-                </button>
-              ))}
-            </div>
-          </div>
-          <aside ref={panel} className="slab rotate-0 p-4 md:mt-8" aria-live="polite">
-            <p className="inline-block border-thick rounded-full bg-moss px-3 py-1 text-xs font-bold uppercase shadow-hard-sm">Live demo</p>
-            <p className="mt-4 font-display text-3xl leading-none">
-              {results ? "Who could help" : "Try it on this page."}
-            </p>
-
-            {results === null ? (
-              <ul className="mt-4 flex flex-wrap gap-2 text-sm font-bold">
-                {["Tailors", "Cooks", "Repairs", "Tutors", "Advice", "Shared tools"].map((item) => (
-                  <li key={item} className="border-thick rounded-full bg-card px-4 py-2 shadow-hard-sm">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            ) : results.length === 0 ? (
-              <p className="mt-4 border-thick bg-paper px-3 py-3 text-sm font-bold">
-                Nobody lists that yet. Try “torn sleeve”, “block dinner” or “laptop”.
+        {/* The marketing hero. Deliberately not the app's layout: an ink band,
+            a headline and a call to action, with the demo tucked in a card —
+            the app itself is cream, sidebar and cards. */}
+        <section className="border-b-thick border-ink bg-ink text-paper">
+          <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 md:grid-cols-[1.05fr_0.95fr] md:items-center md:px-8 md:py-20">
+            <div>
+              <p className="inline-block rounded-full border-thick border-paper bg-moss px-3 py-1 text-xs font-bold uppercase text-ink shadow-[3px_3px_0_#fff]">
+                A neighbourhood demo
               </p>
-            ) : (
-              <>
-                <p className="text-xs font-bold">
-                  {results.length} {results.length === 1 ? "neighbour" : "neighbours"} could help
-                </p>
-                <ul className="mt-3 grid gap-2">
-                  {results.map((item) => (
-                    <li key={item.person.id} className="border-thick rounded-[14px] bg-paper px-3 py-2">
-                      <div className="flex items-baseline justify-between gap-2">
-                        <p className="font-display text-lg leading-tight">{item.person.name}</p>
-                        <p className="shrink-0 text-xs font-bold">{item.person.walkMins} min</p>
-                      </div>
-                      <p className="text-xs font-bold">{item.person.role}</p>
-                      <p className="mt-1 text-xs font-medium">{item.why}</p>
-                      <ul className="mt-2 flex flex-wrap gap-1">
-                        {item.person.skills.slice(0, 2).map((skill) => (
-                          <li key={skill} className="tag">
-                            {skill}
-                          </li>
-                        ))}
-                      </ul>
+              <h1 className="mt-6 max-w-xl text-6xl md:text-8xl">
+                The useful person is <span className="text-moss">already nearby.</span>
+              </h1>
+              <p className="mt-6 max-w-md text-lg font-medium text-paper/80">
+                Describe a need. Relay introduces someone close who can help.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <Link
+                  to="/discover"
+                  className="press inline-flex min-h-12 items-center gap-2 rounded-[12px] border-thick border-paper bg-moss px-5 font-bold text-ink shadow-[4px_4px_0_#fff]"
+                >
+                  Open Relay <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+                <a
+                  href="#how"
+                  className="inline-flex min-h-12 items-center rounded-[12px] border-thick border-paper px-5 font-bold text-paper"
+                >
+                  How it works
+                </a>
+              </div>
+            </div>
+
+            <aside ref={panel} className="slab bg-paper p-4 text-ink" aria-live="polite">
+              <p className="inline-block rounded-full border-thick bg-moss px-3 py-1 text-xs font-bold uppercase shadow-hard-sm">
+                Live demo · no sign-up
+              </p>
+              <div className="mt-4">
+                <SearchComposer ask={false} onSearch={runDemo} />
+              </div>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {EXAMPLE_NEEDS.map((example) => (
+                  <button key={example} type="button" className="chip press" onClick={() => runDemo(example)}>
+                    {example}
+                  </button>
+                ))}
+              </div>
+
+              <p className="mt-6 font-display text-3xl leading-none">
+                {results ? "Who could help" : "Try it on this page."}
+              </p>
+
+              {results === null ? (
+                <ul className="mt-4 flex flex-wrap gap-2 text-sm font-bold">
+                  {["Tailors", "Cooks", "Repairs", "Tutors", "Advice", "Shared tools"].map((item) => (
+                    <li key={item} className="border-thick rounded-full bg-card px-4 py-2 shadow-hard-sm">
+                      {item}
                     </li>
                   ))}
                 </ul>
-              </>
-            )}
-          </aside>
+              ) : results.length === 0 ? (
+                <p className="mt-4 border-thick bg-card px-3 py-3 text-sm font-bold">
+                  Nobody lists that yet. Try “torn sleeve”, “block dinner” or “laptop”.
+                </p>
+              ) : (
+                <>
+                  <p className="mt-3 text-xs font-bold">
+                    {results.length} {results.length === 1 ? "neighbour" : "neighbours"} could help
+                  </p>
+                  <ul className="mt-3 grid gap-2">
+                    {results.map((item) => (
+                      <li key={item.person.id} className="border-thick rounded-[14px] bg-card px-3 py-2">
+                        <div className="flex items-baseline justify-between gap-2">
+                          <p className="font-display text-lg leading-tight">{item.person.name}</p>
+                          <p className="shrink-0 text-xs font-bold">{item.person.walkMins} min</p>
+                        </div>
+                        <p className="text-xs font-bold">{item.person.role}</p>
+                        <p className="mt-1 text-xs font-medium">{item.why}</p>
+                        <ul className="mt-2 flex flex-wrap gap-1">
+                          {item.person.skills.slice(0, 2).map((skill) => (
+                            <li key={skill} className="tag">
+                              {skill}
+                            </li>
+                          ))}
+                        </ul>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </aside>
+          </div>
         </section>
 
         <section className="border-y-[3px] border-ink bg-card">
