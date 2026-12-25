@@ -51,7 +51,7 @@ export function CallOverlay({ personId, onClose }: { personId: string; onClose: 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/80 p-4" role="dialog" aria-modal="true" aria-label={`Call ${person.name}`}>
       <div className="slab w-full max-w-sm bg-paper p-6 text-center shadow-[8px_8px_0_var(--color-ink)]">
-        <p className="text-xs font-bold uppercase">Demo call</p>
+        <p className="text-xs font-bold uppercase">Relay call</p>
         <div className="mt-5 flex justify-center">
           <Monogram name={person.name} id={person.id} size="lg" />
         </div>

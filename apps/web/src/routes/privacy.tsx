@@ -13,7 +13,7 @@ function PrivacyPage() {
     <LegalPage
       title="Privacy policy"
       updated={UPDATED}
-      intro="Relay is a neighbourhood demo that runs in your browser. This page says exactly what happens to the things you type — in plain words, without the usual padding."
+      intro="Relay is a neighbourhood network that runs in your browser. This page says exactly what happens to the things you type — in plain words, without the usual padding."
       sections={[
         {
           id: "short-version",
@@ -36,7 +36,7 @@ function PrivacyPage() {
           heading: "What stays on your device",
           body: (
             <>
-              <p>Relay keeps the following in your browser’s local storage so the demo remembers you between visits:</p>
+              <p>Relay keeps the following in your browser’s local storage so Relay remembers you between visits:</p>
               <ul className="ml-5 list-disc gap-1">
                 <li>the profile you write — name, area, bio, skills, interests and offers;</li>
                 <li>your connections and the note attached to each request;</li>
@@ -92,7 +92,7 @@ function PrivacyPage() {
           body: (
             <p>
               Relay sets no cookies and loads no analytics, pixels or ad trackers. There is no consent banner because
-              there is nothing to consent to. Your browser’s local storage is used only for the demo data listed in
+              there is nothing to consent to. Your browser’s local storage is used only for the data listed in
               section 2.
             </p>
           ),
@@ -108,7 +108,7 @@ function PrivacyPage() {
                 seeded example data.
               </p>
               <p>
-                You can browse Relay with storage blocked; the demo will simply forget your changes when you close the
+                You can browse Relay with storage blocked; Relay will simply forget your changes when you close the
                 tab.
               </p>
             </>
@@ -119,7 +119,7 @@ function PrivacyPage() {
           heading: "Children",
           body: (
             <p>
-              Relay is not directed at children under 13. Because the demo collects no personal data at all, we do not
+              Relay is not directed at children under 13. Because Relay collects no personal data at all, we do not
               knowingly collect information from anyone, including children.
             </p>
           ),
@@ -131,7 +131,7 @@ function PrivacyPage() {
             <p>
               If Relay gains accounts, a server or any other feature that changes what happens to your data, this page
               will be rewritten before that feature ships, and the date at the top will change. The version you are
-              reading describes the demo as it is today.
+              reading describes Relay as it is today.
             </p>
           ),
         },

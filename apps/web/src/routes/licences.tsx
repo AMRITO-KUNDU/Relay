@@ -46,7 +46,7 @@ function LicencesPage() {
           heading: "Content",
           body: (
             <p>
-              The fourteen neighbours, the community notes and all the copy were written for this demo. They belong to
+              The fourteen neighbours, the community notes and all the copy were written for Relay. They belong to
               the Relay project; please ask before reusing them.
             </p>
           ),

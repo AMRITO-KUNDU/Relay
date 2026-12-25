@@ -11,14 +11,14 @@ function ChangelogPage() {
     <LegalPage
       eyebrow="Releases"
       title="Changelog"
-      intro="What changed in Relay, newest first. Small demo, short list."
+      intro="What changed in Relay, newest first."
       sections={[
         {
           id: "25-dec",
           heading: "25 December 2026",
           body: (
             <ul className="ml-5 list-disc gap-1">
-              <li>A landing page of its own: ink hero, demo in a card, separate site header.</li>
+              <li>A landing page of its own: violet hero, the live preview in a card, a separate site header.</li>
               <li>Requests moved into Local behind a bell button; the dock is four tabs.</li>
               <li>Opening a conversation on a phone now works (the inbox was shadowing the thread).</li>
               <li>Inbox, thread bubbles and the profile restyled to match the cards.</li>
@@ -44,8 +44,8 @@ function ChangelogPage() {
           body: (
             <ul className="ml-5 list-disc gap-1">
               <li>Rebuilt on the Scoop architecture: apps/web, two shells, flat kebab-case routes.</li>
-              <li>Landing demo answers on the page instead of opening the app.</li>
-              <li>Demo-only: no accounts, no server, data in the browser.</li>
+              <li>The landing preview answers on the page instead of opening the app.</li>
+              <li>No accounts, no server — your data stays in the browser.</li>
             </ul>
           ),
         },

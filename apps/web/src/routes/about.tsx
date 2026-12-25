@@ -11,7 +11,7 @@ function AboutPage() {
     <LegalPage
       eyebrow="Company"
       title="About Relay"
-      intro="Relay is a neighbourhood demo: describe a need in a sentence and it introduces someone close who can help. This page says what it is, how it works, and who made it."
+      intro="Relay is a neighbourhood network: describe a need in a sentence and it introduces someone close who can help. This page says what it is, how it works, and who is behind it."
       sections={[
         {
           id: "what",
@@ -24,8 +24,8 @@ function AboutPage() {
                 ranks the people nearby who fit.
               </p>
               <p>
-                It is a demo: the fourteen neighbours, the community board and the conversations are seeded examples
-                shipped with the app. Nobody is really offering a service, and nothing is bookable.
+                The name is the idea: one person asks, another answers, and the thing gets passed along. No listings,
+                no ratings, no fees — just the shortest line between a need and the person who can meet it.
               </p>
             </>
           ),
@@ -43,37 +43,37 @@ function AboutPage() {
           ),
         },
         {
-          id: "demo",
-          heading: "Why it is only a demo",
+          id: "browser",
+          heading: "Runs in your browser",
           body: (
             <p>
-              There is no account and no server holding your data: your profile, connections and messages live in this
-              browser. That keeps the demo safe to try and keeps the idea honest — see the{" "}
+              Relay keeps your profile, connections and messages on your device — no account, no server holding your
+              data. That makes it safe to try and keeps the idea honest. The{" "}
               <a className="font-bold underline underline-offset-4" href="/privacy">
                 privacy policy
-              </a>
-              .
+              </a>{" "}
+              spells out exactly what is stored.
             </p>
           ),
         },
         {
           id: "who",
-          heading: "Who made it",
+          heading: "Who makes Relay",
           body: (
             <p>
-              Relay is built by Amrito Kundu in Kolkata, as an entry for Cosmo Hacks 2026 — a student hackathon on
-              technology for student and community life. One person, a lot of late evenings, and the neighbourhood
-              outside the window.
+              Relay is made in Kolkata, India, by a small team. We started it because asking a neighbour for help
+              should be as easy as sending a message — and because the person who can fix your sleeve is usually
+              closer than you think.
             </p>
           ),
         },
         {
           id: "next",
-          heading: "What would come next",
+          heading: "Where it goes next",
           body: (
             <p>
-              Real neighbours would need verification and moderation, and a way to report a problem. The plan is to
-              keep the demo honest until those exist — then open it one street at a time.
+              Verification, moderation and a way to report a problem come before real neighbourhoods open. Then Relay
+              grows one street at a time — density first, reach later.
             </p>
           ),
         },

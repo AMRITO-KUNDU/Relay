@@ -98,8 +98,10 @@ function SiteFooter() {
 
       <div className="border-t-thick border-ink">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4 text-xs font-bold uppercase sm:flex-row sm:items-center sm:justify-between md:px-8">
-          <p>© 2026 Relay · a client-side demo</p>
-          <p>Made in Kolkata</p>
+          <p>© 2026 Relay. All rights reserved.</p>
+          <Link to="/contact" className="underline underline-offset-4 hover:text-forest">
+            Contact us
+          </Link>
         </div>
       </div>
     </footer>

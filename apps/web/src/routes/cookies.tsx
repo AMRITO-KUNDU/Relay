@@ -30,7 +30,7 @@ function CookiesPage() {
           body: (
             <>
               <p>
-                Your browser’s local storage keeps the demo on this device between visits: your profile, connections,
+                Your browser’s local storage keeps Relay on this device between visits: your profile, connections,
                 notes, message threads and drafts. It is not sent anywhere.
               </p>
               <p>

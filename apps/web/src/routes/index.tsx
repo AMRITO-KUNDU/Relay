@@ -38,7 +38,7 @@ function Landing() {
           <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 md:grid-cols-[1.05fr_0.95fr] md:items-center md:px-8 md:py-20">
             <div>
               <p className="inline-block rounded-full border-thick border-paper bg-moss px-3 py-1 text-xs font-bold uppercase text-ink shadow-[3px_3px_0_#fff]">
-                A neighbourhood demo
+                A neighbourhood network
               </p>
               <h1 className="mt-6 max-w-xl text-6xl md:text-8xl">
                 The useful person is <span className="text-moss">already nearby.</span>
@@ -64,7 +64,7 @@ function Landing() {
 
             <aside ref={panel} className="slab bg-paper p-4 text-ink" aria-live="polite">
               <p className="inline-block rounded-full border-thick bg-moss px-3 py-1 text-xs font-bold uppercase shadow-hard-sm">
-                Live demo · no sign-up
+                Try it live · no sign-up
               </p>
               <div className="mt-4">
                 <SearchComposer ask={false} onSearch={runDemo} />
@@ -197,7 +197,7 @@ function Landing() {
           <h2 className="text-4xl md:text-6xl">Questions people ask.</h2>
           <div className="mt-8 grid gap-3">
             {[
-              ["Do I need an account?", "No. Relay is a demo that runs entirely in your browser — there is no sign-up, no login and no server holding your data."],
+              ["Do I need an account?", "No. Relay runs entirely in your browser — no sign-up, no login, and no server holding your data."],
               ["How are neighbours ranked?", "By what the sentence is asking for: their skills, what they have on hand, and how far away they are. Each match comes with a reason so you can judge it yourself."],
               ["What if nobody fits?", "Say it a different way, or ask for a smaller piece of the job. If the board has a note that is close, you can always open it and reply there."],
               ["Can I undo a connection?", "Yes. A request you sent can be withdrawn from the person’s page, and Reset demo on your profile puts everything back to the seeded data."],

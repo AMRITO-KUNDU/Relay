@@ -31,9 +31,9 @@ function ContactPage() {
           body: (
             <ul className="ml-5 list-disc gap-1">
               <li>a bug or something that looked wrong on your phone;</li>
-              <li>a neighbourhood skill that should be in the demo;</li>
+              <li>a neighbourhood skill that should be on Relay;</li>
               <li>a question about privacy or the terms;</li>
-              <li>anything from a teacher, a school or a community group.</li>
+              <li>anything from a school, a community group or a local business.</li>
             </ul>
           ),
         },
@@ -52,8 +52,8 @@ function ContactPage() {
           heading: "When to expect a reply",
           body: (
             <p>
-              Relay is a student project, so replies come between school and sleep — usually within a few days. If it
-              is urgent, say so in the subject line.
+              We answer every email ourselves, usually within two working days. If it is urgent, say so in the subject
+              line.
             </p>
           ),
         },

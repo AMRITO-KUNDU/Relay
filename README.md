@@ -2,7 +2,7 @@
 
 **Describe a need. Relay introduces the neighbour who can actually help.**
 
-A neighbourhood demo — ask in a sentence (“my shirt is torn near the sleeve”), see the people nearby
+A neighbourhood network — ask in a sentence (“my shirt is torn near the sleeve”), see the people nearby
 ranked by skill, what they have, and walking time, then request a connection and message. Everything
 runs in the browser: seeded data, no backend, no accounts.
 

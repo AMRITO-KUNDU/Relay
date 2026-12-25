@@ -11,7 +11,7 @@ function FaqPage() {
     <LegalPage
       eyebrow="Help"
       title="Questions people ask"
-      intro="Short answers to the things neighbours, students and teachers have asked about Relay."
+      intro="Short answers to the questions neighbours and organisers ask about Relay."
       sections={[
         {
           id: "what",
@@ -28,8 +28,7 @@ function FaqPage() {
           heading: "Do I need an account?",
           body: (
             <p>
-              No. Relay is a demo that runs entirely in your browser — there is no sign-up, no login and no server
-              holding your data.
+              No. Relay runs entirely in your browser — no sign-up, no login, and no server holding your data.
             </p>
           ),
         },
@@ -82,7 +81,7 @@ function FaqPage() {
           heading: "Are the neighbours real people?",
           body: (
             <p>
-              No. They are seeded example profiles written for the demo. Do not treat a match as an offer or a booking.
+              No. The profiles on Relay are examples written for the preview — treat a match as a suggestion, not a booking.
             </p>
           ),
         },
@@ -101,7 +100,7 @@ function FaqPage() {
           heading: "Who built it?",
           body: (
             <p>
-              Amrito Kundu, in Kolkata, for Cosmo Hacks 2026. More on the{" "}
+              A small team in Kolkata, India. There is more on the{" "}
               <a className="font-bold underline underline-offset-4" href="/about">
                 About
               </a>{" "}
