@@ -13,7 +13,10 @@ export default defineConfig(({ command }) => ({
   plugins: [
     tailwindcss(),
     tanstackStart(),
-    ...(command === "build" ? [nitro({ preset: "vercel" })] : []),
+    // The Vercel project's root is the repository root, so the Build Output
+    // (`.vercel/output`) has to be written there. Nitro's vercel preset would
+    // otherwise put it in apps/web/.vercel/output and Vercel would not see it.
+    ...(command === "build" ? [nitro({ preset: "vercel", output: { dir: "../../.vercel/output" } })] : []),
     viteReact(),
   ],
 }));
