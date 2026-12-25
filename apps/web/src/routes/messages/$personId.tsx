@@ -48,11 +48,13 @@ function ThreadPage() {
 
   return (
     <ChatFrame activeId={person.id}>
-      <div className="flex items-center gap-3 border-b-thick bg-card px-3 py-3">
-        <Link to="/messages" aria-label="All messages" className="inline-flex size-11 items-center justify-center border-thick bg-paper md:hidden">
+      <div className="flex shrink-0 items-center gap-3 border-b-thick bg-card px-3 py-3">
+        <Link to="/messages" aria-label="All messages" className="inline-flex size-11 items-center justify-center rounded-[14px] border-thick bg-paper shadow-hard-sm md:hidden">
           <ArrowLeft className="size-5" />
         </Link>
-        <Monogram name={person.name} id={person.id} size="sm" />
+        <span className="hidden sm:inline-flex">
+          <Monogram name={person.name} id={person.id} size="sm" />
+        </span>
         <div className="min-w-0 flex-1">
           <h1 className="truncate font-display text-2xl">{person.name}</h1>
           <p className="truncate text-xs font-bold">{person.role}</p>
@@ -67,8 +69,8 @@ function ThreadPage() {
               key={message.id}
               className={
                 message.from === "me"
-                  ? "ml-auto max-w-[80%] border-thick bg-forest px-3 py-2 text-paper shadow-hard"
-                  : "mr-auto max-w-[80%] border-thick bg-card px-3 py-2 shadow-hard"
+                  ? "ml-auto max-w-[80%] rounded-[18px] border-thick bg-forest px-3 py-2 text-paper shadow-hard"
+                  : "mr-auto max-w-[80%] rounded-[18px] border-thick bg-card px-3 py-2 shadow-hard"
               }
             >
               <p className="text-sm leading-relaxed">{message.text}</p>

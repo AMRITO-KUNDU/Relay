@@ -27,39 +27,68 @@ export function ChatFrame({ activeId, children }: { activeId?: string; children?
 
   return (
     <AppShell fill>
-      <div className="flex h-full min-h-0">
-        <aside className={cn("h-full w-full flex-col border-ink bg-card md:w-80 md:shrink-0 md:border-r-[3px]", activeId ? "hidden md:flex" : "flex")}>
-          <h1 className="border-b-thick px-4 py-4 text-3xl">Messages</h1>
-          <ul className="min-h-0 flex-1 overflow-y-auto">
-            {ids.length === 0 ? <li className="px-4 py-6 text-sm font-bold">No messages</li> : null}
+      <div className="flex h-full min-h-0 md:gap-4 md:px-6 md:py-5">
+        <aside
+          className={cn(
+            "h-full w-full flex-col bg-paper md:w-96 md:shrink-0",
+            activeId ? "hidden md:flex" : "flex",
+          )}
+        >
+          <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-4 md:px-0 md:pt-0">
+            <h1 className="text-3xl">Messages</h1>
+            <span className="border-thick rounded-full bg-moss px-3 py-1 text-xs font-bold uppercase shadow-hard-sm">
+              {ids.length} {ids.length === 1 ? "thread" : "threads"}
+            </span>
+          </div>
+
+          <ul className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] content-start gap-3 overflow-y-auto px-4 pb-4 md:px-0 md:pr-1">
+            {ids.length === 0 ? (
+              <li className="slab p-5 text-sm font-bold">
+                No threads yet. Connect with someone and the conversation opens here.
+              </li>
+            ) : null}
             {ids.map((id) => {
               const person = neighbourById(id);
               if (!person) return null;
               const last = threads[id]?.at(-1);
               const active = id === activeId;
               return (
-                <li key={id} className="border-b-thick">
+                <li key={id} className="min-w-0">
                   <Link
                     to="/messages/$personId"
                     params={{ personId: id }}
-                    className={cn("flex min-h-16 items-center gap-3 px-3 py-3", active ? "bg-moss" : "bg-card")}
+                    className={cn(
+                      "press flex min-h-16 items-center gap-3 rounded-[22px] border-thick p-3 shadow-hard",
+                      active ? "bg-moss" : "bg-card",
+                    )}
                   >
                     <Monogram name={person.name} id={person.id} size="sm" />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-bold">{person.name}</span>
                       <span className="block truncate text-sm">{last ? last.text : person.area}</span>
                     </span>
-                    {last && (hydrated || last.label) ? <span className="text-xs font-bold">{timeLabel(last.at, last.label)}</span> : null}
+                    {last && (hydrated || last.label) ? (
+                      <span className="shrink-0 text-xs font-bold">{timeLabel(last.at, last.label)}</span>
+                    ) : null}
                   </Link>
                 </li>
               );
             })}
           </ul>
         </aside>
-        <section className={cn("min-h-0 min-w-0 flex-1 flex-col bg-paper", activeId ? "flex" : "hidden md:flex")}>
+
+        <section
+          className={cn(
+            "min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-card md:rounded-[22px] md:border-thick md:shadow-hard",
+            activeId ? "flex" : "hidden md:flex",
+          )}
+        >
           {children ?? (
             <div className="grid h-full place-items-center px-6 text-center">
-              <p className="font-display text-3xl">Pick a conversation</p>
+              <div>
+                <p className="font-display text-3xl">Pick a conversation</p>
+                <p className="mt-2 text-sm font-medium">Your threads live on this device.</p>
+              </div>
             </div>
           )}
         </section>
