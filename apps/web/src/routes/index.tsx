@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CtaBand, PublicShell } from "@/components/public-shell";
 import { EXAMPLE_NEEDS, SearchComposer } from "@/components/search-composer";
@@ -17,12 +17,15 @@ function Landing() {
   // The demo stays on this page: the landing never sends you into the app.
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<RankedNeighbour[] | null>(null);
+  const panel = useRef<HTMLElement>(null);
 
   function runDemo(next: string) {
     const trimmed = next.trim();
     if (trimmed.length < 2) return;
     setQuery(trimmed);
-    setResults(rankNeighbours(trimmed).slice(0, 3));
+    setResults(rankNeighbours(trimmed));
+    // On a phone the panel sits below the hero; bring it into view.
+    requestAnimationFrame(() => panel.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
   }
 
   return (
@@ -47,7 +50,7 @@ function Landing() {
               ))}
             </div>
           </div>
-          <aside className="slab rotate-0 p-4 md:mt-8" aria-live="polite">
+          <aside ref={panel} className="slab rotate-0 p-4 md:mt-8" aria-live="polite">
             <p className="inline-block border-thick rounded-full bg-moss px-3 py-1 text-xs font-bold uppercase shadow-hard-sm">Live demo</p>
             <p className="mt-4 font-display text-3xl leading-none">
               {results ? "Who could help" : "Try it on this page."}
@@ -68,23 +71,28 @@ function Landing() {
             ) : (
               <>
                 <p className="mt-3 text-xs font-bold uppercase">{query}</p>
-                <ul className="mt-2 grid gap-2">
+                <p className="text-xs font-bold">
+                  {results.length} {results.length === 1 ? "neighbour" : "neighbours"} could help
+                </p>
+                <ul className="mt-3 grid gap-2">
                   {results.map((item) => (
-                    <li key={item.person.id} className="border-thick bg-paper px-3 py-2">
-                      <p className="font-display text-lg leading-tight">{item.person.name}</p>
-                      <p className="text-xs font-bold">
-                        {item.person.role} · {item.person.walkMins} min walk
-                      </p>
+                    <li key={item.person.id} className="border-thick rounded-[14px] bg-paper px-3 py-2">
+                      <div className="flex items-baseline justify-between gap-2">
+                        <p className="font-display text-lg leading-tight">{item.person.name}</p>
+                        <p className="shrink-0 text-xs font-bold">{item.person.walkMins} min</p>
+                      </div>
+                      <p className="text-xs font-bold">{item.person.role}</p>
                       <p className="mt-1 text-xs font-medium">{item.why}</p>
+                      <ul className="mt-2 flex flex-wrap gap-1">
+                        {item.person.skills.slice(0, 2).map((skill) => (
+                          <li key={skill} className="tag">
+                            {skill}
+                          </li>
+                        ))}
+                      </ul>
                     </li>
                   ))}
                 </ul>
-                <Link
-                  to="/discover"
-                  className="mt-4 inline-flex min-h-10 items-center border-thick bg-card px-3 text-sm font-bold shadow-hard-sm"
-                >
-                  Open Relay to ask them
-                </Link>
               </>
             )}
           </aside>
