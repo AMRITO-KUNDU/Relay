@@ -6,7 +6,6 @@ import { openMatch } from "@/lib/run-search";
 import { EXAMPLE_NEEDS, SearchComposer } from "@/components/search-composer";
 import { PersonCard } from "@/components/person-card";
 import { PostCard } from "@/components/post-card";
-import { StatCard } from "@/components/stat-card";
 import { AppShell } from "@/components/app-shell";
 import { buttonClass } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -27,7 +26,6 @@ const SKILL_SHORTCUTS = [
 function Discover() {
   const navigate = useNavigate();
   const nearest = [...NEIGHBOURS].sort((a, b) => a.walkMins - b.walkMins).slice(0, 4);
-  const closest = nearest[0]?.walkMins ?? 0;
   const dinner = assembleCrew("I want to host a block dinner");
   const activity = COMMUNITY.slice(0, 4);
 
@@ -38,16 +36,7 @@ function Discover() {
           This week
         </p>
         <h1 className="mt-3 max-w-3xl text-5xl md:text-7xl">Who around you can help?</h1>
-        <p className="mt-3 max-w-xl text-sm font-medium text-muted md:text-base">
-          Say what you need in a sentence — Relay ranks the neighbours nearby and tells you why.
-        </p>
       </div>
-
-      <ul className="mt-8 grid grid-cols-3 gap-3">
-        <StatCard label="Neighbours" value={NEIGHBOURS.length} tone="bg-moss" />
-        <StatCard label="Min away" value={closest} tone="bg-sky" />
-        <StatCard label="On the board" value={COMMUNITY.length} tone="bg-hot" />
-      </ul>
 
       <section className="mt-8 slab p-4 md:p-5">
         <p className="text-xs font-bold uppercase">What do you need?</p>
