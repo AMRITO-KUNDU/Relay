@@ -30,7 +30,7 @@ function EditProfile() {
       services: [...next.services],
       resources: [...next.resources],
     });
-    void navigate({ to: "/you" });
+    void navigate({ to: "/profile" });
   }
 
   return (
