@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Plus } from "lucide-react";
 import { Monogram } from "@/components/monogram";
 import { AppShell } from "@/components/app-shell";
 import { POST_KIND_LABEL } from "@/lib/community";
@@ -22,16 +23,9 @@ function YouPage() {
           <p className="mt-4 max-w-sm text-sm leading-relaxed">{me.bio}</p>
         </div>
 
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
+        <div className="mt-6 flex justify-center">
           <Link to="/profile/edit" className="press inline-flex min-h-11 items-center border-thick bg-card px-5 text-sm font-bold shadow-hard">
             Edit profile
-          </Link>
-          <Link
-            to="/community"
-            onClick={() => requestCompose()}
-            className="press inline-flex min-h-11 items-center border-thick bg-moss px-5 text-sm font-bold shadow-hard"
-          >
-            Create content
           </Link>
         </div>
 
@@ -57,7 +51,7 @@ function YouPage() {
             </div>
             {posts.length === 0 ? (
               <p className="slab mt-3 p-5 text-sm font-bold">
-                Nothing on the board yet. “Create content” puts a request, an offer or an activity in front of the
+                Nothing on the board yet. Tap the + button to put a request, an offer or an activity in front of the
                 neighbourhood.
               </p>
             ) : (
@@ -80,6 +74,16 @@ function YouPage() {
           </section>
         </div>
       </div>
+
+      <Link
+        to="/community"
+        onClick={() => requestCompose()}
+        aria-label="Create content"
+        title="Create content"
+        className="press fixed right-5 bottom-24 z-30 inline-flex size-14 items-center justify-center rounded-full border-thick bg-moss text-ink shadow-hard md:right-8 md:bottom-8"
+      >
+        <Plus className="size-7" strokeWidth={3} aria-hidden="true" />
+      </Link>
     </AppShell>
   );
 }
