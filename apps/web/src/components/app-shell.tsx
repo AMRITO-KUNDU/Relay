@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Compass, MessagesSquare, Sprout, UserRound, Users } from "lucide-react";
+import { Compass, MessagesSquare, Sprout, UserRound } from "lucide-react";
 import { Wordmark } from "@/components/logo";
 import { cn } from "@/lib/utils";
 import { useHydrateRelay, useRelay } from "@/lib/store";
@@ -11,8 +11,7 @@ import { useHydrateRelay, useRelay } from "@/lib/store";
  */
 const TABS = [
   { to: "/discover", label: "Discover", short: "Home", icon: Compass, exact: true },
-  { to: "/community", label: "Community", short: "Local", icon: Sprout, exact: true },
-  { to: "/connections", label: "Connections", short: "Requests", icon: Users, exact: true },
+  { to: "/community", label: "Local", short: "Local", icon: Sprout, exact: true },
   { to: "/messages", label: "Messages", short: "Inbox", icon: MessagesSquare, exact: false },
   { to: "/profile", label: "You", short: "You", icon: UserRound, exact: false },
 ] as const;
@@ -48,7 +47,7 @@ export function AppShell({ children, fill = false }: { children: ReactNode; fill
               >
                 <Icon className="size-4" aria-hidden="true" />
                 <span>{item.label}</span>
-                {item.to === "/connections" && incoming > 0 ? (
+                {item.to === "/community" && incoming > 0 ? (
                   <span className="ml-auto border-2 border-ink bg-forest px-1.5 text-xs text-paper tabular-nums">
                     {incoming}
                   </span>
@@ -85,7 +84,7 @@ export function AppShell({ children, fill = false }: { children: ReactNode; fill
       </div>
 
       <nav className="dock fixed inset-x-0 bottom-0 z-20 border-t-thick border-ink bg-card md:hidden" aria-label="Primary">
-        <ul className="grid grid-cols-5">
+        <ul className="grid grid-cols-4">
           {TABS.map((item) => {
             const active = item.exact ? pathname === item.to : pathname === item.to || pathname.startsWith(`${item.to}/`);
             const Icon = item.icon;
@@ -101,7 +100,7 @@ export function AppShell({ children, fill = false }: { children: ReactNode; fill
                 >
                   <span className="relative">
                     <Icon className="size-5" aria-hidden="true" />
-                    {item.to === "/connections" && incoming > 0 ? (
+                    {item.to === "/community" && incoming > 0 ? (
                       <span className="absolute -top-1 -right-2 size-2 border border-ink bg-forest" />
                     ) : null}
                   </span>

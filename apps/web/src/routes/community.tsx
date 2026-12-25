@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { AppShell } from "@/components/app-shell";
+import { ConnectionList } from "@/components/connection-list";
 import { COMMUNITY, POST_KIND_LABEL } from "@/lib/community";
 import { neighbourById } from "@/lib/people";
 import { useRelay } from "@/lib/store";
@@ -23,6 +24,9 @@ function CommunityPage() {
   const addPost = useRelay((state) => state.addPost);
   const pendingCompose = useRelay((state) => state.pendingCompose);
   const takeCompose = useRelay((state) => state.takeCompose);
+  const connections = useRelay((state) => state.connections);
+  const incoming = Object.values(connections).filter((status) => status === "incoming").length;
+  const [view, setView] = useState<"board" | "connections">("board");
   const [filter, setFilter] = useState<(typeof FILTERS)[number]["id"]>("all");
   const [open, setOpen] = useState(false);
   const [kind, setKind] = useState<PostKind>("request");
@@ -39,7 +43,37 @@ function CommunityPage() {
 
   return (
     <AppShell>
-      <h1 className="text-5xl md:text-6xl">Community</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-5xl md:text-6xl">Local</h1>
+        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Local">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={view === "board"}
+            className={view === "board" ? "chip chip-on press" : "chip press"}
+            onClick={() => setView("board")}
+          >
+            Board
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={view === "connections"}
+            className={view === "connections" ? "chip chip-on press" : "chip press"}
+            onClick={() => setView("connections")}
+          >
+            Connections
+            {incoming > 0 ? <span className="ml-2 tabular-nums">{incoming}</span> : null}
+          </button>
+        </div>
+      </div>
+
+      {view === "connections" ? (
+        <div className="mt-6">
+          <ConnectionList />
+        </div>
+      ) : (
+        <>
 
       <div className="mt-6 flex flex-wrap gap-2">
         {FILTERS.map((item) => (
@@ -154,6 +188,8 @@ function CommunityPage() {
           );
         })}
       </ul>
+        </>
+      )}
     </AppShell>
   );
 }
