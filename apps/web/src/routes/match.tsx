@@ -82,7 +82,13 @@ function MatchPage() {
         </div>
       ) : (
         <>
-          <h1 className="mt-6 max-w-3xl text-4xl md:text-5xl">“{q.charAt(0).toUpperCase() + q.slice(1)}”</h1>
+          {/* The query is already in the search box above; a heading that repeats
+              the same sentence just reads like the page failed to load. */}
+          <h1 className="mt-6 max-w-3xl text-4xl md:text-5xl">
+            {visible.length === 0
+              ? "No one fits yet"
+              : `${visible.length} ${visible.length === 1 ? "neighbour" : "neighbours"} could help`}
+          </h1>
 
           <div className="mt-5 flex flex-wrap gap-2">
             <FilterChip pressed={closer} onClick={() => setCloser((value) => !value)}>

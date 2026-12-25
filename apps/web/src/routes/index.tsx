@@ -15,14 +15,12 @@ const JOBS = [
 
 function Landing() {
   // The demo stays on this page: the landing never sends you into the app.
-  const [query, setQuery] = useState("");
   const [results, setResults] = useState<RankedNeighbour[] | null>(null);
   const panel = useRef<HTMLElement>(null);
 
   function runDemo(next: string) {
     const trimmed = next.trim();
     if (trimmed.length < 2) return;
-    setQuery(trimmed);
     setResults(rankNeighbours(trimmed));
     // On a phone the panel sits below the hero; bring it into view.
     requestAnimationFrame(() => panel.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
@@ -70,7 +68,6 @@ function Landing() {
               </p>
             ) : (
               <>
-                <p className="mt-3 text-xs font-bold uppercase">{query}</p>
                 <p className="text-xs font-bold">
                   {results.length} {results.length === 1 ? "neighbour" : "neighbours"} could help
                 </p>
