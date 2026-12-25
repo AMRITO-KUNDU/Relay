@@ -3,6 +3,7 @@ import { Plus } from "lucide-react";
 import { Monogram } from "@/components/monogram";
 import { AppShell } from "@/components/app-shell";
 import { POST_KIND_LABEL } from "@/lib/community";
+import { neighbourById } from "@/lib/people";
 import { useRelay } from "@/lib/store";
 
 export const Route = createFileRoute("/profile")({ component: YouPage });
@@ -10,37 +11,74 @@ export const Route = createFileRoute("/profile")({ component: YouPage });
 function YouPage() {
   const me = useRelay((state) => state.me);
   const posts = useRelay((state) => state.posts);
+  const connections = useRelay((state) => state.connections);
   const requestCompose = useRelay((state) => state.requestCompose);
   const professional = me.accountKind === "professional";
 
+  const connected = Object.entries(connections)
+    .filter(([, status]) => status === "connected")
+    .map(([id]) => neighbourById(id))
+    .filter((person) => person !== undefined);
+  const incoming = Object.values(connections).filter((status) => status === "incoming").length;
+  const outgoing = Object.values(connections).filter((status) => status === "outgoing").length;
+
   return (
     <AppShell>
-      <div className="mx-auto max-w-xl">
-        <div className="flex flex-col items-center text-center">
-          <Monogram name={me.name || "You"} id="me" size="lg" />
-          <h1 className="mt-4 text-5xl">{me.name || "Your name"}</h1>
-          <p className="mt-1 text-sm font-bold">{professional ? me.practice || me.area : me.area}</p>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed">{me.bio}</p>
-        </div>
+      <div className="grid gap-6 lg:grid-cols-[1.35fr_1fr] lg:items-start">
+        <div className="grid gap-6">
+          <section className="slab overflow-hidden">
+            <div className="flex flex-wrap items-center gap-4 border-b-thick bg-moss px-5 py-5">
+              <Monogram name={me.name || "You"} id="me" size="lg" />
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-bold uppercase">{professional ? "Professional" : "Personal"}</p>
+                <h1 className="text-3xl break-words md:text-5xl">{me.name || "Your name"}</h1>
+                <p className="text-sm font-bold">{professional ? me.practice || me.area : me.area}</p>
+              </div>
+            </div>
+            <div className="p-5">
+              <p className="text-sm leading-relaxed">{me.bio}</p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                <Link
+                  to="/profile/edit"
+                  className="press inline-flex min-h-11 items-center rounded-[12px] border-thick bg-card px-5 text-sm font-bold shadow-hard"
+                >
+                  Edit profile
+                </Link>
+                <Link
+                  to="/community"
+                  onClick={() => requestCompose()}
+                  className="press inline-flex min-h-11 items-center rounded-[12px] border-thick bg-moss px-5 text-sm font-bold shadow-hard"
+                >
+                  Create content
+                </Link>
+              </div>
+            </div>
+          </section>
 
-        <div className="mt-6 flex justify-center">
-          <Link to="/profile/edit" className="press inline-flex min-h-11 items-center border-thick bg-card px-5 text-sm font-bold shadow-hard">
-            Edit profile
-          </Link>
-        </div>
+          <ul className="grid grid-cols-3 gap-3">
+            <StatCard label="Connected" value={connected.length} tone="bg-moss" />
+            <StatCard label="Requests" value={incoming + outgoing} tone="bg-sky" />
+            <StatCard label="Posts" value={posts.length} tone="bg-forest text-paper" />
+          </ul>
 
-        <div className="mt-10 grid gap-8 text-left">
-          {professional ? (
-            <>
-              {me.showOffers ? <ChipRow title="Offers" items={me.services} /> : null}
-              <ChipRow title="On hand" items={me.resources} />
-            </>
-          ) : (
-            <>
-              {me.showSkills ? <ChipRow title="Skills" items={me.skills} /> : null}
-              <ChipRow title="Interests" items={me.interests} />
-            </>
-          )}
+          <section className="slab p-5">
+            {professional ? (
+              <div className="grid gap-5">
+                {me.showOffers ? <ChipRow title="Offers" items={me.services} /> : null}
+                <ChipRow title="On hand" items={me.resources} />
+                {me.hours ? (
+                  <p className="text-sm font-bold">
+                    Hours: <span className="font-medium">{me.hours}</span>
+                  </p>
+                ) : null}
+              </div>
+            ) : (
+              <div className="grid gap-5">
+                {me.showSkills ? <ChipRow title="Skills" items={me.skills} /> : null}
+                <ChipRow title="Interests" items={me.interests} />
+              </div>
+            )}
+          </section>
 
           <section>
             <div className="flex items-center justify-between gap-3">
@@ -73,6 +111,65 @@ function YouPage() {
             </Link>
           </section>
         </div>
+
+        <div className="grid gap-6">
+          <section className="slab p-5">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-2xl">Connections</h2>
+              {incoming > 0 ? (
+                <span className="border-thick rounded-full bg-hot px-3 py-1 text-xs font-bold uppercase shadow-hard-sm">
+                  {incoming} waiting
+                </span>
+              ) : null}
+            </div>
+            {connected.length === 0 ? (
+              <p className="mt-3 text-sm font-bold">Nobody yet. Find someone on Discover.</p>
+            ) : (
+              <ul className="mt-4 grid gap-2">
+                {connected.map((person) => (
+                  <li key={person.id}>
+                    <Link
+                      to="/messages/$personId"
+                      params={{ personId: person.id }}
+                      className="press flex items-center gap-3 rounded-[16px] border-thick bg-paper px-3 py-2"
+                    >
+                      <Monogram name={person.name} id={person.id} size="sm" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-bold">{person.name}</span>
+                        <span className="block truncate text-xs">{person.role}</span>
+                      </span>
+                      <span className="text-xs font-bold uppercase">Message</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <Link to="/community" className="mt-4 inline-flex min-h-11 items-center text-sm font-bold underline underline-offset-4">
+              Requests and the board live in Local
+            </Link>
+          </section>
+
+          <section className="slab p-5">
+            <h2 className="text-2xl">Who can find you</h2>
+            <dl className="mt-4 grid gap-3 text-sm font-bold">
+              <SwitchRow label="Visible in search" on={me.visibleInSearch} />
+              {professional ? (
+                <>
+                  <SwitchRow label="Accepting clients" on={me.acceptingClients} />
+                  <SwitchRow label="Show offers" on={me.showOffers} />
+                </>
+              ) : (
+                <>
+                  <SwitchRow label="Open to requests" on={me.openToRequests} />
+                  <SwitchRow label="Show skills" on={me.showSkills} />
+                </>
+              )}
+            </dl>
+            <Link to="/profile/edit" className="mt-4 inline-flex min-h-11 items-center text-sm font-bold underline underline-offset-4">
+              Change these in Edit profile
+            </Link>
+          </section>
+        </div>
       </div>
 
       <Link
@@ -88,11 +185,37 @@ function YouPage() {
   );
 }
 
+function StatCard({ label, value, tone }: { label: string; value: number; tone: string }) {
+  return (
+    <li className="slab overflow-hidden">
+      <p className={`border-b-thick px-4 py-2 text-xs font-bold uppercase ${tone}`}>{label}</p>
+      <p className="px-4 py-4 font-display text-5xl leading-none tabular-nums">{value}</p>
+    </li>
+  );
+}
+
+function SwitchRow({ label, on }: { label: string; on: boolean }) {
+  return (
+    <div className="flex items-center justify-between gap-3">
+      <dt>{label}</dt>
+      <dd
+        className={
+          on
+            ? "border-thick rounded-full bg-moss px-3 py-0.5 text-xs font-bold uppercase shadow-hard-sm"
+            : "border-thick rounded-full bg-paper px-3 py-0.5 text-xs font-bold uppercase"
+        }
+      >
+        {on ? "On" : "Off"}
+      </dd>
+    </div>
+  );
+}
+
 function ChipRow({ title, items }: { title: string; items: string[] }) {
   if (items.length === 0) return null;
   return (
-    <section>
-      <h2 className="text-3xl">{title}</h2>
+    <div>
+      <h2 className="text-2xl">{title}</h2>
       <ul className="mt-3 flex flex-wrap gap-2">
         {items.map((item) => (
           <li key={item} className="tag">
@@ -100,6 +223,6 @@ function ChipRow({ title, items }: { title: string; items: string[] }) {
           </li>
         ))}
       </ul>
-    </section>
+    </div>
   );
 }
