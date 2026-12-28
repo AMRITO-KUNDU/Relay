@@ -12,6 +12,14 @@ npm install
 npm run dev        # http://localhost:8080
 ```
 
+## Environment
+
+| Variable | What it does | Without it |
+| --- | --- | --- |
+| `GROQ_API_KEY` | Lets “Ask Relay to explain” write its reasons with Groq (`openai/gpt-oss-120b`) | the button says the model is unavailable; the on-device reasons still show |
+
+Real places next to a search come from OpenStreetMap’s Overpass API — no key, nothing to configure.
+
 ## Architecture
 
 Two shells, because a landing page and the product are different places:

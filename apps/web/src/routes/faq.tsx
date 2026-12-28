@@ -68,7 +68,7 @@ function FaqPage() {
           body: (
             <p>
               It stays in this browser. Nothing is sent to us. The one exception is the optional “Ask Relay to
-              explain” button, which sends your sentence and the shortlist to xAI — see the{" "}
+              explain” button, which sends your sentence and the shortlist to Groq — see the{" "}
               <a className="font-bold underline underline-offset-4" href="/privacy">
                 privacy policy
               </a>

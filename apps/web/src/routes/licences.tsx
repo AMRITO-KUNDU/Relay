@@ -42,6 +42,16 @@ function LicencesPage() {
           ),
         },
         {
+          id: "data",
+          heading: "Map data",
+          body: (
+            <p>
+              The real places shown next to a search come from OpenStreetMap, © OpenStreetMap contributors, used
+              under the Open Database Licence (ODbL). The explanations are written by a model served through Groq.
+            </p>
+          ),
+        },
+        {
           id: "content",
           heading: "Content",
           body: (

@@ -75,8 +75,13 @@ function PrivacyPage() {
               <p>
                 When you press <strong>Ask Relay to explain</strong>, the sentence you searched for and a short list of
                 the matching neighbours (their name, role, area, walking time, skills and what they offer) are sent to
-                xAI’s API to write the explanation. Nothing else from your device is included — not your profile, not
+                Groq’s API to write the explanation. Nothing else from your device is included — not your profile, not
                 your messages, not your connections.
+              </p>
+              <p>
+                Every search also asks OpenStreetMap’s Overpass API for real places near Ballygunge that fit the words
+                you used. That request carries only a map filter (a category such as “tailor” and a fixed point in
+                Kolkata) — not your sentence, not anything about you.
               </p>
               <p>
                 If the site is not configured with a model key, the button simply falls back to the on-device

@@ -127,7 +127,7 @@ export const explainMatch = createServerFn({ method: "POST" })
     return { query, candidates };
   })
   .handler(async ({ data }): Promise<AiResult> => {
-    const apiKey = process.env.XAI_API_KEY;
+    const apiKey = process.env.GROQ_API_KEY;
     if (!apiKey) {
       return { ok: false, error: "Relay’s model isn’t available here. On-device matches still work." };
     }
@@ -144,7 +144,7 @@ export const explainMatch = createServerFn({ method: "POST" })
       .join("\n");
 
     try {
-      const response = await fetch("https://api.x.ai/v1/chat/completions", {
+      const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST",
         signal: AbortSignal.timeout(20_000),
         headers: {
@@ -152,7 +152,7 @@ export const explainMatch = createServerFn({ method: "POST" })
           Authorization: `Bearer ${apiKey}`,
         },
         body: JSON.stringify({
-          model: "grok-4.5",
+          model: "openai/gpt-oss-120b",
           temperature: 0.3,
           max_tokens: 700,
           response_format: { type: "json_object" },

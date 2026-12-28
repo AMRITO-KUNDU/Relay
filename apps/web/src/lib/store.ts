@@ -7,18 +7,18 @@ import type { AiExplanation } from "@/lib/types";
 export const SEED_ME: MeProfile = {
   name: "Anonymous neighbour",
   area: "Ballygunge",
-  bio: "A demo profile — no name, no email, nothing personal. Edit it and Relay becomes yours.",
-  skills: ["Writing", "Product thinking", "Neighbourhood walks"],
-  interests: ["Food", "Cities", "Books"],
-  services: ["Edit a paragraph", "Talk through a half-formed idea"],
-  resources: ["A quiet desk most afternoons"],
+  bio: "",
+  skills: [],
+  interests: [],
+  services: [],
+  resources: [],
   openToRequests: true,
   showSkills: true,
   showOffers: true,
   visibleInSearch: true,
   accountKind: "personal",
-  practice: "Neighbourhood product help",
-  hours: "Evenings and weekends",
+  practice: "",
+  hours: "",
   acceptingClients: false,
 };
 
@@ -234,7 +234,7 @@ export const useRelay = create<RelayState>()(
         }),
     }),
     {
-      name: "relay-demo-v2",
+      name: "relay-demo-v3",
       skipHydration: true,
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({

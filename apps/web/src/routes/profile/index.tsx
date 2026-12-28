@@ -21,6 +21,9 @@ function YouPage() {
     .filter((person) => person !== undefined);
   const incoming = Object.values(connections).filter((status) => status === "incoming").length;
   const outgoing = Object.values(connections).filter((status) => status === "outgoing").length;
+  const hasChips = professional
+    ? (me.showOffers && me.services.length > 0) || me.resources.length > 0 || Boolean(me.hours)
+    : (me.showSkills && me.skills.length > 0) || me.interests.length > 0;
 
   return (
     <AppShell>
@@ -39,7 +42,11 @@ function YouPage() {
               </div>
             </div>
             <div className="p-5">
-              <p className="text-sm leading-relaxed">{me.bio}</p>
+              {me.bio ? (
+                <p className="text-sm leading-relaxed">{me.bio}</p>
+              ) : (
+                <p className="text-sm font-medium text-muted">No bio yet — Edit profile to write one.</p>
+              )}
               <div className="mt-5 flex flex-wrap gap-2">
                 <Link
                   to="/profile/edit"
@@ -64,6 +71,7 @@ function YouPage() {
             <StatCard label="Posts" value={posts.length} tone="bg-forest text-paper" />
           </ul>
 
+          {hasChips ? (
           <section className="slab p-5">
             {professional ? (
               <div className="grid gap-5">
@@ -82,6 +90,7 @@ function YouPage() {
               </div>
             )}
           </section>
+          ) : null}
 
           <section>
             <div className="flex items-center justify-between gap-3">

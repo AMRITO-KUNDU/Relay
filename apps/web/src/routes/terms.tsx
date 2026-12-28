@@ -92,9 +92,9 @@ function TermsPage() {
           heading: "Third-party services",
           body: (
             <p>
-              Relay relies on a hosting provider to serve its pages and, for the optional explanation feature, on
-              xAI’s API. Those services have their own terms. We are not responsible for them or for links that take
-              you off Relay.
+              Relay relies on a hosting provider to serve its pages, on Groq’s API for the optional explanation
+              feature and on OpenStreetMap’s Overpass API for the real places shown next to a search. Those services
+              have their own terms. We are not responsible for them or for links that take you off Relay.
             </p>
           ),
         },

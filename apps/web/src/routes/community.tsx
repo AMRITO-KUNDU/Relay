@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { AppShell } from "@/components/app-shell";
 import { ConnectionList } from "@/components/connection-list";
 import { PostCard } from "@/components/post-card";
-import { StatCard } from "@/components/stat-card";
 import { COMMUNITY, POST_KIND_LABEL } from "@/lib/community";
 import { neighbourById } from "@/lib/people";
 import { useRelay } from "@/lib/store";
@@ -47,16 +46,8 @@ function CommunityPage() {
 
   return (
     <AppShell>
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <p className="inline-block rounded-full border-thick bg-moss px-3 py-1 text-xs font-bold uppercase shadow-hard-sm">
-            The board
-          </p>
-          <h1 className="mt-3 text-5xl md:text-6xl">Local</h1>
-          <p className="mt-2 max-w-lg text-sm font-medium text-muted">
-            What neighbours are asking for, offering and organising this week.
-          </p>
-        </div>
+      <h1 className="sr-only">Local</h1>
+      <div className="flex items-center justify-end">
         <button
           type="button"
           onClick={() => setRequestsOpen(true)}
@@ -72,12 +63,6 @@ function CommunityPage() {
           ) : null}
         </button>
       </div>
-
-      <ul className="mt-8 grid grid-cols-3 gap-3">
-        <StatCard label="On the board" value={allPosts.length} tone="bg-moss" />
-        <StatCard label="Yours" value={mine.length} tone="bg-sky" />
-        <StatCard label="Waiting on you" value={incoming} tone="bg-hot" />
-      </ul>
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2">

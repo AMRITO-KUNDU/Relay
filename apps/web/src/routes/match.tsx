@@ -1,6 +1,6 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { Button } from "@/components/ui/button";
+import { Button, buttonClass } from "@/components/ui/button";
 import { Monogram } from "@/components/monogram";
 import { CallButton, ChatButton } from "@/components/contact-buttons";
 import { SearchComposer } from "@/components/search-composer";
@@ -8,6 +8,7 @@ import { AppShell } from "@/components/app-shell";
 import { assembleCrew, rankNeighbours } from "@/lib/match";
 import { neighbourById } from "@/lib/people";
 import { askRelay, openMatch } from "@/lib/run-search";
+import { nearbyPlaces, type RealPlace } from "@/lib/server/places";
 import { normQuery, useRelay } from "@/lib/store";
 
 export const Route = createFileRoute("/match")({
@@ -22,6 +23,36 @@ function MatchPage() {
   const navigate = useNavigate();
   const key = normQuery(q);
   const explanation = useRelay((state) => state.aiByQuery[key]);
+  const [places, setPlaces] = useState<RealPlace[] | null>(null);
+  const [placesState, setPlacesState] = useState<"idle" | "loading" | "error" | "ready">("idle");
+
+  useEffect(() => {
+    if (!q || q.trim().length < 2) {
+      setPlaces(null);
+      setPlacesState("idle");
+      return;
+    }
+    let alive = true;
+    setPlacesState("loading");
+    setPlaces(null);
+    nearbyPlaces({ data: { query: q } })
+      .then((result) => {
+        if (!alive) return;
+        if (result.ok) {
+          setPlaces(result.places);
+          setPlacesState("ready");
+        } else {
+          setPlacesState("error");
+        }
+      })
+      .catch(() => {
+        if (alive) setPlacesState("error");
+      });
+    return () => {
+      alive = false;
+    };
+  }, [q]);
+
   const status = useRelay((state) => state.aiStatus[key] ?? "idle");
   const error = useRelay((state) => state.aiError[key]);
   const [closer, setCloser] = useState(false);
@@ -149,6 +180,48 @@ function MatchPage() {
               ))}
             </ul>
           )}
+
+          <section className="mt-10">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="text-3xl">Real places nearby</h2>
+              <span className="border-thick rounded-full bg-sky px-3 py-1 text-xs font-bold uppercase shadow-hard-sm">
+                OpenStreetMap
+              </span>
+            </div>
+            <p className="mt-1 text-sm text-muted">
+              Actual shops around Ballygunge that answer the words you used.
+            </p>
+            {placesState === "loading" ? <p className="mt-4 text-sm font-bold">Looking around the map…</p> : null}
+            {placesState === "error" ? (
+              <p className="mt-4 text-sm font-bold">The map service is out of reach right now.</p>
+            ) : null}
+            {placesState === "ready" && places && places.length === 0 ? (
+              <p className="mt-4 text-sm font-bold">Nothing listed for that around here yet.</p>
+            ) : null}
+            {places && places.length > 0 ? (
+              <ul className="mt-4 grid gap-3 md:grid-cols-2">
+                {places.map((place) => (
+                  <li key={place.id} className="slab flex items-center justify-between gap-3 p-4">
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold uppercase text-forest">{place.kind}</p>
+                      <p className="mt-1 truncate font-display text-xl">{place.name}</p>
+                      <p className="text-sm font-bold">
+                        {place.area} · {place.walkMins} min walk
+                      </p>
+                    </div>
+                    <a
+                      href={place.osmUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={buttonClass({ tone: "line" })}
+                    >
+                      Map
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </section>
 
           {crew && crew.members.length >= 2 ? (
             <section className="mt-10 slab bg-moss p-5 md:p-7">

@@ -207,7 +207,7 @@ function Landing() {
               ["How are neighbours ranked?", "By what the sentence is asking for: their skills, what they have on hand, and how far away they are. Each match comes with a reason so you can judge it yourself."],
               ["What if nobody fits?", "Say it a different way, or ask for a smaller piece of the job. If the board has a note that is close, you can always open it and reply there."],
               ["Can I undo a connection?", "Yes. A request you sent can be withdrawn from the person’s page, and Reset demo on your profile puts everything back to the seeded data."],
-              ["What happens to my data?", "It stays in this browser. Nothing is sent to us. The one exception is the optional “Ask Relay to explain” button, which sends your sentence and the shortlist to xAI — see the privacy policy."],
+              ["What happens to my data?", "It stays in this browser. Nothing is sent to us. The one exception is the optional “Ask Relay to explain” button, which sends your sentence and the shortlist to Groq — see the privacy policy."],
             ].map(([q, a]) => (
               <details key={q} className="slab group p-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-xl font-bold">

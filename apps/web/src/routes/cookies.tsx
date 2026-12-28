@@ -45,9 +45,10 @@ function CookiesPage() {
           heading: "Third-party cookies",
           body: (
             <p>
-              Relay loads no analytics, pixels or trackers, and embeds nothing from third parties. The one external
-              request is the optional “Ask Relay to explain” call to xAI, which carries your sentence and the
-              shortlist — not a cookie.
+              Relay loads no analytics, pixels or trackers, and embeds nothing from third parties. The two external
+              requests are the optional “Ask Relay to explain” call to Groq (your sentence and the shortlist) and the
+              OpenStreetMap lookup behind “Real places nearby” (a map filter, nothing about you) — neither is a
+              cookie.
             </p>
           ),
         },
