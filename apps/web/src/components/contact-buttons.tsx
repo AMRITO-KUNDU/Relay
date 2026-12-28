@@ -6,13 +6,18 @@ import { Monogram } from "@/components/monogram";
 import { neighbourById } from "@/lib/people";
 import { useRelay } from "@/lib/store";
 
-export function CallButton({ personId }: { personId: string }) {
+export function CallButton({ personId, compact = false }: { personId: string; compact?: boolean }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" className={buttonClass({ tone: "line" })} onClick={() => setOpen(true)}>
+      <button
+        type="button"
+        aria-label={compact ? "Call" : undefined}
+        className={buttonClass({ tone: "line" }) + (compact ? " px-3 sm:px-5" : "")}
+        onClick={() => setOpen(true)}
+      >
         <Phone className="size-4" aria-hidden="true" />
-        Call
+        <span className={compact ? "hidden sm:inline" : undefined}>Call</span>
       </button>
       {open ? <CallOverlay personId={personId} onClose={() => setOpen(false)} /> : null}
     </>

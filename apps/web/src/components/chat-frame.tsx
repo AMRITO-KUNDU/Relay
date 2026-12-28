@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { Plus, Search } from "lucide-react";
 import { Monogram } from "@/components/monogram";
 import { AppShell } from "@/components/app-shell";
 import { cn } from "@/lib/utils";
@@ -16,14 +18,47 @@ function timeLabel(at: number, label?: string): string {
   return `${Math.round(hours / 24)}d`;
 }
 
+const FILTERS = [
+  { id: "all", label: "All" },
+  { id: "unread", label: "Unread" },
+] as const;
+
 export function ChatFrame({ activeId, children }: { activeId?: string; children?: ReactNode }) {
   const connections = useRelay((state) => state.connections);
   const threads = useRelay((state) => state.threads);
   const hydrated = useRelay((state) => state.hydrated);
-  const ids = Object.entries(connections)
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState<(typeof FILTERS)[number]["id"]>("all");
+
+  const rows = Object.entries(connections)
     .filter(([, status]) => status === "connected")
-    .map(([id]) => id)
-    .sort((a, b) => (threads[b]?.at(-1)?.at ?? 0) - (threads[a]?.at(-1)?.at ?? 0));
+    .map(([id]) => {
+      const person = neighbourById(id);
+      const messages = threads[id] ?? [];
+      const last = messages.at(-1);
+      // messages from them after your last reply
+      let unread = 0;
+      for (let i = messages.length - 1; i >= 0; i -= 1) {
+        if (messages[i]?.from === "them") unread += 1;
+        else break;
+      }
+      return { id, person, last, unread };
+    })
+    .filter((row) => row.person !== undefined)
+    .sort((a, b) => (b.last?.at ?? 0) - (a.last?.at ?? 0));
+
+  const needle = query.trim().toLowerCase();
+  const visible = rows.filter((row) => {
+    if (filter === "unread" && row.unread === 0) return false;
+    if (!needle) return true;
+    const person = row.person!;
+    return (
+      person.name.toLowerCase().includes(needle) ||
+      person.role.toLowerCase().includes(needle) ||
+      (row.last?.text ?? "").toLowerCase().includes(needle)
+    );
+  });
 
   return (
     <AppShell fill>
@@ -34,42 +69,109 @@ export function ChatFrame({ activeId, children }: { activeId?: string; children?
             activeId ? "hidden md:flex" : "flex",
           )}
         >
-          <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-4 md:px-0 md:pt-0">
-            <h1 className="text-3xl">Messages</h1>
-            <span className="border-thick rounded-full bg-moss px-3 py-1 text-xs font-bold uppercase shadow-hard-sm">
-              {ids.length} {ids.length === 1 ? "thread" : "threads"}
-            </span>
+          <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-3 md:px-0 md:pt-0">
+            <h1 className="inline-block rounded-[14px] border-thick bg-moss px-4 py-2 font-display text-4xl leading-none shadow-hard">
+              Chats
+            </h1>
+            <div className="flex shrink-0 gap-2">
+              <button
+                type="button"
+                onClick={() => setSearchOpen((open) => !open)}
+                aria-label="Search chats"
+                aria-pressed={searchOpen}
+                className={cn(
+                  "press inline-flex size-12 items-center justify-center rounded-[14px] border-thick shadow-hard",
+                  searchOpen ? "bg-sky" : "bg-card",
+                )}
+              >
+                <Search className="size-5" aria-hidden="true" />
+              </button>
+              <Link
+                to="/discover"
+                aria-label="Find someone to talk to"
+                title="Find someone to talk to"
+                className="press inline-flex size-12 items-center justify-center rounded-[14px] border-thick bg-moss shadow-hard"
+              >
+                <Plus className="size-5" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+
+          {searchOpen ? (
+            <div className="px-4 pb-3 md:px-0">
+              <label htmlFor="chat-search" className="sr-only">
+                Search chats
+              </label>
+              <input
+                id="chat-search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Search chats"
+                autoComplete="off"
+                className="field"
+              />
+            </div>
+          ) : null}
+
+          <div className="flex flex-wrap gap-2 px-4 pb-3 md:px-0">
+            {FILTERS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={filter === item.id}
+                className={filter === item.id ? "chip chip-on press" : "chip press"}
+                onClick={() => setFilter(item.id)}
+              >
+                {item.label}
+                {item.id === "unread" && rows.some((row) => row.unread > 0)
+                  ? ` ${rows.filter((row) => row.unread > 0).length}`
+                  : ""}
+              </button>
+            ))}
           </div>
 
           <ul className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] content-start gap-3 overflow-y-auto px-4 pb-4 md:px-0 md:pr-1">
-            {ids.length === 0 ? (
+            {visible.length === 0 ? (
               <li className="slab p-5 text-sm font-bold">
-                No threads yet. Connect with someone and the conversation opens here.
+                {rows.length === 0
+                  ? "No chats yet. Connect with someone and the conversation opens here."
+                  : filter === "unread"
+                    ? "Nothing unread — you are all caught up."
+                    : "No chats match that search."}
               </li>
             ) : null}
-            {ids.map((id) => {
-              const person = neighbourById(id);
-              if (!person) return null;
-              const last = threads[id]?.at(-1);
-              const active = id === activeId;
+            {visible.map((row) => {
+              const person = row.person!;
+              const active = row.id === activeId;
               return (
-                <li key={id} className="min-w-0">
+                <li key={row.id} className="min-w-0">
                   <Link
                     to="/messages/$personId"
-                    params={{ personId: id }}
+                    params={{ personId: row.id }}
                     className={cn(
-                      "press flex min-h-16 items-center gap-3 rounded-[22px] border-thick p-3 shadow-hard",
+                      "press flex min-h-20 items-center gap-3 rounded-[22px] border-thick p-3 shadow-hard",
                       active ? "bg-moss" : "bg-card",
                     )}
                   >
-                    <Monogram name={person.name} id={person.id} size="sm" />
+                    <Monogram name={person.name} id={person.id} />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate font-bold">{person.name}</span>
-                      <span className="block truncate text-sm">{last ? last.text : person.area}</span>
+                      <span className="block truncate text-lg font-bold">{person.name}</span>
+                      <span className="block truncate text-sm">
+                        {row.last
+                          ? `${row.last.from === "me" ? "You: " : ""}${row.last.text}`
+                          : `${person.role} · ${person.area}`}
+                      </span>
                     </span>
-                    {last && (hydrated || last.label) ? (
-                      <span className="shrink-0 text-xs font-bold">{timeLabel(last.at, last.label)}</span>
-                    ) : null}
+                    <span className="flex shrink-0 flex-col items-end gap-1.5 self-start pt-1">
+                      {row.last && (hydrated || row.last.label) ? (
+                        <span className="text-xs font-bold">{timeLabel(row.last.at, row.last.label)}</span>
+                      ) : null}
+                      {row.unread > 0 ? (
+                        <span className="inline-flex min-w-7 items-center justify-center rounded-[8px] border-thick bg-moss px-1.5 py-0.5 text-xs font-bold tabular-nums shadow-hard-sm">
+                          {row.unread}
+                        </span>
+                      ) : null}
+                    </span>
                   </Link>
                 </li>
               );
@@ -87,7 +189,7 @@ export function ChatFrame({ activeId, children }: { activeId?: string; children?
             <div className="grid h-full place-items-center px-6 text-center">
               <div>
                 <p className="font-display text-3xl">Pick a conversation</p>
-                <p className="mt-2 text-sm font-medium">Your threads live on this device.</p>
+                <p className="mt-2 text-sm font-medium">Your chats live on this device.</p>
               </div>
             </div>
           )}

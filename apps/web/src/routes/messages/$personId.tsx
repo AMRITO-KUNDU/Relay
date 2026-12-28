@@ -52,14 +52,12 @@ function ThreadPage() {
         <Link to="/messages" aria-label="All messages" className="inline-flex size-11 items-center justify-center rounded-[14px] border-thick bg-paper shadow-hard-sm md:hidden">
           <ArrowLeft className="size-5" />
         </Link>
-        <span className="hidden sm:inline-flex">
-          <Monogram name={person.name} id={person.id} size="sm" />
-        </span>
+        <Monogram name={person.name} id={person.id} size="sm" />
         <div className="min-w-0 flex-1">
-          <h1 className="truncate font-display text-2xl">{person.name}</h1>
+          <h1 className="truncate font-display text-xl md:text-2xl">{person.name}</h1>
           <p className="truncate text-xs font-bold">{person.role}</p>
         </div>
-        <CallButton personId={person.id} />
+        <CallButton personId={person.id} compact />
       </div>
       <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto px-3 py-4">
         <ul className="flex min-h-full flex-col justify-end gap-2" aria-live="polite">
