@@ -24,7 +24,7 @@ function EditProfile() {
   function save(next: MeProfile) {
     updateMe({
       ...next,
-      name: next.name.trim() || "Your name",
+      name: next.name.trim() || "Anonymous neighbour",
       skills: [...next.skills],
       interests: [...next.interests],
       services: [...next.services],

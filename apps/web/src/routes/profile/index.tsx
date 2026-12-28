@@ -6,7 +6,7 @@ import { POST_KIND_LABEL } from "@/lib/community";
 import { neighbourById } from "@/lib/people";
 import { useRelay } from "@/lib/store";
 
-export const Route = createFileRoute("/profile")({ component: YouPage });
+export const Route = createFileRoute("/profile/")({ component: YouPage });
 
 function YouPage() {
   const me = useRelay((state) => state.me);
@@ -30,8 +30,11 @@ function YouPage() {
             <div className="flex flex-wrap items-center gap-4 border-b-thick bg-moss px-5 py-5">
               <Monogram name={me.name || "You"} id="me" size="lg" />
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-bold uppercase">{professional ? "Professional" : "Personal"}</p>
-                <h1 className="text-3xl break-words md:text-5xl">{me.name || "Your name"}</h1>
+                <p className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase">
+                  <span>{professional ? "Professional" : "Personal"}</span>
+                  <span className="rounded-full border-thick bg-card px-2 py-0.5">Demo profile</span>
+                </p>
+                <h1 className="text-3xl break-words md:text-5xl">{me.name || "Anonymous neighbour"}</h1>
                 <p className="text-sm font-bold">{professional ? me.practice || me.area : me.area}</p>
               </div>
             </div>

@@ -5,9 +5,9 @@ import type { ChatMessage, CommunityPost, ConnectionState, MeProfile, PostKind }
 import type { AiExplanation } from "@/lib/types";
 
 export const SEED_ME: MeProfile = {
-  name: "Sanjay Kundu",
+  name: "Anonymous neighbour",
   area: "Ballygunge",
-  bio: "Happy to trade a careful read, a walk, or an introduction. Still learning how to ask the neighbourhood for help out loud.",
+  bio: "A demo profile — no name, no email, nothing personal. Edit it and Relay becomes yours.",
   skills: ["Writing", "Product thinking", "Neighbourhood walks"],
   interests: ["Food", "Cities", "Books"],
   services: ["Edit a paragraph", "Talk through a half-formed idea"],
@@ -234,7 +234,7 @@ export const useRelay = create<RelayState>()(
         }),
     }),
     {
-      name: "relay-demo-v1",
+      name: "relay-demo-v2",
       skipHydration: true,
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({

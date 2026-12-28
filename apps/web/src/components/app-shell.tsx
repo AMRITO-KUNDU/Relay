@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Compass, MessagesSquare, Sprout, UserRound } from "lucide-react";
 import { Wordmark } from "@/components/logo";
+import { initials } from "@/components/monogram";
 import { cn } from "@/lib/utils";
 import { useHydrateRelay, useRelay } from "@/lib/store";
 
@@ -58,7 +59,7 @@ export function AppShell({ children, fill = false }: { children: ReactNode; fill
         </nav>
         <Link to="/profile" className="slab mt-4 flex items-center gap-3 px-3 py-3 shadow-hard-sm">
           <span className="inline-flex size-10 items-center justify-center border-thick border-ink bg-forest font-display text-sm text-paper">
-            {me.name.slice(0, 1)}
+            {initials(me.name || "Anonymous neighbour")}
           </span>
           <span className="min-w-0">
             <span className="block truncate text-sm font-bold">{me.name}</span>

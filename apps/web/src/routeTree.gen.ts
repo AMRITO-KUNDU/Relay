@@ -23,11 +23,11 @@ import { Route as FaqRouteImport } from './routes/faq'
 import { Route as LicencesRouteImport } from './routes/licences'
 import { Route as MatchRouteImport } from './routes/match'
 import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as MessagesIndexRouteImport } from './routes/messages/index'
 import { Route as MessagesPersonIdRouteImport } from './routes/messages/$personId'
 import { Route as PersonPersonIdRouteImport } from './routes/person.$personId'
+import { Route as ProfileIndexRouteImport } from './routes/profile/index'
 import { Route as ProfileEditRouteImport } from './routes/profile/edit'
 
 const IndexRoute = IndexRouteImport.update({
@@ -100,11 +100,6 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProfileRoute = ProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
@@ -125,10 +120,15 @@ const PersonPersonIdRoute = PersonPersonIdRouteImport.update({
   path: '/person/$personId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProfileIndexRoute = ProfileIndexRouteImport.update({
+  id: '/profile/',
+  path: '/profile/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProfileEditRoute = ProfileEditRouteImport.update({
-  id: '/edit',
-  path: '/edit',
-  getParentRoute: () => ProfileRoute,
+  id: '/profile/edit',
+  path: '/profile/edit',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -146,12 +146,12 @@ export interface FileRoutesByFullPath {
   '/licences': typeof LicencesRoute
   '/match': typeof MatchRoute
   '/privacy': typeof PrivacyRoute
-  '/profile': typeof ProfileRouteWithChildren
   '/terms': typeof TermsRoute
   '/messages/$personId': typeof MessagesPersonIdRoute
   '/person/$personId': typeof PersonPersonIdRoute
   '/profile/edit': typeof ProfileEditRoute
   '/messages/': typeof MessagesIndexRoute
+  '/profile/': typeof ProfileIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -168,12 +168,12 @@ export interface FileRoutesByTo {
   '/licences': typeof LicencesRoute
   '/match': typeof MatchRoute
   '/privacy': typeof PrivacyRoute
-  '/profile': typeof ProfileRouteWithChildren
   '/terms': typeof TermsRoute
   '/messages/$personId': typeof MessagesPersonIdRoute
   '/person/$personId': typeof PersonPersonIdRoute
   '/profile/edit': typeof ProfileEditRoute
   '/messages': typeof MessagesIndexRoute
+  '/profile': typeof ProfileIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -191,12 +191,12 @@ export interface FileRoutesById {
   '/licences': typeof LicencesRoute
   '/match': typeof MatchRoute
   '/privacy': typeof PrivacyRoute
-  '/profile': typeof ProfileRouteWithChildren
   '/terms': typeof TermsRoute
   '/messages/$personId': typeof MessagesPersonIdRoute
   '/person/$personId': typeof PersonPersonIdRoute
   '/profile/edit': typeof ProfileEditRoute
   '/messages/': typeof MessagesIndexRoute
+  '/profile/': typeof ProfileIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -215,12 +215,12 @@ export interface FileRouteTypes {
     | '/licences'
     | '/match'
     | '/privacy'
-    | '/profile'
     | '/terms'
     | '/messages/$personId'
     | '/person/$personId'
     | '/profile/edit'
     | '/messages/'
+    | '/profile/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -237,12 +237,12 @@ export interface FileRouteTypes {
     | '/licences'
     | '/match'
     | '/privacy'
-    | '/profile'
     | '/terms'
     | '/messages/$personId'
     | '/person/$personId'
     | '/profile/edit'
     | '/messages'
+    | '/profile'
   id:
     | '__root__'
     | '/'
@@ -259,12 +259,12 @@ export interface FileRouteTypes {
     | '/licences'
     | '/match'
     | '/privacy'
-    | '/profile'
     | '/terms'
     | '/messages/$personId'
     | '/person/$personId'
     | '/profile/edit'
     | '/messages/'
+    | '/profile/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -282,11 +282,12 @@ export interface RootRouteChildren {
   LicencesRoute: typeof LicencesRoute
   MatchRoute: typeof MatchRoute
   PrivacyRoute: typeof PrivacyRoute
-  ProfileRoute: typeof ProfileRouteWithChildren
   TermsRoute: typeof TermsRoute
   MessagesPersonIdRoute: typeof MessagesPersonIdRoute
   PersonPersonIdRoute: typeof PersonPersonIdRoute
+  ProfileEditRoute: typeof ProfileEditRoute
   MessagesIndexRoute: typeof MessagesIndexRoute
+  ProfileIndexRoute: typeof ProfileIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -389,13 +390,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/profile': {
-      id: '/profile'
-      path: '/profile'
-      fullPath: '/profile'
-      preLoaderRoute: typeof ProfileRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -424,26 +418,22 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PersonPersonIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/profile/': {
+      id: '/profile/'
+      path: '/profile'
+      fullPath: '/profile/'
+      preLoaderRoute: typeof ProfileIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/profile/edit': {
       id: '/profile/edit'
-      path: '/edit'
+      path: '/profile/edit'
       fullPath: '/profile/edit'
       preLoaderRoute: typeof ProfileEditRouteImport
-      parentRoute: typeof ProfileRoute
+      parentRoute: typeof rootRouteImport
     }
   }
 }
-
-interface ProfileRouteChildren {
-  ProfileEditRoute: typeof ProfileEditRoute
-}
-
-const ProfileRouteChildren: ProfileRouteChildren = {
-  ProfileEditRoute: ProfileEditRoute,
-}
-
-const ProfileRouteWithChildren =
-  ProfileRoute._addFileChildren(ProfileRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -460,11 +450,12 @@ const rootRouteChildren: RootRouteChildren = {
   LicencesRoute: LicencesRoute,
   MatchRoute: MatchRoute,
   PrivacyRoute: PrivacyRoute,
-  ProfileRoute: ProfileRouteWithChildren,
   TermsRoute: TermsRoute,
   MessagesPersonIdRoute: MessagesPersonIdRoute,
   PersonPersonIdRoute: PersonPersonIdRoute,
+  ProfileEditRoute: ProfileEditRoute,
   MessagesIndexRoute: MessagesIndexRoute,
+  ProfileIndexRoute: ProfileIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
