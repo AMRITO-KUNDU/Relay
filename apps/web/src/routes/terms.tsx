@@ -22,8 +22,8 @@ function TermsPage() {
             <>
               <p>
                 Relay is a neighbourhood help-matching service that runs in your browser. There are no
-                accounts, no payments and no real bookings. Every neighbour, note and conversation you see is seeded
-                example data shipped with the app.
+                accounts, no payments and no real bookings. Every neighbour, note and conversation you see is example
+                data shipped with the app. The real places next to a search come from OpenStreetMap.
               </p>
               <p>
                 The people shown are not real service providers and nothing on Relay is an offer, a contract or a
@@ -53,7 +53,7 @@ function TermsPage() {
           body: (
             <p>
               Everything you type stays in your browser, so keeping the device you use safe is up to you. Clearing your
-              browser data or pressing <strong>Reset demo</strong> erases it permanently — there is no backup to
+              browser data or pressing <strong>Reset</strong> erases it permanently — there is no backup to
               restore from. Our{" "}
               <a className="font-bold underline underline-offset-4" href="/privacy">
                 privacy policy

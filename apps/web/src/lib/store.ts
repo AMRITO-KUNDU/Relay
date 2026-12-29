@@ -3,10 +3,11 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import type { ChatMessage, CommunityPost, ConnectionState, MeProfile, PostKind } from "@/lib/types";
 import type { AiExplanation } from "@/lib/types";
+import type { Place } from "@/lib/location";
 
 export const SEED_ME: MeProfile = {
   name: "Anonymous neighbour",
-  area: "Ballygunge",
+  area: "",
   bio: "",
   skills: [],
   interests: [],
@@ -92,6 +93,9 @@ type RelayState = {
   pendingCompose: boolean;
   requestCompose: () => void;
   takeCompose: () => void;
+  /** The person's real position, once they allow it. */
+  place: Place | null;
+  setPlace: (place: Place | null) => void;
 };
 
 const seedSlice = {
@@ -101,6 +105,7 @@ const seedSlice = {
   threads: SEED_THREADS,
   posts: [] as CommunityPost[],
   aiByQuery: {} as Record<string, AiExplanation>,
+  place: null as Place | null,
 };
 
 export const useRelay = create<RelayState>()(
@@ -113,6 +118,8 @@ export const useRelay = create<RelayState>()(
       pendingCompose: false,
       setHydrated: (value) => set({ hydrated: value }),
       updateMe: (patch) => set({ me: { ...get().me, ...patch } }),
+      setPlace: (place) =>
+        set({ place, me: place ? { ...get().me, area: place.label } : get().me }),
       requestConnection: (id, note) => {
         const current = get().connections[id];
         if (current === "connected" || current === "outgoing") return;
@@ -234,7 +241,7 @@ export const useRelay = create<RelayState>()(
         }),
     }),
     {
-      name: "relay-demo-v3",
+      name: "relay-demo-v4",
       skipHydration: true,
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({
@@ -244,6 +251,7 @@ export const useRelay = create<RelayState>()(
         threads: state.threads,
         posts: state.posts,
         aiByQuery: state.aiByQuery,
+        place: state.place,
       }),
       merge: (persisted, current) => {
         const stored = (persisted ?? {}) as Partial<RelayState>;

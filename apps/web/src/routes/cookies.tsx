@@ -34,7 +34,7 @@ function CookiesPage() {
                 notes, message threads and drafts. It is not sent anywhere.
               </p>
               <p>
-                Clearing the site data for this page, or pressing <strong>Reset demo</strong> on your profile, removes
+                Clearing the site data for this page, or pressing <strong>Reset</strong> on your profile, removes
                 it.
               </p>
             </>

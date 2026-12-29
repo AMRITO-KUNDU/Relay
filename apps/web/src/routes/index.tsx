@@ -143,7 +143,7 @@ function Landing() {
               {[
                 ["No account", "There is nothing to sign up for. Open the page and describe what you need."],
                 ["Stays on your device", "Your profile, connections and messages live in this browser and are never sent to us."],
-                ["Yours to wipe", "Reset demo clears everything back to the seeded example data in one tap."],
+                ["Yours to wipe", "Reset clears everything back to the example data in one tap."],
               ].map(([title, body]) => (
                 <li key={title} className="border-thick rounded-[22px] bg-card p-5 shadow-hard">
                   <h3 className="text-2xl">{title}</h3>
@@ -206,7 +206,7 @@ function Landing() {
               ["Do I need an account?", "No. Relay runs entirely in your browser — no sign-up, no login, and no server holding your data."],
               ["How are neighbours ranked?", "By what the sentence is asking for: their skills, what they have on hand, and how far away they are. Each match comes with a reason so you can judge it yourself."],
               ["What if nobody fits?", "Say it a different way, or ask for a smaller piece of the job. If the board has a note that is close, you can always open it and reply there."],
-              ["Can I undo a connection?", "Yes. A request you sent can be withdrawn from the person’s page, and Reset demo on your profile puts everything back to the seeded data."],
+              ["Can I undo a connection?", "Yes. A request you sent can be withdrawn from the person’s page, and Reset on your profile puts everything back to the example data."],
               ["What happens to my data?", "It stays in this browser. Nothing is sent to us. The one exception is the optional “Ask Relay to explain” button, which sends your sentence and the shortlist to Groq — see the privacy policy."],
             ].map(([q, a]) => (
               <details key={q} className="slab group p-5">

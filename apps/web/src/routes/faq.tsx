@@ -57,8 +57,8 @@ function FaqPage() {
           heading: "Can I undo a connection?",
           body: (
             <p>
-              Yes. A request you sent can be withdrawn from the person’s page, and Reset demo on your profile puts
-              everything back to the seeded data.
+              Yes. A request you sent can be withdrawn from the person’s page, and Reset on your profile puts
+              everything back to the example data.
             </p>
           ),
         },

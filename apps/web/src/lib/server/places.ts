@@ -14,8 +14,6 @@ export type PlacesResult =
   | { ok: true; places: RealPlace[]; label: string }
   | { ok: false; error: string };
 
-/** The demo is set in Ballygunge, Kolkata — real places are looked up around here. */
-const CENTRE = { lat: 22.5265, lon: 88.366, area: "Ballygunge" };
 const RADIUS_M = 2000;
 
 const KIND_LABEL: Record<string, string> = {
@@ -122,23 +120,29 @@ const CACHE_MS = 10 * 60 * 1000;
 
 export const nearbyPlaces = createServerFn({ method: "POST" })
   .validator((input: unknown) => {
-    const raw = (input ?? {}) as { query?: unknown };
+    const raw = (input ?? {}) as { query?: unknown; lat?: unknown; lon?: unknown };
     const query = typeof raw.query === "string" ? raw.query.trim().slice(0, 200) : "";
-    return { query };
+    const lat = typeof raw.lat === "number" ? raw.lat : Number(raw.lat);
+    const lon = typeof raw.lon === "number" ? raw.lon : Number(raw.lon);
+    const hasPosition = Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180;
+    return { query, lat: hasPosition ? lat : null, lon: hasPosition ? lon : null };
   })
   .handler(async ({ data }): Promise<PlacesResult> => {
     if (data.query.length < 2) return { ok: false, error: "Describe a need first." };
+    if (data.lat === null || data.lon === null) {
+      return { ok: false, error: "Turn on your location to see real places nearby." };
+    }
 
     const hit = RULES.find((rule) => rule.match.test(data.query));
     const tags = hit ? hit.tags : FALLBACK_TAGS;
     const label = hit ? hit.label : "Shops nearby";
 
-    const cacheKey = tags.join("|");
+    const cacheKey = `${tags.join("|")}@${data.lat.toFixed(2)},${data.lon.toFixed(2)}`;
     const cached = cache.get(cacheKey);
     if (cached && Date.now() - cached.at < CACHE_MS) return cached.value;
 
     const body = tags
-      .map((tag) => `${tag}(around:${RADIUS_M},${CENTRE.lat},${CENTRE.lon});`)
+      .map((tag) => `${tag}(around:${RADIUS_M},${data.lat},${data.lon});`)
       .join("");
     const ql = `[out:json][timeout:20];(${body});out center 24;`;
 
@@ -171,12 +175,12 @@ export const nearbyPlaces = createServerFn({ method: "POST" })
         seen.add(key);
 
         const kindKey = tagsIn.shop ?? tagsIn.amenity ?? tagsIn.craft ?? "";
-        const metres = Math.round(metresBetween(CENTRE.lat, CENTRE.lon, lat, lon));
+        const metres = Math.round(metresBetween(data.lat, data.lon, lat, lon));
         places.push({
           id: `${element.type}/${element.id}`,
           name: name.slice(0, 80),
           kind: KIND_LABEL[kindKey] ?? "Place",
-          area: (tagsIn["addr:street"] ?? tagsIn["addr:suburb"] ?? CENTRE.area).slice(0, 60),
+          area: (tagsIn["addr:street"] ?? tagsIn["addr:suburb"] ?? "Nearby").slice(0, 60),
           metres,
           walkMins: Math.max(1, Math.round(metres / 80)),
           osmUrl: `https://www.openstreetmap.org/${element.type}/${element.id}`,

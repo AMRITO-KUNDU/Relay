@@ -45,7 +45,7 @@ function PrivacyPage() {
               </ul>
               <p>
                 None of this is sent to us. It never leaves the device unless you copy it out yourself. Clearing your
-                browser’s site data, or using <strong>Reset demo</strong> on the profile screen, deletes it.
+                browser’s site data, or using <strong>Reset</strong> on the profile screen, deletes it.
               </p>
             </>
           ),
@@ -79,14 +79,28 @@ function PrivacyPage() {
                 your messages, not your connections.
               </p>
               <p>
-                Every search also asks OpenStreetMap’s Overpass API for real places near Ballygunge that fit the words
-                you used. That request carries only a map filter (a category such as “tailor” and a fixed point in
-                Kolkata) — not your sentence, not anything about you.
+                Every search also asks OpenStreetMap’s Overpass API for real places that fit the words you used. That
+                request carries a map filter (a category such as “tailor”) and the coordinates of the location you
+                shared — not your sentence, not anything else about you.
               </p>
               <p>
                 If the site is not configured with a model key, the button simply falls back to the on-device
                 explanation and nothing is sent anywhere. The explanation is shown to you once; we do not store it on
                 a server.
+              </p>
+            </>
+          ),
+        },
+        {
+          id: "location",
+          heading: "Location",
+          body: (
+            <>
+              <p>
+                Relay only asks for your position when you tap <strong>Use my location</strong>. Your browser asks
+                first; say no and nothing is shared — the app simply has no area. The coordinates you allow are kept
+                in this browser’s storage, used to name your area (OpenStreetMap’s Nominatim service) and to look up
+                nearby places (Overpass). They are not stored on a Relay server.
               </p>
             </>
           ),
@@ -109,8 +123,8 @@ function PrivacyPage() {
             <>
               <p>
                 You are in control of everything Relay knows, because it is all on your device: clear the site data in
-                your browser settings, or press <strong>Reset demo</strong> on the profile screen to go back to the
-                seeded example data.
+                your browser settings, or press <strong>Reset</strong> on the profile screen to go back to the
+                example data.
               </p>
               <p>
                 You can browse Relay with storage blocked; Relay will simply forget your changes when you close the

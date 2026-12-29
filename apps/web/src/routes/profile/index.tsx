@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
 import { Monogram } from "@/components/monogram";
+import { LocationChip } from "@/components/location-chip";
 import { AppShell } from "@/components/app-shell";
 import { POST_KIND_LABEL } from "@/lib/community";
 import { neighbourById } from "@/lib/people";
@@ -35,10 +36,10 @@ function YouPage() {
               <div className="min-w-0 flex-1">
                 <p className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase">
                   <span>{professional ? "Professional" : "Personal"}</span>
-                  <span className="rounded-full border-thick bg-card px-2 py-0.5">Demo profile</span>
+                  <span className="rounded-full border-thick bg-card px-2 py-0.5">On this device</span>
                 </p>
                 <h1 className="text-3xl break-words md:text-5xl">{me.name || "Anonymous neighbour"}</h1>
-                <p className="text-sm font-bold">{professional ? me.practice || me.area : me.area}</p>
+                <p className="text-sm font-bold">{professional ? me.practice || me.area || "No area yet" : me.area || "No area yet"}</p>
               </div>
             </div>
             <div className="p-5">
@@ -47,7 +48,8 @@ function YouPage() {
               ) : (
                 <p className="text-sm font-medium text-muted">No bio yet — Edit profile to write one.</p>
               )}
-              <div className="mt-5 flex flex-wrap gap-2">
+              <div className="mt-5 flex flex-wrap items-center gap-2">
+                <LocationChip />
                 <Link
                   to="/profile/edit"
                   className="press inline-flex min-h-11 items-center rounded-[12px] border-thick bg-card px-5 text-sm font-bold shadow-hard"

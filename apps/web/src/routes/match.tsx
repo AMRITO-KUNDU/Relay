@@ -9,6 +9,7 @@ import { assembleCrew, rankNeighbours } from "@/lib/match";
 import { neighbourById } from "@/lib/people";
 import { askRelay, openMatch } from "@/lib/run-search";
 import { nearbyPlaces, type RealPlace } from "@/lib/server/places";
+import { LocationChip } from "@/components/location-chip";
 import { normQuery, useRelay } from "@/lib/store";
 
 export const Route = createFileRoute("/match")({
@@ -23,6 +24,7 @@ function MatchPage() {
   const navigate = useNavigate();
   const key = normQuery(q);
   const explanation = useRelay((state) => state.aiByQuery[key]);
+  const place = useRelay((state) => state.place);
   const [places, setPlaces] = useState<RealPlace[] | null>(null);
   const [placesState, setPlacesState] = useState<"idle" | "loading" | "error" | "ready">("idle");
 
@@ -32,10 +34,15 @@ function MatchPage() {
       setPlacesState("idle");
       return;
     }
+    if (!place) {
+      setPlaces(null);
+      setPlacesState("idle");
+      return;
+    }
     let alive = true;
     setPlacesState("loading");
     setPlaces(null);
-    nearbyPlaces({ data: { query: q } })
+    nearbyPlaces({ data: { query: q, lat: place.lat, lon: place.lon } })
       .then((result) => {
         if (!alive) return;
         if (result.ok) {
@@ -51,7 +58,7 @@ function MatchPage() {
     return () => {
       alive = false;
     };
-  }, [q]);
+  }, [q, place]);
 
   const status = useRelay((state) => state.aiStatus[key] ?? "idle");
   const error = useRelay((state) => state.aiError[key]);
@@ -189,8 +196,11 @@ function MatchPage() {
               </span>
             </div>
             <p className="mt-1 text-sm text-muted">
-              Actual shops around Ballygunge that answer the words you used.
+              {place
+                ? `Actual shops around ${place.label} that answer the words you used.`
+                : "Share your location to see real shops around you that answer the words you used."}
             </p>
+            {!place ? <LocationChip className="mt-3" /> : null}
             {placesState === "loading" ? <p className="mt-4 text-sm font-bold">Looking around the map…</p> : null}
             {placesState === "error" ? (
               <p className="mt-4 text-sm font-bold">The map service is out of reach right now.</p>

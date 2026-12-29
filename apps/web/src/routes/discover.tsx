@@ -4,6 +4,7 @@ import { assembleCrew } from "@/lib/match";
 import { NEIGHBOURS } from "@/lib/people";
 import { openMatch } from "@/lib/run-search";
 import { EXAMPLE_NEEDS, SearchComposer } from "@/components/search-composer";
+import { LocationChip } from "@/components/location-chip";
 import { PersonCard } from "@/components/person-card";
 import { PostCard } from "@/components/post-card";
 import { AppShell } from "@/components/app-shell";
@@ -32,9 +33,12 @@ function Discover() {
   return (
     <AppShell>
       <div>
-        <p className="inline-block rounded-full border-thick bg-moss px-3 py-1 text-xs font-bold uppercase shadow-hard-sm">
-          This week
-        </p>
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="inline-block rounded-full border-thick bg-moss px-3 py-1 text-xs font-bold uppercase shadow-hard-sm">
+            This week
+          </p>
+          <LocationChip />
+        </div>
         <h1 className="mt-3 max-w-3xl text-5xl md:text-7xl">Who around you can help?</h1>
       </div>
 
