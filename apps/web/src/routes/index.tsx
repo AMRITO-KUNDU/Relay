@@ -136,6 +136,29 @@ function Landing() {
         </section>
 
 
+        <section className="mx-auto w-full max-w-6xl px-4 py-14 md:px-8">
+          <h2 className="max-w-3xl text-4xl md:text-6xl">Everything a note needs, in one sentence.</h2>
+          <p className="mt-4 max-w-2xl text-base font-medium">
+            Write the need the way you would say it out loud. Relay does the reading, the ranking and the
+            introduction.
+          </p>
+          <ul className="mt-8 grid gap-4 md:grid-cols-3">
+            {[
+              ["Reads the words", "It picks out the skill, the thing and the place from ordinary language — no categories to choose first."],
+              ["Ranks by fit", "Skills come first, then what the person has on hand, then how far they are on foot."],
+              ["Says why", "Every match carries a reason beside the name, so you can judge it yourself instead of trusting a score."],
+              ["Builds a crew", "When one person is not enough, it names two or three who fit together and what each would bring."],
+              ["Opens a thread", "One request, and the conversation opens the moment they accept. Nothing is shared before that."],
+              ["Keeps it local", "Your profile, notes and messages stay in this browser. There is no account to make."],
+            ].map(([title, body]) => (
+              <li key={title} className="slab p-5">
+                <h3 className="text-2xl">{title}</h3>
+                <p className="mt-2 text-sm font-medium">{body}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section className="border-y-[3px] border-ink bg-sky">
           <div className="mx-auto w-full max-w-6xl px-4 py-14 md:px-8">
             <h2 className="max-w-3xl text-4xl md:text-6xl">Your neighbourhood stays yours.</h2>
@@ -180,13 +203,15 @@ function Landing() {
           <ol className="mt-8 grid gap-4 md:grid-cols-3">
             {[
               ["01", "Describe the need", "Ordinary language. No categories first."],
-              ["02", "Review who fits", "A reason sits next to each person."],
-              ["03", "Connect", "One request. A thread opens when they accept."],
+              ["02", "Review who fits", "A reason sits next to each person, and a crew when one will not do."],
+              ["03", "Ask for a connection", "One request with a note about the job. Nothing is shared until they accept."],
+              ["04", "Message and agree", "A thread opens. Times, prices and details are yours to settle."],
+              ["05", "Meet, and leave a note", "The board keeps what you are offering next time."],
             ].map(([n, title, body], index) => (
               <li key={n} className="slab p-5">
                 <p
                   className={`inline-block rounded-full border-thick px-3 py-1 font-display text-lg leading-none shadow-hard-sm ${
-                    ["bg-moss", "bg-sky", "bg-forest text-paper"][index] ?? "bg-moss"
+                    ["bg-moss", "bg-sky", "bg-forest text-paper", "bg-[#c2185b] text-paper", "bg-moss"][index] ?? "bg-moss"
                   }`}
                 >
                   {n}
@@ -199,6 +224,59 @@ function Landing() {
         </section>
 
 
+        <section className="border-y-[3px] border-ink bg-moss">
+          <div className="mx-auto w-full max-w-6xl px-4 py-12 md:px-8">
+            <h2 className="text-4xl md:text-6xl">What it costs: nothing.</h2>
+            <p className="mt-4 max-w-2xl text-base font-medium">
+              No plan to pick, no trial to cancel, no card to give. Relay is free, and there is nothing to sign up
+              for — open it and describe a need.
+            </p>
+          </div>
+        </section>
+
+        <section className="border-y-[3px] border-ink bg-card">
+          <div className="mx-auto w-full max-w-6xl px-4 py-14 md:px-8">
+            <h2 className="max-w-3xl text-4xl md:text-6xl">Real places, from a real map.</h2>
+            <p className="mt-4 max-w-2xl text-base font-medium">
+              Next to the neighbours, Relay looks up shops that actually exist near you — not a mock map.
+            </p>
+            <ul className="mt-8 grid gap-4 md:grid-cols-3">
+              {[
+                ["Your location, not a guess", "Tap Use my location and the browser asks first. Say no and the app still works — it just has no area."],
+                ["OpenStreetMap, live", "Every search asks OpenStreetMap for places near your coordinates that fit the words: tailors, repairs, bookshops, chemists."],
+                ["A map link, nothing more", "Each place opens on the map. Relay does not rank, call, book or rate anyone."],
+              ].map(([title, body]) => (
+                <li key={title} className="border-thick rounded-[22px] bg-paper p-5 shadow-hard">
+                  <h3 className="text-2xl">{title}</h3>
+                  <p className="mt-2 text-sm font-medium">{body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="mx-auto w-full max-w-6xl px-4 py-14 md:px-8">
+          <h2 className="max-w-3xl text-4xl md:text-6xl">Four screens, nothing to set up.</h2>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+            {[
+              ["Discover", "/discover", "One box. Say what you need and Relay shows who around you can help."],
+              ["Local", "/community", "The board: requests, offers, activities and collaborations from neighbours."],
+              ["Messages", "/messages", "One thread per person. Your chats live on this device."],
+              ["You", "/profile", "Your skills, your offers, and who is allowed to find you."],
+            ].map(([title, to, body]) => (
+              <li key={title}>
+                <Link to={to} className="press block h-full rounded-[22px] border-thick bg-card p-5 shadow-hard">
+                  <h3 className="text-3xl">{title}</h3>
+                  <p className="mt-2 text-sm font-medium">{body}</p>
+                  <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold underline underline-offset-4">
+                    Open {title} <ArrowRight className="size-4" aria-hidden="true" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section id="faq" className="mx-auto w-full max-w-6xl px-4 py-14 md:px-8">
           <h2 className="text-4xl md:text-6xl">Questions people ask.</h2>
           <div className="mt-8 grid gap-3">
@@ -208,6 +286,9 @@ function Landing() {
               ["What if nobody fits?", "Say it a different way, or ask for a smaller piece of the job. If the board has a note that is close, you can always open it and reply there."],
               ["Can I undo a connection?", "Yes. A request you sent can be withdrawn from the person’s page, and Reset on your profile puts everything back to the example data."],
               ["What happens to my data?", "It stays in this browser. Nothing is sent to us. The one exception is the optional “Ask Relay to explain” button, which sends your sentence and the shortlist to Groq — see the privacy policy."],
+              ["Does Relay need my location?", "Only if you want it. Tap Use my location and the browser asks first; say no and the app works without an area. It is used to name your area and to look up real places nearby."],
+              ["Where do the real places come from?", "OpenStreetMap, through its Overpass API. Relay shows what the map has listed near you — it does not rank, book or contact them."],
+              ["Who runs Relay?", "A small team. The About page has the rest, and the contact page reaches us."],
             ].map(([q, a]) => (
               <details key={q} className="slab group p-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-xl font-bold">
