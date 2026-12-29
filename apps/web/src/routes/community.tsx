@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Bell, X } from "lucide-react";
+import { Bell, Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AppShell } from "@/components/app-shell";
 import { ConnectionList } from "@/components/connection-list";
@@ -55,11 +55,6 @@ function CommunityPage() {
         </button>
       </div>
 
-      <div className="mt-6 flex justify-end">
-        <Button tone="quiet" onClick={() => setOpen((value) => !value)}>
-          {open ? "Close" : "Create content"}
-        </Button>
-      </div>
 
       {open ? (
         <form
@@ -122,6 +117,20 @@ function CommunityPage() {
           ))}
         </ul>
       )}
+
+      <button
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        aria-label={open ? "Close" : "Create content"}
+        title={open ? "Close" : "Create content"}
+        className="press fixed right-5 bottom-24 z-30 inline-flex size-14 items-center justify-center rounded-full border-thick bg-moss text-ink shadow-hard md:right-8 md:bottom-8"
+      >
+        {open ? (
+          <X className="size-7" strokeWidth={3} aria-hidden="true" />
+        ) : (
+          <Plus className="size-7" strokeWidth={3} aria-hidden="true" />
+        )}
+      </button>
 
       {requestsOpen ? (
         <div
