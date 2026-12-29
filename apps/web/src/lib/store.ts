@@ -31,7 +31,7 @@ export const SEED_CONNECTIONS: Record<string, ConnectionState> = {
 
 export const SEED_NOTES: Record<string, string> = {
   "nisha-roy":
-    "Morning stretch by Triangular Park this week, if you want company. No experience needed.",
+    "Morning stretch in the park this week, if you want company. No experience needed.",
   "kabir-ahmed": "Laptop charger cuts out if the cable moves. Can you look before Thursday?",
 };
 
