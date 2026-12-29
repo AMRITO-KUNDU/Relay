@@ -12,13 +12,6 @@ import type { PostKind } from "@/lib/types";
 
 export const Route = createFileRoute("/community")({ component: CommunityPage });
 
-const FILTERS: { id: "all" | PostKind; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "request", label: "Requests" },
-  { id: "offer", label: "Offers" },
-  { id: "activity", label: "Activities" },
-  { id: "collab", label: "Collaboration" },
-];
 
 function CommunityPage() {
   const me = useRelay((state) => state.me);
@@ -29,14 +22,12 @@ function CommunityPage() {
   const connections = useRelay((state) => state.connections);
   const incoming = Object.values(connections).filter((status) => status === "incoming").length;
   const [requestsOpen, setRequestsOpen] = useState(false);
-  const [filter, setFilter] = useState<(typeof FILTERS)[number]["id"]>("all");
   const [open, setOpen] = useState(false);
   const [kind, setKind] = useState<PostKind>("request");
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
 
-  const allPosts = [...mine, ...COMMUNITY];
-  const posts = allPosts.filter((post) => filter === "all" || post.kind === filter);
+  const posts = [...mine, ...COMMUNITY];
 
   useEffect(() => {
     if (!pendingCompose) return;
@@ -46,8 +37,8 @@ function CommunityPage() {
 
   return (
     <AppShell>
-      <h1 className="sr-only">Local</h1>
-      <div className="flex items-center justify-end">
+      <div className="flex items-center justify-between gap-3">
+        <h1 className="text-5xl md:text-6xl">Local</h1>
         <button
           type="button"
           onClick={() => setRequestsOpen(true)}
@@ -64,20 +55,7 @@ function CommunityPage() {
         </button>
       </div>
 
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-2">
-          {FILTERS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              aria-pressed={filter === item.id}
-              className={filter === item.id ? "chip chip-on press" : "chip press"}
-              onClick={() => setFilter(item.id)}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
+      <div className="mt-6 flex justify-end">
         <Button tone="quiet" onClick={() => setOpen((value) => !value)}>
           {open ? "Close" : "Create content"}
         </Button>
@@ -92,7 +70,6 @@ function CommunityPage() {
             setTitle("");
             setBody("");
             setOpen(false);
-            setFilter("all");
           }}
         >
           <p className="text-xs font-bold uppercase">What are you putting on the board?</p>
@@ -137,7 +114,7 @@ function CommunityPage() {
       ) : null}
 
       {posts.length === 0 ? (
-        <p className="slab mt-6 p-5 text-sm font-bold">Nothing of that kind on the board yet.</p>
+        <p className="slab mt-6 p-5 text-sm font-bold">Nothing on the board yet.</p>
       ) : (
         <ul className="mt-6 grid gap-4 md:grid-cols-2">
           {posts.map((post) => (
