@@ -70,9 +70,7 @@ export function ChatFrame({ activeId, children }: { activeId?: string; children?
           )}
         >
           <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-3 md:px-0 md:pt-0">
-            <h1 className="inline-block rounded-[14px] border-thick bg-moss px-4 py-2 font-display text-4xl leading-none shadow-hard">
-              Chats
-            </h1>
+            <h1 className="text-5xl md:text-6xl">Chats</h1>
             <div className="flex shrink-0 gap-2">
               <button
                 type="button"
