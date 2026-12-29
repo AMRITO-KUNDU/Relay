@@ -2,9 +2,66 @@
 
 **Describe a need. Relay introduces the neighbour who can actually help.**
 
-A neighbourhood network — ask in a sentence (“my shirt is torn near the sleeve”), see the people nearby
-ranked by skill, what they have, and walking time, then request a connection and message. Everything
-runs in the browser: seeded data, no backend, no accounts.
+A neighbourhood network. Say what you need the way you would say it out loud, and Relay shows you the
+people close by who can help — with a reason beside each name.
+
+[Open Relay →](https://relay-kappa-jet.vercel.app/)
+
+## Ask in a sentence
+
+No categories to pick, no form to fill. “My shirt is torn near the sleeve.” “I want to host a block
+dinner.” “Laptop won’t charge before a call.” Relay reads the words, works out what kind of help they
+are asking for, and puts the people nearby who fit at the top.
+
+## The match explains itself
+
+Every person in the list comes with a short reason: what they do, what they have on hand, how far they
+are on foot. You are reading a person, not a score. Nothing is shared until you ask for a connection
+and they accept.
+
+## A crew, when one person is not enough
+
+Some jobs are bigger than one pair of hands. Relay puts two or three neighbours together who fit the
+same need and says what each of them would bring — the cook, the courtyard, the music.
+
+## The board
+
+Local is the neighbourhood’s own board: requests, offers, activities and collaborations, posted by
+the people around you. It is where a block dinner, a Sunday reading, a spare loaf or a laptop charger
+problem starts. Add a note with the **+** and it goes straight to the board.
+
+## Real places, from a real map
+
+Next to the neighbours, Relay shows shops that actually exist near you — a tailor, a repair shop, a
+bookshop, a chemist — taken live from OpenStreetMap around the location you share. Tap **Use my
+location** and the browser asks first; say no and the app works without an area.
+
+## Chats
+
+One thread per person. Unread counts, a search across your chats, and the whole conversation on this
+device.
+
+## Yours to keep
+
+There is no account, no sign-up and no server holding your data. Your profile, connections, notes and
+messages live in your browser. **Reset** on your profile puts everything back to the example data in
+one tap.
+
+## The look
+
+Cream paper, black ink, hard shadows and three-pixel borders. Yellow, cyan, violet and berry for the
+things you tap. Big, tight, uppercase headlines and a lot of white space around them — a design that
+reads at a glance from a bus seat.
+
+## How it works
+
+1. **Describe the need** — ordinary language, no categories first.
+2. **Review who fits** — a reason sits next to each person, and a crew when one will not do.
+3. **Ask for a connection** — one request with a note about the job.
+4. **Message and agree** — a thread opens when they accept.
+5. **Meet, and leave a note** — the board keeps what you are offering next time.
+
+## Run it
 
 ```bash
 cd apps/web
@@ -12,83 +69,13 @@ npm install
 npm run dev        # http://localhost:8080
 ```
 
-## Environment
+## Built for Cosmo Hacks 2026
 
-| Variable | What it does | Without it |
-| --- | --- | --- |
-| `GROQ_API_KEY` | Lets “Ask Relay to explain” write its reasons with Groq (`openai/gpt-oss-120b`) | the button says the model is unavailable; the on-device reasons still show |
+Relay began as a neighbourhood-help prototype in November 2026. The app, the design system, the
+landing and legal pages, the Local and account screens, the trailer and the written submission were
+built during the hackathon window (19 December 2026 – 18 January 2027).
 
-Real places next to a search come from OpenStreetMap’s Overpass API — no key, nothing to configure.
+The neighbours, notes and conversations are example data, not real listings. The real places shown
+next to a search come from OpenStreetMap, © OpenStreetMap contributors, used under the ODbL.
 
-## Architecture
-
-Two shells, because a landing page and the product are different places:
-
-```
-apps/web/
-├── src/
-│   ├── routes/                 one file per screen, kebab-case, flat
-│   │   ├── __root.tsx          document, providers, error boundary
-│   │   ├── index.tsx           landing        → PublicShell
-│   │   ├── discover.tsx        home           → AppShell
-│   │   ├── match.tsx           ?q=…
-│   │   ├── crew.tsx            ?q=…
-│   │   ├── community.tsx       Local: the board + the requests bell
-│   │   ├── connections.tsx     redirects to /community
-│   │   ├── messages/index.tsx  inbox
-│   │   ├── messages/$personId.tsx
-│   │   ├── person.$personId.tsx
-│   │   ├── profile.tsx         the account dashboard
-│   │   ├── profile/edit.tsx
-│   │   └── about, contact, faq, changelog, accessibility, licences,
-│   │       privacy, terms, cookies
-│   ├── components/
-│   │   ├── public-shell.tsx    marketing chrome: header, footer, CtaBand
-│   │   ├── app-shell.tsx       product chrome: sidebar, phone dock
-│   │   ├── logo.tsx  monogram.tsx
-│   │   ├── person-card.tsx  post-card.tsx  stat-card.tsx
-│   │   ├── search-composer.tsx  chat-frame.tsx  connection-list.tsx
-│   │   ├── connection-actions.tsx  contact-buttons.tsx  legal-page.tsx
-│   │   ├── error-component.tsx
-│   │   └── ui/                 primitives: button
-│   ├── lib/
-│   │   ├── people.ts           the 14 neighbours
-│   │   ├── community.ts        the board's seeded notes
-│   │   ├── match.ts            ranking + crew assembly
-│   │   ├── store.ts            profile, connections, messages (localStorage)
-│   │   ├── run-search.ts       search → route + explanation
-│   │   ├── server/relay-ai.ts  server-only narration
-│   │   ├── utils.ts            cn()
-│   │   └── types.ts
-│   └── styles.css              Tailwind v4 theme + structural utilities
-├── public/
-└── ../../vercel.json           the Vercel project builds from the repo root
-```
-
-**Rules this repo follows**
-
-- A screen is a file in `src/routes/`; it picks a shell and nothing else.
-- `PublicShell` for anything a stranger sees, `AppShell` for anything behind the product. They share
-  the logo and the tokens, never the layout.
-- Design tokens live in `src/styles.css`: `--color-paper|ink|card|moss|forest|sky`, `--font-display`,
-  `--shadow-hard*`, and the utilities `border-thick`, `chunky`. No ad-hoc `border-[3px]` in components.
-- Data lives in `lib/`, components never import a route.
-
-## Editing
-
-| To change… | Edit |
-| --- | --- |
-| The people, skills, walk times | `src/lib/people.ts` |
-| The board's seeded notes | `src/lib/community.ts` |
-| How a need is ranked | `src/lib/match.ts` |
-| Your profile, connections, messages | `src/lib/store.ts` |
-| Colours, type, borders | `src/styles.css` |
-
-**Reset demo** on the profile screen puts the store back to its seed.
-
-## Hackathon
-
-Built for **Cosmo Hacks 2026** (theme: technology for student and community life). Relay began as a
-neighbourhood-help prototype in November 2026; the demo, the design system, the landing and legal
-pages, the Local/account screens and the trailer were built during the hackathon window (19 Dec 2026 –
-18 Jan 2027). The people and notes are seeded examples, not real listings.
+[About](https://relay-kappa-jet.vercel.app/about) · [Contact](https://relay-kappa-jet.vercel.app/contact) · [Privacy](https://relay-kappa-jet.vercel.app/privacy) · [Terms](https://relay-kappa-jet.vercel.app/terms)
