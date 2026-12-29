@@ -27,6 +27,7 @@ export function ChatFrame({ activeId, children }: { activeId?: string; children?
   const connections = useRelay((state) => state.connections);
   const threads = useRelay((state) => state.threads);
   const hydrated = useRelay((state) => state.hydrated);
+  const typing = useRelay((state) => state.typing);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<(typeof FILTERS)[number]["id"]>("all");
@@ -155,9 +156,11 @@ export function ChatFrame({ activeId, children }: { activeId?: string; children?
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-lg font-bold">{person.name}</span>
                       <span className="block truncate text-sm">
-                        {row.last
-                          ? `${row.last.from === "me" ? "You: " : ""}${row.last.text}`
-                          : `${person.role} · ${person.area}`}
+                        {typing[row.id]
+                          ? "typing…"
+                          : row.last
+                            ? `${row.last.from === "me" ? "You: " : ""}${row.last.text}`
+                            : `${person.role} · ${person.area}`}
                       </span>
                     </span>
                     <span className="flex shrink-0 flex-col items-end gap-1.5 self-start pt-1">

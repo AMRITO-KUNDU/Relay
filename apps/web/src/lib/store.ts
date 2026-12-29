@@ -3,6 +3,8 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import type { ChatMessage, CommunityPost, ConnectionState, MeProfile, PostKind } from "@/lib/types";
 import type { AiExplanation } from "@/lib/types";
+import { neighbourReply } from "@/lib/server/relay-ai";
+import { neighbourById } from "@/lib/people";
 import type { Place } from "@/lib/location";
 
 export const SEED_ME: MeProfile = {
@@ -85,6 +87,7 @@ type RelayState = {
   acceptConnection: (id: string) => void;
   declineConnection: (id: string) => void;
   sendMessage: (personId: string, text: string) => void;
+  typing: Record<string, boolean>;
   addPost: (input: { kind: PostKind; title: string; body: string }) => void;
   setAiStatus: (key: string, status: AiStatus, error?: string) => void;
   saveAi: (key: string, explanation: AiExplanation) => void;
@@ -115,6 +118,7 @@ export const useRelay = create<RelayState>()(
       ...seedSlice,
       aiStatus: {},
       aiError: {},
+      typing: {},
       pendingCompose: false,
       setHydrated: (value) => set({ hydrated: value }),
       updateMe: (patch) => set({ me: { ...get().me, ...patch } }),
@@ -178,19 +182,37 @@ export const useRelay = create<RelayState>()(
           at: Date.now(),
         };
         const existing = get().threads[personId] ?? [];
-        set({ threads: { ...get().threads, [personId]: [...existing, mine] } });
-        const reply = REPLIES[existing.length % REPLIES.length] ?? REPLIES[0];
-        window.setTimeout(() => {
+        set({ threads: { ...get().threads, [personId]: [...existing, mine] }, typing: { ...get().typing, [personId]: true } });
+
+        const addReply = (text: string) => {
           const current = get().threads[personId] ?? [];
           if (current.some((message) => message.id === `${mine.id}-reply`)) return;
           const them: ChatMessage = {
             id: `${mine.id}-reply`,
             from: "them",
-            text: reply ?? "Thanks — I’ll reply properly when I can.",
+            text,
             at: Date.now(),
           };
-          set({ threads: { ...get().threads, [personId]: [...(get().threads[personId] ?? []), them] } });
-        }, 700);
+          set({
+            threads: { ...get().threads, [personId]: [...(get().threads[personId] ?? []), them] },
+            typing: { ...get().typing, [personId]: false },
+          });
+        };
+
+        const fallback = REPLIES[existing.length % REPLIES.length] ?? REPLIES[0] ?? "Thanks — I’ll reply properly when I can.";
+        const person = neighbourById(personId);
+        const history = [...existing, mine].map((message) => ({ from: message.from, text: message.text }));
+
+        // The reply is written from the neighbour's own card; the canned line is the fallback.
+        window.setTimeout(() => {
+          if (!person) {
+            addReply(fallback);
+            return;
+          }
+          void neighbourReply({ data: { person: { name: person.name, role: person.role, area: person.area, walkMins: person.walkMins, skills: person.skills, services: person.services, resources: person.resources }, messages: history } })
+            .then((result) => addReply(result.ok ? result.text : fallback))
+            .catch(() => addReply(fallback));
+        }, 900);
       },
       addPost: ({ kind, title, body }) => {
         const post: CommunityPost = {
@@ -237,6 +259,7 @@ export const useRelay = create<RelayState>()(
           aiByQuery: {},
           aiStatus: {},
           aiError: {},
+          typing: {},
           hydrated: true,
         }),
     }),

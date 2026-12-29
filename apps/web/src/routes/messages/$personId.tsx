@@ -27,6 +27,7 @@ function ThreadPage() {
   const messages = useRelay((state) => state.threads[personId] ?? []);
   const hydrated = useRelay((state) => state.hydrated);
   const sendMessage = useRelay((state) => state.sendMessage);
+  const typing = useRelay((state) => state.typing[personId] ?? false);
   const [draft, setDraft] = useState("");
   const scroller = useRef<HTMLDivElement>(null);
 
@@ -77,6 +78,11 @@ function ThreadPage() {
               </p>
             </li>
           ))}
+          {typing ? (
+            <li className="mr-auto max-w-[80%] rounded-[18px] border-thick bg-card px-3 py-2 shadow-hard">
+              <p className="text-sm font-bold">{person.name.split(" ")[0]} is typing…</p>
+            </li>
+          ) : null}
         </ul>
       </div>
       <form

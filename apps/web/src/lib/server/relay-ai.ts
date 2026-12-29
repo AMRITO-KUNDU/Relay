@@ -205,3 +205,83 @@ Order matches best-first, 3 to 5 of them. The crew is 2 or 3 different people. f
       return { ok: false, error: "Relay couldn’t be reached. On-device matches still stand." };
     }
   });
+
+type NeighbourCard = {
+  name: string;
+  role: string;
+  area: string;
+  walkMins: number;
+  skills: string[];
+  services: string[];
+  resources: string[];
+};
+
+/** The reply to a message you sent, written in the neighbour's own voice from their card. */
+export const neighbourReply = createServerFn({ method: "POST" })
+  .validator((input: unknown) => {
+    const raw = (input ?? {}) as { person?: unknown; messages?: unknown };
+    const row = (raw.person ?? {}) as Record<string, unknown>;
+    const words = (value: unknown, max: number) =>
+      (Array.isArray(value) ? value : [])
+        .filter((entry): entry is string => typeof entry === "string")
+        .slice(0, max)
+        .map((entry) => entry.slice(0, 60));
+    const person: NeighbourCard = {
+      name: typeof row.name === "string" ? row.name.slice(0, 60) : "",
+      role: typeof row.role === "string" ? row.role.slice(0, 80) : "",
+      area: typeof row.area === "string" ? row.area.slice(0, 60) : "",
+      walkMins: typeof row.walkMins === "number" ? row.walkMins : 0,
+      skills: words(row.skills, 6),
+      services: words(row.services, 4),
+      resources: words(row.resources, 4),
+    };
+    const list = Array.isArray(raw.messages) ? raw.messages.slice(-8) : [];
+    const messages = list
+      .map((entry) => {
+        const m = (entry ?? {}) as Record<string, unknown>;
+        return {
+          from: m.from === "them" ? ("them" as const) : ("me" as const),
+          text: typeof m.text === "string" ? m.text.slice(0, 400) : "",
+        };
+      })
+      .filter((m) => m.text.trim().length > 0);
+    return { person, messages };
+  })
+  .handler(async ({ data }): Promise<{ ok: true; text: string } | { ok: false }> => {
+    const apiKey = process.env.GROQ_API_KEY;
+    if (!apiKey || data.person.name.length < 2 || data.messages.length === 0) return { ok: false };
+    if (!allowCall()) return { ok: false };
+
+    const person = data.person;
+    try {
+      const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+        method: "POST",
+        signal: AbortSignal.timeout(15_000),
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${apiKey}`,
+        },
+        body: JSON.stringify({
+          model: "openai/gpt-oss-120b",
+          temperature: 0.7,
+          max_tokens: 160,
+          messages: [
+            {
+              role: "system",
+              content: `You are ${person.name}, a neighbour in a local help network called Relay, replying in a chat.
+About you: ${person.role}. Skills: ${person.skills.join(", ") || "none listed"}. Offers: ${person.services.join(", ") || "none listed"}. Has: ${person.resources.join(", ") || "none listed"}. You live ${person.area || "nearby"}, about ${person.walkMins} minutes on foot from the person you are talking to.
+Write 1 or 2 short sentences, in the first person, warm and concrete, in the voice of a busy neighbour. Ask a clarifying question or offer a time to meet. Never invent prices, phone numbers or street addresses, never mention being an AI or a model, no emojis, plain text only.`,
+            },
+            ...data.messages.map((m) => ({ role: m.from === "me" ? "user" : "assistant", content: m.text })),
+          ],
+        }),
+      });
+      if (!response.ok) return { ok: false };
+      const body = (await response.json()) as { choices?: { message?: { content?: string } }[] };
+      const text = (body.choices?.[0]?.message?.content ?? "").trim();
+      if (!text) return { ok: false };
+      return { ok: true, text: text.slice(0, 500) };
+    } catch {
+      return { ok: false };
+    }
+  });
