@@ -142,7 +142,7 @@ function MatchPage() {
 
           <div className="mt-4 flex flex-wrap items-center gap-3">
             {status === "loading" ? (
-              <p className="text-sm text-forest">Relay is writing the reasons…</p>
+              <p className="text-sm text-text">Relay is writing the reasons…</p>
             ) : explanation ? null : (
               <Button tone="quiet" onClick={() => void askRelay(q)}>
                 Ask Relay to explain
@@ -203,7 +203,7 @@ function MatchPage() {
                 {places.map((place) => (
                   <li key={place.id} className="slab flex items-center justify-between gap-3 p-4">
                     <div className="min-w-0">
-                      <p className="text-xs font-bold uppercase text-forest">{place.kind}</p>
+                      <p className="text-xs font-bold uppercase text-text">{place.kind}</p>
                       <p className="mt-1 truncate font-display text-xl">{place.name}</p>
                       <p className="text-sm font-bold">
                         {place.area} · {place.walkMins} min walk

@@ -37,7 +37,7 @@ function Landing() {
         <section className="border-b-thick border-ink bg-ink text-paper">
           <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 md:grid-cols-[1.05fr_0.95fr] md:items-center md:px-8 md:py-20">
             <div>
-              <p className="inline-block rounded-full border-thick border-paper bg-moss px-3 py-1 text-xs font-bold uppercase text-ink shadow-[3px_3px_0_#fff]">
+              <p className="inline-block rounded-full border-thick border-paper bg-moss px-3 py-1 text-xs font-bold uppercase text-text shadow-[3px_3px_0_#fff]">
                 A neighbourhood network
               </p>
               <h1 className="mt-6 max-w-xl text-6xl md:text-8xl">
@@ -49,7 +49,7 @@ function Landing() {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   to="/discover"
-                  className="press inline-flex min-h-12 items-center gap-2 rounded-[12px] border-thick border-paper bg-moss px-5 font-bold text-ink shadow-[4px_4px_0_#fff]"
+                  className="press inline-flex min-h-12 items-center gap-2 rounded-[12px] border-thick border-paper bg-moss px-5 font-bold text-text shadow-[4px_4px_0_#fff]"
                 >
                   Open Relay <ArrowRight className="size-4" aria-hidden="true" />
                 </Link>
@@ -62,7 +62,7 @@ function Landing() {
               </div>
             </div>
 
-            <aside ref={panel} className="slab bg-paper p-4 text-ink" aria-live="polite">
+            <aside ref={panel} className="slab bg-paper p-4 text-text" aria-live="polite">
               <p className="inline-block rounded-full border-thick bg-moss px-3 py-1 text-xs font-bold uppercase shadow-hard-sm">
                 Try it live · no sign-up
               </p>
@@ -167,7 +167,7 @@ function Landing() {
               ["collab", "Two or more people making something together.", "bg-[#c2185b] text-paper"],
             ].map(([kind, body, tone]) => (
               <li key={kind} className={`rounded-[22px] border-thick p-5 shadow-hard ${tone}`}>
-                <p className="inline-block rounded-full border-thick bg-card px-3 py-1 text-xs font-bold uppercase text-ink shadow-hard-sm">
+                <p className="inline-block rounded-full border-thick bg-card px-3 py-1 text-xs font-bold uppercase text-text shadow-hard-sm">
                   {POST_KIND_LABEL[kind as keyof typeof POST_KIND_LABEL]}
                 </p>
                 <p className="mt-4 text-sm font-medium">{body}</p>
@@ -224,7 +224,7 @@ function Landing() {
             <h2 className="max-w-xl text-4xl md:text-6xl">Some things are better with more than one neighbour.</h2>
             <Link
               to="/discover"
-              className="press inline-flex min-h-12 items-center border-[3px] border-paper bg-moss px-5 font-bold text-ink shadow-[4px_4px_0_#fff]"
+              className="press inline-flex min-h-12 items-center border-[3px] border-paper bg-moss px-5 font-bold text-text shadow-[4px_4px_0_#fff]"
             >
               Open Relay
             </Link>

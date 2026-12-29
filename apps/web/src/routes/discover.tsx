@@ -86,7 +86,7 @@ function Discover() {
       </section>
 
       <section className="mt-12 border-thick bg-ink px-5 py-8 text-paper shadow-[8px_8px_0_#ff3b81] md:px-8">
-        <p className="inline-block rounded-full border-thick bg-moss px-3 py-1 text-xs font-bold text-ink uppercase shadow-hard-sm">
+        <p className="inline-block rounded-full border-thick bg-moss px-3 py-1 text-xs font-bold text-text uppercase shadow-hard-sm">
           One plan, several neighbours
         </p>
         <h2 className="mt-4 max-w-xl text-4xl md:text-5xl">A dinner is better with a few neighbours.</h2>
@@ -95,7 +95,7 @@ function Discover() {
           {dinner.members.map((member) => (
             <li
               key={member.person.id}
-              className="rounded-[16px] border-thick bg-paper px-4 py-4 text-ink shadow-[4px_4px_0_#ffd700]"
+              className="rounded-[16px] border-thick bg-paper px-4 py-4 text-text shadow-[4px_4px_0_#ffd700]"
             >
               <p className="text-xs font-bold uppercase">{member.facet}</p>
               <p className="mt-2 font-display text-2xl">{member.person.name}</p>

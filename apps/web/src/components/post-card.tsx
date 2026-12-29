@@ -31,7 +31,7 @@ export function PostCard({ post }: { post: CommunityPost }) {
       <p className="mt-2 text-sm leading-relaxed">{post.body}</p>
       <p className="mt-4 text-sm text-muted">
         {author ? (
-          <Link to="/person/$personId" params={{ personId: author.id }} search={{ q: "" }} className="text-ink">
+          <Link to="/person/$personId" params={{ personId: author.id }} search={{ q: "" }} className="text-text">
             {authorName}
           </Link>
         ) : (

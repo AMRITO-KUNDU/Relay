@@ -110,7 +110,7 @@ function SiteFooter() {
 
 export function PublicShell({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-dvh bg-paper text-ink">
+    <div className="min-h-dvh bg-paper text-text">
       <SiteHeader />
       <main>{children}</main>
       <SiteFooter />
@@ -127,7 +127,7 @@ export function CtaBand({ title, body, to, label }: { title: string; body: strin
           <h2 className="font-display text-3xl md:text-4xl">{title}</h2>
           <p className="mt-2 max-w-xl text-sm text-paper/80">{body}</p>
         </div>
-        <Link to={to} className="chunky inline-flex min-h-12 items-center gap-2 border-thick border-paper bg-moss px-5 font-bold text-ink shadow-hard">
+        <Link to={to} className="chunky inline-flex min-h-12 items-center gap-2 border-thick border-paper bg-moss px-5 font-bold text-text shadow-hard">
           {label} <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
       </div>

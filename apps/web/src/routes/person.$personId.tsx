@@ -50,7 +50,7 @@ function PersonPage() {
         <Monogram name={person.name} id={person.id} size="lg" />
         <div>
           <h1 className="text-5xl md:text-6xl">{person.name}</h1>
-          <p className="mt-2 font-bold text-forest">{person.role}</p>
+          <p className="mt-2 font-bold text-text">{person.role}</p>
           <p className="text-sm text-muted">
             Around {person.area} · {person.walkMins} min walk
           </p>
@@ -67,7 +67,7 @@ function PersonPage() {
       {why && q ? (
         <aside className="mt-6 max-w-2xl border-thick bg-moss px-5 py-5 shadow-hard-lg">
           <p className="text-xs font-bold uppercase">Why this match</p>
-          <p className="mt-2 text-sm leading-relaxed text-ink">{why}</p>
+          <p className="mt-2 text-sm leading-relaxed text-text">{why}</p>
         </aside>
       ) : null}
 

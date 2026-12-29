@@ -11,8 +11,8 @@ function errorMessage(error: unknown): string {
 
 export function AppErrorComponent({ error }: ErrorComponentProps) {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-3 bg-paper px-6 text-center text-ink">
-      <span className="text-forest" aria-hidden="true">
+    <main className="flex min-h-screen flex-col items-center justify-center gap-3 bg-paper px-6 text-center text-text">
+      <span className="text-text" aria-hidden="true">
         <TriangleAlert className="size-10" strokeWidth={1.75} />
       </span>
       <h1 className="font-display text-2xl">Something went wrong</h1>

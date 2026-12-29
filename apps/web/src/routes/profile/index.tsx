@@ -108,7 +108,7 @@ function YouPage() {
               <ul className="mt-3 grid gap-3">
                 {posts.map((post) => (
                   <li key={post.id} className="slab p-5">
-                    <p className="text-xs font-bold uppercase text-forest">{POST_KIND_LABEL[post.kind]}</p>
+                    <p className="text-xs font-bold uppercase text-text">{POST_KIND_LABEL[post.kind]}</p>
                     <h3 className="mt-2 text-2xl">{post.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed">{post.body}</p>
                     <p className="mt-3 text-sm text-muted">
@@ -186,7 +186,7 @@ function YouPage() {
         onClick={() => requestCompose()}
         aria-label="Create content"
         title="Create content"
-        className="press fixed right-5 bottom-24 z-30 inline-flex size-14 items-center justify-center rounded-full border-thick bg-moss text-ink shadow-hard md:right-8 md:bottom-8"
+        className="press fixed right-5 bottom-24 z-30 inline-flex size-14 items-center justify-center rounded-full border-thick bg-moss text-text shadow-hard md:right-8 md:bottom-8"
       >
         <Plus className="size-7" strokeWidth={3} aria-hidden="true" />
       </Link>

@@ -25,7 +25,7 @@ export function ConnectionActions({ personId }: { personId: string }) {
   if (status === "incoming") {
     return (
       <div className="space-y-3">
-        {note ? <p className="text-sm leading-relaxed text-ink">{note}</p> : null}
+        {note ? <p className="text-sm leading-relaxed text-text">{note}</p> : null}
         <div className="flex flex-wrap gap-2">
           <Button onClick={() => acceptConnection(personId)}>Accept</Button>
           <Button tone="line" onClick={() => declineConnection(personId)}>
@@ -40,7 +40,7 @@ export function ConnectionActions({ personId }: { personId: string }) {
     return (
       <div className="space-y-3">
         <p className="text-sm text-muted">Request sent</p>
-        {note ? <p className="text-sm leading-relaxed text-ink">“{note}”</p> : null}
+        {note ? <p className="text-sm leading-relaxed text-text">“{note}”</p> : null}
         <div className="flex flex-wrap gap-2">
           <Button
             tone="quiet"

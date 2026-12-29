@@ -7,10 +7,10 @@ const buttonStyles = cva(
   {
     variants: {
       tone: {
-        solid: "bg-moss text-ink",
-        quiet: "bg-moss text-ink",
-        ghost: "bg-card text-ink shadow-none",
-        line: "bg-card text-ink",
+        solid: "bg-moss text-text",
+        quiet: "bg-moss text-text",
+        ghost: "bg-card text-text shadow-none",
+        line: "bg-card text-text",
       },
     },
     defaultVariants: { tone: "solid" },

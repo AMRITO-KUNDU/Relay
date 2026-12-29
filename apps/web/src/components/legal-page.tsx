@@ -62,7 +62,7 @@ export function LegalPage({
             {sections.map((section, index) => (
               <section key={section.id} id={section.id} className="scroll-mt-24">
                 <h2 className="text-3xl md:text-4xl">
-                  <span className="text-forest">{String(index + 1).padStart(2, "0")}</span> {section.heading}
+                  <span className="text-text">{String(index + 1).padStart(2, "0")}</span> {section.heading}
                 </h2>
                 <div className="mt-4 grid gap-3 text-[15px] leading-relaxed md:text-base">{section.body}</div>
               </section>

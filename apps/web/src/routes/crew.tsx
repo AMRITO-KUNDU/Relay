@@ -80,7 +80,7 @@ function CrewPage() {
         <>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             {status === "loading" ? (
-              <p className="text-sm text-forest">Shaping the crew…</p>
+              <p className="text-sm text-text">Shaping the crew…</p>
             ) : explanation ? null : (
               <Button tone="quiet" onClick={() => void askRelay(q)}>
                 Ask Relay to shape the crew
@@ -99,7 +99,7 @@ function CrewPage() {
                   <div className="flex items-start gap-4">
                     <Monogram name={member.person.name} id={member.person.id} size="lg" />
                     <div className="min-w-0">
-                      <p className="text-xs text-forest">
+                      <p className="text-xs text-text">
                         {index + 1} · {member.facet}
                       </p>
                       <h2 className="font-display text-2xl">{member.person.name}</h2>

@@ -26,7 +26,7 @@ export function AppShell({ children, fill = false }: { children: ReactNode; fill
   const me = useRelay((state) => state.me);
 
   return (
-    <div className={fill ? "flex h-dvh flex-col overflow-hidden bg-paper text-ink" : "min-h-dvh bg-paper text-ink"}>
+    <div className={fill ? "flex h-dvh flex-col overflow-hidden bg-paper text-text" : "min-h-dvh bg-paper text-text"}>
       <aside className="fixed inset-y-0 left-0 z-20 hidden w-60 flex-col border-r-thick border-ink bg-card px-4 py-5 md:flex">
         <Link to="/discover" aria-label="Relay home">
           <Wordmark />
@@ -42,7 +42,7 @@ export function AppShell({ children, fill = false }: { children: ReactNode; fill
                 className={cn(
                   "flex min-h-11 items-center gap-3 border-thick px-3 text-sm font-bold",
                   active
-                    ? "border-ink bg-moss text-ink shadow-hard-sm"
+                    ? "border-ink bg-moss text-text shadow-hard-sm"
                     : "border-transparent hover:border-ink hover:bg-card",
                 )}
               >
@@ -96,7 +96,7 @@ export function AppShell({ children, fill = false }: { children: ReactNode; fill
                   aria-label={item.label}
                   className={cn(
                     "flex min-h-14 flex-col items-center justify-center gap-1 text-[11px] font-bold",
-                    active ? "bg-moss text-ink" : "text-ink",
+                    active ? "bg-moss text-text" : "text-text",
                   )}
                 >
                   <span className="relative">

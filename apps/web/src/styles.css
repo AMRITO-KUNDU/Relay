@@ -14,6 +14,7 @@
   --color-paper-deep: #ffd700;
   --color-card: #ffffff;
   --color-ink: #3a0fd0;
+  --color-text: #111111;
   --color-muted: #3a3a3a;
   --color-line: #3a0fd0;
   /* Scoop's accents: grape for text and primary, yolk for actions, cyan for bands */
@@ -72,7 +73,7 @@
 
   body {
     background: var(--color-paper);
-    color: var(--color-ink);
+    color: var(--color-text);
     font-family: var(--font-sans);
     line-height: 1.45;
     overflow-x: hidden;
@@ -138,7 +139,7 @@
     padding: 0.7rem 0.9rem;
     font-size: 1rem;
     line-height: 1.4;
-    color: var(--color-ink);
+    color: var(--color-text);
   }
 
   .field:focus {
@@ -163,14 +164,14 @@
     padding: 0.2rem 0.8rem;
     font-size: 0.875rem;
     font-weight: 700;
-    color: var(--color-ink);
+    color: var(--color-text);
     box-shadow: 3px 3px 0 var(--color-ink);
     text-align: left;
   }
 
   .chip-on {
     background: #ffd700;
-    color: var(--color-ink);
+    color: var(--color-text);
     box-shadow: 3px 3px 0 var(--color-ink);
   }
 
@@ -182,7 +183,7 @@
     padding: 0.15rem 0.6rem;
     font-size: 0.75rem;
     font-weight: 700;
-    color: var(--color-ink);
+    color: var(--color-text);
   }
 
   .dock {
