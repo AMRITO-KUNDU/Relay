@@ -85,7 +85,7 @@ function Discover() {
         </div>
       </section>
 
-      <section className="mt-12 border-thick bg-ink px-5 py-8 text-paper shadow-[8px_8px_0_#ff3b81] md:px-8">
+      <section className="mt-12 border-thick bg-band px-5 py-8 text-paper shadow-[8px_8px_0_#ff3b81] md:px-8">
         <p className="inline-block rounded-full border-thick bg-moss px-3 py-1 text-xs font-bold text-text uppercase shadow-hard-sm">
           One plan, several neighbours
         </p>

@@ -34,7 +34,7 @@ function Landing() {
         {/* The marketing hero. Deliberately not the app's layout: an ink band,
             a headline and a call to action, with the demo tucked in a card —
             the app itself is cream, sidebar and cards. */}
-        <section className="border-b-thick border-ink bg-ink text-paper">
+        <section className="border-b-thick border-ink bg-band text-paper">
           <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 md:grid-cols-[1.05fr_0.95fr] md:items-center md:px-8 md:py-20">
             <div>
               <p className="inline-block rounded-full border-thick border-paper bg-moss px-3 py-1 text-xs font-bold uppercase text-text shadow-[3px_3px_0_#fff]">
@@ -219,7 +219,7 @@ function Landing() {
             ))}
           </div>
         </section>
-        <section className="border-t-thick bg-ink text-paper">
+        <section className="border-t-thick bg-band text-paper">
           <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-6 px-4 py-14 md:flex-row md:items-end md:justify-between md:px-8">
             <h2 className="max-w-xl text-4xl md:text-6xl">Some things are better with more than one neighbour.</h2>
             <Link

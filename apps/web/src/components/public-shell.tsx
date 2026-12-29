@@ -121,7 +121,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
 /** The closing band every marketing page ends on. */
 export function CtaBand({ title, body, to, label }: { title: string; body: string; to: "/discover"; label: string }) {
   return (
-    <section className="border-t-thick border-ink bg-ink px-4 py-12 text-paper">
+    <section className="border-t-thick border-ink bg-band px-4 py-12 text-paper">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="font-display text-3xl md:text-4xl">{title}</h2>
