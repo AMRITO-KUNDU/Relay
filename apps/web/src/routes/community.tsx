@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { AppShell } from "@/components/app-shell";
 import { ConnectionList } from "@/components/connection-list";
 import { PostCard } from "@/components/post-card";
+import { LocationChip } from "@/components/location-chip";
+import { nearbyBoard, type RealPlace } from "@/lib/server/places";
 import { COMMUNITY, POST_KIND_LABEL } from "@/lib/community";
 import { neighbourById } from "@/lib/people";
 import { useRelay } from "@/lib/store";
@@ -26,6 +28,37 @@ function CommunityPage() {
   const [kind, setKind] = useState<PostKind>("request");
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
+
+  const place = useRelay((state) => state.place);
+  const [around, setAround] = useState<RealPlace[] | null>(null);
+  const [aroundState, setAroundState] = useState<"idle" | "loading" | "error" | "ready">("idle");
+
+  useEffect(() => {
+    if (!place) {
+      setAround(null);
+      setAroundState("idle");
+      return;
+    }
+    let alive = true;
+    setAroundState("loading");
+    setAround(null);
+    nearbyBoard({ data: { lat: place.lat, lon: place.lon } })
+      .then((result) => {
+        if (!alive) return;
+        if (result.ok) {
+          setAround(result.places);
+          setAroundState("ready");
+        } else {
+          setAroundState("error");
+        }
+      })
+      .catch(() => {
+        if (alive) setAroundState("error");
+      });
+    return () => {
+      alive = false;
+    };
+  }, [place]);
 
   const posts = [...mine, ...COMMUNITY];
 
@@ -131,6 +164,49 @@ function CommunityPage() {
           <Plus className="size-7" strokeWidth={3} aria-hidden="true" />
         )}
       </button>
+
+      <section className="mt-12">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-3xl">Around you</h2>
+          <span className="border-thick rounded-full bg-sky px-3 py-1 text-xs font-bold uppercase shadow-hard-sm">
+            OpenStreetMap
+          </span>
+        </div>
+        <p className="mt-1 max-w-2xl text-sm text-muted">
+          Real places near you — the rest of the neighbourhood beyond the board.
+        </p>
+        {!place ? <LocationChip className="mt-3" /> : null}
+        {aroundState === "loading" ? <p className="mt-4 text-sm font-bold">Looking around the map…</p> : null}
+        {aroundState === "error" ? (
+          <p className="mt-4 text-sm font-bold">The map service is out of reach right now.</p>
+        ) : null}
+        {aroundState === "ready" && around && around.length === 0 ? (
+          <p className="mt-4 text-sm font-bold">Nothing is listed around here on the map yet.</p>
+        ) : null}
+        {around && around.length > 0 ? (
+          <ul className="mt-4 grid gap-3 md:grid-cols-2">
+            {around.map((spot) => (
+              <li key={spot.id} className="slab flex items-center justify-between gap-3 p-4">
+                <div className="min-w-0">
+                  <p className="text-xs font-bold uppercase text-text">{spot.kind}</p>
+                  <p className="mt-1 truncate font-display text-xl">{spot.name}</p>
+                  <p className="text-sm font-bold">
+                    {spot.area} · {spot.walkMins} min walk
+                  </p>
+                </div>
+                <a
+                  href={spot.osmUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="press inline-flex min-h-11 shrink-0 items-center rounded-[12px] border-thick bg-card px-4 text-sm font-bold shadow-hard-sm"
+                >
+                  Map
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </section>
 
       {requestsOpen ? (
         <div

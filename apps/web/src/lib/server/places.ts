@@ -36,6 +36,11 @@ const KIND_LABEL: Record<string, string> = {
   florist: "Florist",
   garden_centre: "Garden centre",
   pharmacy: "Pharmacy",
+  clinic: "Clinic",
+  community_centre: "Community centre",
+  park: "Park",
+  fitness_centre: "Gym",
+  sports_centre: "Sports centre",
 };
 
 type Rule = { match: RegExp; label: string; tags: string[] };
@@ -190,6 +195,97 @@ export const nearbyPlaces = createServerFn({ method: "POST" })
       places.sort((a, b) => a.metres - b.metres);
       const value: PlacesResult = { ok: true, places: places.slice(0, 6), label };
       cache.set(cacheKey, { at: Date.now(), value });
+      return value;
+    } catch {
+      return { ok: false, error: "The map service is out of reach right now." };
+    }
+  });
+
+/** A mixed slice of the neighbourhood: what the map has near you, whatever it is. */
+const BOARD_TAGS = [
+  'nwr["amenity"~"library|community_centre|cafe|pharmacy|clinic"]',
+  'nwr["leisure"~"park|fitness_centre|sports_centre"]',
+  'nwr["shop"~"tailor|electronics|books|grocery|clothes"]',
+];
+const BOARD_RADIUS_M = 1500;
+
+const boardCache = new Map<string, { at: number; value: PlacesResult }>();
+
+export const nearbyBoard = createServerFn({ method: "POST" })
+  .validator((input: unknown) => {
+    const raw = (input ?? {}) as { lat?: unknown; lon?: unknown };
+    const lat = typeof raw.lat === "number" ? raw.lat : Number(raw.lat);
+    const lon = typeof raw.lon === "number" ? raw.lon : Number(raw.lon);
+    const hasPosition = Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180;
+    return { lat: hasPosition ? lat : null, lon: hasPosition ? lon : null };
+  })
+  .handler(async ({ data }): Promise<PlacesResult> => {
+    if (data.lat === null || data.lon === null) {
+      return { ok: false, error: "Turn on your location to see what is around you." };
+    }
+
+    const cacheKey = `${data.lat.toFixed(2)},${data.lon.toFixed(2)}`;
+    const cached = boardCache.get(cacheKey);
+    if (cached && Date.now() - cached.at < CACHE_MS) return cached.value;
+
+    const body = BOARD_TAGS.map((tag) => `${tag}(around:${BOARD_RADIUS_M},${data.lat},${data.lon});`).join("");
+    const ql = `[out:json][timeout:20];(${body});out center 60;`;
+
+    try {
+      const response = await fetch("https://overpass-api.de/api/interpreter", {
+        method: "POST",
+        signal: AbortSignal.timeout(18_000),
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          "User-Agent": "Relay neighbourhood network (https://relay-kappa-jet.vercel.app)",
+        },
+        body: new URLSearchParams({ data: ql }).toString(),
+      });
+      if (!response.ok) return { ok: false, error: "The map service did not answer just now." };
+
+      const json = (await response.json()) as { elements?: OverpassElement[] };
+      const seen = new Set<string>();
+      const all: RealPlace[] = [];
+
+      for (const element of json.elements ?? []) {
+        const tagsIn = element.tags ?? {};
+        const name = (tagsIn.name ?? "").trim();
+        if (!name) continue;
+        const lat = element.lat ?? element.center?.lat;
+        const lon = element.lon ?? element.center?.lon;
+        if (typeof lat !== "number" || typeof lon !== "number") continue;
+
+        const key = name.toLowerCase();
+        if (seen.has(key)) continue;
+        seen.add(key);
+
+        const kindKey = tagsIn.shop ?? tagsIn.amenity ?? tagsIn.leisure ?? "";
+        const metres = Math.round(metresBetween(data.lat, data.lon, lat, lon));
+        all.push({
+          id: `${element.type}/${element.id}`,
+          name: name.slice(0, 80),
+          kind: KIND_LABEL[kindKey] ?? "Place",
+          area: (tagsIn["addr:street"] ?? tagsIn["addr:suburb"] ?? "Nearby").slice(0, 60),
+          metres,
+          walkMins: Math.max(1, Math.round(metres / 80)),
+          osmUrl: `https://www.openstreetmap.org/${element.type}/${element.id}`,
+        });
+      }
+
+      all.sort((a, b) => a.metres - b.metres);
+      // a spread rather than ten chemists: at most two of each kind, ten in all
+      const perKind = new Map<string, number>();
+      const places: RealPlace[] = [];
+      for (const place of all) {
+        const used = perKind.get(place.kind) ?? 0;
+        if (used >= 2) continue;
+        perKind.set(place.kind, used + 1);
+        places.push(place);
+        if (places.length >= 10) break;
+      }
+
+      const value: PlacesResult = { ok: true, places, label: "Around you" };
+      boardCache.set(cacheKey, { at: Date.now(), value });
       return value;
     } catch {
       return { ok: false, error: "The map service is out of reach right now." };
