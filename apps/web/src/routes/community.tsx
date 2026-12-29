@@ -6,6 +6,7 @@ import { AppShell } from "@/components/app-shell";
 import { ConnectionList } from "@/components/connection-list";
 import { PostCard } from "@/components/post-card";
 import { COMMUNITY, POST_KIND_LABEL } from "@/lib/community";
+import { detectKind } from "@/lib/kind";
 import { neighbourById } from "@/lib/people";
 import { useRelay } from "@/lib/store";
 import type { PostKind } from "@/lib/types";
@@ -24,10 +25,18 @@ function CommunityPage() {
   const [requestsOpen, setRequestsOpen] = useState(false);
   const [open, setOpen] = useState(false);
   const [kind, setKind] = useState<PostKind>("request");
+  const [kindTouched, setKindTouched] = useState(false);
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
 
   const posts = [...mine, ...COMMUNITY];
+
+  const detected = detectKind(`${title} ${body}`);
+
+  useEffect(() => {
+    if (kindTouched || !detected) return;
+    setKind(detected);
+  }, [detected, kindTouched]);
 
   useEffect(() => {
     if (!pendingCompose) return;
@@ -64,6 +73,8 @@ function CommunityPage() {
             addPost({ kind, title, body });
             setTitle("");
             setBody("");
+            setKind("request");
+            setKindTouched(false);
             setOpen(false);
           }}
         >
@@ -75,12 +86,20 @@ function CommunityPage() {
                 type="button"
                 aria-pressed={kind === item}
                 className={kind === item ? "chip chip-on press" : "chip press"}
-                onClick={() => setKind(item)}
+                onClick={() => {
+                  setKind(item);
+                  setKindTouched(true);
+                }}
               >
                 {POST_KIND_LABEL[item]}
               </button>
             ))}
           </div>
+          <p className="mt-2 text-xs font-bold text-muted">
+            {detected && !kindTouched
+              ? `Relay reads that as a ${POST_KIND_LABEL[detected]} — tap another to change it.`
+              : "Write the note and Relay will pick the kind."}
+          </p>
           <label htmlFor="post-title" className="mt-4 block text-sm font-bold">
             Title
           </label>
