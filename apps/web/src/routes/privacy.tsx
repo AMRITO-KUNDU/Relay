@@ -84,10 +84,6 @@ function PrivacyPage() {
                 shared — not your sentence, not anything else about you.
               </p>
               <p>
-                Local asks OpenStreetMap for the notes people have left on the map around the same coordinates, and
-                shows the newest few with a link to each. Nothing about you is sent with that request either.
-              </p>
-              <p>
                 If the site is not configured with a model key, the button simply falls back to the on-device
                 explanation and nothing is sent anywhere. The explanation is shown to you once; we do not store it on
                 a server.

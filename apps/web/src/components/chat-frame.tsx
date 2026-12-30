@@ -28,6 +28,7 @@ export function ChatFrame({ activeId, children }: { activeId?: string; children?
   const threads = useRelay((state) => state.threads);
   const hydrated = useRelay((state) => state.hydrated);
   const typing = useRelay((state) => state.typing);
+  const notes = useRelay((state) => state.notes);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<(typeof FILTERS)[number]["id"]>("all");
@@ -49,7 +50,20 @@ export function ChatFrame({ activeId, children }: { activeId?: string; children?
     .filter((row) => row.person !== undefined)
     .sort((a, b) => (b.last?.at ?? 0) - (a.last?.at ?? 0));
 
+  // requests that have not become a chat yet — they sit at the top of the list
+  const requests = Object.entries(connections)
+    .filter(([, status]) => status === "incoming" || status === "outgoing")
+    .map(([id, status]) => ({ id, status, person: neighbourById(id), note: notes[id] ?? "" }))
+    .filter((row) => row.person !== undefined);
+
   const needle = query.trim().toLowerCase();
+  const visibleRequests = requests.filter((row) => {
+    if (filter !== "all") return false;
+    if (!needle) return true;
+    const person = row.person!;
+    return person.name.toLowerCase().includes(needle) || row.note.toLowerCase().includes(needle);
+  });
+
   const visible = rows.filter((row) => {
     if (filter === "unread" && row.unread === 0) return false;
     if (!needle) return true;
@@ -130,9 +144,32 @@ export function ChatFrame({ activeId, children }: { activeId?: string; children?
           </div>
 
           <ul className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] content-start gap-3 overflow-y-auto px-4 pb-4 md:px-0 md:pr-1">
+            {visibleRequests.map((row) => {
+              const person = row.person!;
+              return (
+                <li key={row.id} className="min-w-0">
+                  <Link
+                    to="/person/$personId"
+                    params={{ personId: row.id }}
+                    className="press flex min-h-20 items-center gap-3 rounded-[22px] border-thick bg-card p-3 shadow-hard"
+                  >
+                    <Monogram name={person.name} id={person.id} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-lg font-bold">{person.name}</span>
+                      <span className="block truncate text-sm">
+                        {row.note || (row.status === "incoming" ? "wants to connect" : "waiting for a reply")}
+                      </span>
+                    </span>
+                    <span className="shrink-0 rounded-full border-thick bg-moss px-2 py-0.5 text-xs font-bold uppercase">
+                      {row.status === "incoming" ? "Request" : "Sent"}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
             {visible.length === 0 ? (
               <li className="slab p-5 text-sm font-bold">
-                {rows.length === 0
+                {rows.length === 0 && requests.length === 0
                   ? "No chats yet. Connect with someone and the conversation opens here."
                   : filter === "unread"
                     ? "Nothing unread — you are all caught up."
