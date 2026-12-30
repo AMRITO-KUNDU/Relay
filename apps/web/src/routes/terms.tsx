@@ -126,8 +126,8 @@ function TermsPage() {
           heading: "Governing law",
           body: (
             <p>
-              These terms are governed by the laws of India. Any dispute about them is subject to the exclusive
-              jurisdiction of the courts of Kolkata, West Bengal.
+              These terms are governed by the laws of the country in which Relay is operated, and any dispute about
+              them is subject to the exclusive jurisdiction of its courts.
             </p>
           ),
         },

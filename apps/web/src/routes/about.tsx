@@ -61,9 +61,9 @@ function AboutPage() {
           heading: "Who makes Relay",
           body: (
             <p>
-              Relay is made in Kolkata, India, by a small team. We started it because asking a neighbour for help
-              should be as easy as sending a message — and because the person who can fix your sleeve is usually
-              closer than you think.
+              Relay is made by a small team, for neighbourhoods anywhere. We started it because asking a neighbour
+              for help should be as easy as sending a message — and because the person who can fix your sleeve is
+              usually closer than you think.
             </p>
           ),
         },

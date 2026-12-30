@@ -11,7 +11,7 @@ function ContactPage() {
     <LegalPage
       eyebrow="Company"
       title="Contact"
-      intro="One address reaches the person who built Relay. Write in English or Bengali — whatever is easier."
+      intro="One address reaches the person who built Relay. Write in whatever language is easier."
       sections={[
         {
           id: "email",

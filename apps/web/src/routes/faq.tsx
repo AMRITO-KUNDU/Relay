@@ -100,7 +100,7 @@ function FaqPage() {
           heading: "Who built it?",
           body: (
             <p>
-              A small team in Kolkata, India. There is more on the{" "}
+              A small team, building for neighbourhoods anywhere. There is more on the{" "}
               <a className="font-bold underline underline-offset-4" href="/about">
                 About
               </a>{" "}
