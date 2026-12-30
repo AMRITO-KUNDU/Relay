@@ -14,6 +14,41 @@ function ChangelogPage() {
       intro="What changed in Relay, newest first."
       sections={[
         {
+          id: "30-dec",
+          heading: "30 December 2026",
+          body: (
+            <ul className="ml-5 list-disc gap-1">
+              <li>Neighbours answer in their own voice — a reply is written from their card, with a typing indicator.</li>
+              <li>Chats opens with requests too: Nisha waiting on you, Kabir’s note sent, Tara’s thread.</li>
+              <li>Writing a note on Local picks its kind — request, offer, activity or collaboration.</li>
+              <li>Local back to the board alone; the map notes came out.</li>
+            </ul>
+          ),
+        },
+        {
+          id: "29-dec",
+          heading: "29 December 2026",
+          body: (
+            <ul className="ml-5 list-disc gap-1">
+              <li>Real location: Use my location names your area and looks up real shops from OpenStreetMap.</li>
+              <li>Chats rebuilt as a chat list — search, unread counts, last message, unread badge.</li>
+              <li>The landing grew: features, five steps, what it costs, real places, four screens, more questions.</li>
+              <li>Text and borders go black; the violet stays in the bands, chips and pills.</li>
+            </ul>
+          ),
+        },
+        {
+          id: "28-dec",
+          heading: "28 December 2026",
+          body: (
+            <ul className="ml-5 list-disc gap-1">
+              <li>“Ask Relay to explain” runs on Groq.</li>
+              <li>The demo profile is anonymous and starts empty — no bio, skills or offers preset.</li>
+              <li>Local: the heading is back, the filter chips are gone, Create content is a floating +.</li>
+            </ul>
+          ),
+        },
+        {
           id: "25-dec",
           heading: "25 December 2026",
           body: (

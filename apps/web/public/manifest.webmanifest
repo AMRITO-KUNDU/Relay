@@ -1,0 +1,10 @@
+{
+  "name": "Relay",
+  "short_name": "Relay",
+  "description": "Describe a need. Relay introduces the neighbour who can actually help.",
+  "start_url": "/discover",
+  "display": "standalone",
+  "background_color": "#faf6f0",
+  "theme_color": "#faf6f0",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
