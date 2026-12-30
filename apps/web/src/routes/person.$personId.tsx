@@ -6,6 +6,7 @@ import { AppShell } from "@/components/app-shell";
 import { rankNeighbours } from "@/lib/match";
 import { neighbourById } from "@/lib/people";
 import { normQuery, useRelay } from "@/lib/store";
+import { PersonName } from "@/components/person-name";
 
 export const Route = createFileRoute("/person/$personId")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -49,7 +50,9 @@ function PersonPage() {
       <div className="mt-6 flex items-start gap-4">
         <Monogram name={person.name} id={person.id} size="lg" />
         <div>
-          <h1 className="text-5xl md:text-6xl">{person.name}</h1>
+          <h1 className="text-5xl md:text-6xl">
+            <PersonName name={person.name} shimmerClassName="h-10 w-64" />
+          </h1>
           <p className="mt-2 font-bold text-text">{person.role}</p>
           <p className="text-sm text-muted">
             Around {person.area} · {person.walkMins} min walk

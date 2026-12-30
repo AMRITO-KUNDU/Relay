@@ -199,3 +199,30 @@
     transform: none;
   }
 }
+
+/* Skeleton bars shown while the neighbours' names for this place are written. */
+@keyframes relay-shimmer {
+  0% {
+    background-position: 150% 0;
+  }
+  100% {
+    background-position: -50% 0;
+  }
+}
+
+.shimmer {
+  display: inline-block;
+  border: 2px solid var(--color-ink);
+  border-radius: 8px;
+  background: linear-gradient(90deg, #efe9df 30%, #ffffff 50%, #efe9df 70%);
+  background-size: 200% 100%;
+  animation: relay-shimmer 1.1s linear infinite;
+  vertical-align: middle;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer {
+    animation: none;
+    background: #efe9df;
+  }
+}

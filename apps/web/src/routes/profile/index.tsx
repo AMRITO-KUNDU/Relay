@@ -6,6 +6,7 @@ import { AppShell } from "@/components/app-shell";
 import { POST_KIND_LABEL } from "@/lib/community";
 import { neighbourById } from "@/lib/people";
 import { useRelay } from "@/lib/store";
+import { PersonName } from "@/components/person-name";
 
 export const Route = createFileRoute("/profile/")({ component: YouPage });
 
@@ -146,7 +147,7 @@ function YouPage() {
                     >
                       <Monogram name={person.name} id={person.id} size="sm" />
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-bold">{person.name}</span>
+                        <PersonName name={person.name} className="block truncate text-sm font-bold" />
                         <span className="block truncate text-xs">{person.role}</span>
                       </span>
                       <span className="text-xs font-bold uppercase">Message</span>

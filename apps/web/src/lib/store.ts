@@ -107,6 +107,12 @@ type RelayState = {
   localNames: Record<string, string> | null;
   localNamesFor: string | null;
   setLocalNames: (forPlace: string, map: Record<string, string> | null) => void;
+  /** The place whose names have been asked for — success or not, it is asked once. */
+  namesTriedFor: string | null;
+  setNamesTried: (forPlace: string) => void;
+  /** Bumped when new names land, so the screens redraw. */
+  namesVersion: number;
+  bumpNames: () => void;
 };
 
 const seedSlice = {
@@ -120,6 +126,8 @@ const seedSlice = {
   locationTried: false,
   localNames: null as Record<string, string> | null,
   localNamesFor: null as string | null,
+  namesTriedFor: null as string | null,
+  namesVersion: 0,
 };
 
 export const useRelay = create<RelayState>()(
@@ -137,6 +145,8 @@ export const useRelay = create<RelayState>()(
         set({ place, me: place ? { ...get().me, area: place.label } : get().me }),
       setLocationTried: (value) => set({ locationTried: value }),
       setLocalNames: (forPlace, map) => set({ localNamesFor: forPlace, localNames: map }),
+      setNamesTried: (forPlace) => set({ namesTriedFor: forPlace }),
+      bumpNames: () => set({ namesVersion: get().namesVersion + 1 }),
       requestConnection: (id, note) => {
         const current = get().connections[id];
         if (current === "connected" || current === "outgoing") return;
@@ -291,6 +301,7 @@ export const useRelay = create<RelayState>()(
         locationTried: state.locationTried,
         localNames: state.localNames,
         localNamesFor: state.localNamesFor,
+        namesTriedFor: state.namesTriedFor,
       }),
       merge: (persisted, current) => {
         const stored = (persisted ?? {}) as Partial<RelayState>;

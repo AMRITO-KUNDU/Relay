@@ -3,6 +3,7 @@ import { POST_KIND_LABEL } from "@/lib/community";
 import { neighbourById } from "@/lib/people";
 import { useRelay } from "@/lib/store";
 import type { CommunityPost, PostKind } from "@/lib/types";
+import { PersonName } from "@/components/person-name";
 
 const KIND_TONE: Record<PostKind, string> = {
   request: "bg-sky",
@@ -32,7 +33,7 @@ export function PostCard({ post }: { post: CommunityPost }) {
       <p className="mt-4 text-sm text-muted">
         {author ? (
           <Link to="/person/$personId" params={{ personId: author.id }} search={{ q: "" }} className="text-text">
-            {authorName}
+            <PersonName name={authorName} />
           </Link>
         ) : (
           authorName

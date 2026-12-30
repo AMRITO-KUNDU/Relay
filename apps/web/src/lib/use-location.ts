@@ -41,27 +41,48 @@ export function useLocalNames() {
   const hydrated = useRelay((state) => state.hydrated);
   const place = useRelay((state) => state.place);
   const localNamesFor = useRelay((state) => state.localNamesFor);
+  const namesTriedFor = useRelay((state) => state.namesTriedFor);
   const setLocalNames = useRelay((state) => state.setLocalNames);
+  const setNamesTried = useRelay((state) => state.setNamesTried);
+  const bumpNames = useRelay((state) => state.bumpNames);
 
   useEffect(() => {
     if (!hydrated || !place) return;
-    if (localNamesFor === place.label) return;
+    if (localNamesFor === place.label || namesTriedFor === place.label) return;
     let alive = true;
     void (async () => {
-      const result = await localNames({ data: { label: place.label, country: place.country ?? "" } });
-      if (!alive || !result.ok) return;
-      const map: Record<string, string> = {};
-      NEIGHBOURS.forEach((person, index) => {
-        const name = result.names[index];
-        if (name) map[person.id] = name;
-      });
-      setLocalNames(place.label, map);
-      applyNameOverrides(map);
-      // the roster is a plain array, so a reload is what redraws every screen with the new names
-      window.location.reload();
+      try {
+        const result = await localNames({ data: { label: place.label, country: place.country ?? "" } });
+        if (!alive) return;
+        if (result.ok) {
+          const map: Record<string, string> = {};
+          NEIGHBOURS.forEach((person, index) => {
+            const name = result.names[index];
+            if (name) map[person.id] = name;
+          });
+          setLocalNames(place.label, map);
+          applyNameOverrides(map);
+          bumpNames();
+        }
+      } finally {
+        if (alive) setNamesTried(place.label);
+      }
     })();
     return () => {
       alive = false;
     };
-  }, [hydrated, place, localNamesFor, setLocalNames]);
+  }, [hydrated, place, localNamesFor, namesTriedFor, setLocalNames, setNamesTried, bumpNames]);
+}
+
+/**
+ * True while the names for this place are still being written — the screens
+ * show a shimmer until they land. Cached names never shimmer again.
+ */
+export function useNamesLoading(): boolean {
+  const hydrated = useRelay((state) => state.hydrated);
+  const place = useRelay((state) => state.place);
+  const localNamesFor = useRelay((state) => state.localNamesFor);
+  const namesTriedFor = useRelay((state) => state.namesTriedFor);
+  if (!hydrated || !place) return false;
+  return localNamesFor !== place.label && namesTriedFor !== place.label;
 }

@@ -11,6 +11,7 @@ import { askRelay, openMatch } from "@/lib/run-search";
 import { nearbyPlaces, type RealPlace } from "@/lib/server/places";
 import { LocationChip } from "@/components/location-chip";
 import { normQuery, useRelay } from "@/lib/store";
+import { PersonName } from "@/components/person-name";
 
 export const Route = createFileRoute("/match")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -172,7 +173,7 @@ function MatchPage() {
                   >
                     <Monogram name={item.person.name} id={item.person.id} />
                     <span className="min-w-0">
-                      <span className="block font-display text-2xl">{item.person.name}</span>
+                      <PersonName name={item.person.name} className="block font-display text-2xl" shimmerClassName="h-7 w-44" />
                       <span className="block text-sm font-bold">
                         {item.person.role} · {item.person.walkMins} min
                       </span>
@@ -248,7 +249,9 @@ function MatchPage() {
                       className="press block border-thick bg-card px-4 py-4 shadow-hard"
                     >
                       <p className="text-xs font-bold uppercase">{member.facet}</p>
-                      <p className="mt-1 font-display text-2xl">{member.person.name}</p>
+                      <p className="mt-1 font-display text-2xl">
+                        <PersonName name={member.person.name} shimmerClassName="h-6 w-40" />
+                      </p>
                       <p className="text-sm font-bold">
                         {member.person.walkMins} min · {member.person.area}
                       </p>

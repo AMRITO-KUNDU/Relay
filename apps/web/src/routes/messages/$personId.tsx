@@ -8,6 +8,7 @@ import { Monogram } from "@/components/monogram";
 import { AppShell } from "@/components/app-shell";
 import { neighbourById } from "@/lib/people";
 import { useRelay } from "@/lib/store";
+import { PersonName } from "@/components/person-name";
 
 export const Route = createFileRoute("/messages/$personId")({ component: ThreadPage });
 
@@ -55,7 +56,9 @@ function ThreadPage() {
         </Link>
         <Monogram name={person.name} id={person.id} size="sm" />
         <div className="min-w-0 flex-1">
-          <h1 className="truncate font-display text-xl md:text-2xl">{person.name}</h1>
+          <h1 className="truncate font-display text-xl md:text-2xl">
+            <PersonName name={person.name} shimmerClassName="h-6 w-40" />
+          </h1>
           <p className="truncate text-xs font-bold">{person.role}</p>
         </div>
         <CallButton personId={person.id} compact />

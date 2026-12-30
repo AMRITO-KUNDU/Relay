@@ -5,6 +5,7 @@ import { CtaBand, PublicShell } from "@/components/public-shell";
 import { EXAMPLE_NEEDS, SearchComposer } from "@/components/search-composer";
 import { rankNeighbours, type RankedNeighbour } from "@/lib/match";
 import { POST_KIND_LABEL } from "@/lib/community";
+import { PersonName } from "@/components/person-name";
 
 export const Route = createFileRoute("/")({ component: Landing });
 
@@ -102,7 +103,9 @@ function Landing() {
                     {results.map((item) => (
                       <li key={item.person.id} className="border-thick rounded-[14px] bg-card px-3 py-2">
                         <div className="flex items-baseline justify-between gap-2">
-                          <p className="font-display text-lg leading-tight">{item.person.name}</p>
+                          <p className="font-display text-lg leading-tight">
+                            <PersonName name={item.person.name} shimmerClassName="h-5 w-32" />
+                          </p>
                           <p className="shrink-0 text-xs font-bold">{item.person.walkMins} min</p>
                         </div>
                         <p className="text-xs font-bold">{item.person.role}</p>

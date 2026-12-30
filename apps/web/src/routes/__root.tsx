@@ -1,7 +1,7 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import appCss from "../styles.css?url";
 import { useAutoLocation, useLocalNames } from "@/lib/use-location";
-import { useHydrateRelay } from "@/lib/store";
+import { useHydrateRelay, useRelay } from "@/lib/store";
 
 const APP_NAME = "Relay";
 
@@ -37,13 +37,15 @@ function RootDocument() {
   useHydrateRelay();
   useAutoLocation();
   useLocalNames();
+  // New names for the place remount the screen, so every name on it is fresh.
+  const namesVersion = useRelay((state) => state.namesVersion);
   return (
     <html lang="en" className="antialiased" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
       <body>
-        <Outlet />
+        <Outlet key={namesVersion} />
         <Scripts />
       </body>
     </html>

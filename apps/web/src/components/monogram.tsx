@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { useNamesLoading } from "@/lib/use-location";
 
 const FILLS = ["bg-moss", "bg-forest text-paper", "bg-sky", "bg-paper-deep", "bg-card"] as const;
 
@@ -22,6 +23,20 @@ export function Monogram({
   id: string;
   size?: "sm" | "md" | "lg";
 }) {
+  const loading = useNamesLoading();
+  if (loading) {
+    return (
+      <span
+        aria-hidden="true"
+        className={cn(
+          "shimmer shrink-0",
+          size === "sm" && "size-11",
+          size === "md" && "size-14",
+          size === "lg" && "size-20",
+        )}
+      />
+    );
+  }
   return (
     <span
       aria-hidden="true"

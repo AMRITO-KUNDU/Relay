@@ -5,6 +5,7 @@ import { buttonClass } from "@/components/ui/button";
 import { Monogram } from "@/components/monogram";
 import { neighbourById } from "@/lib/people";
 import { useRelay } from "@/lib/store";
+import { PersonName } from "@/components/person-name";
 
 export function CallButton({ personId, compact = false }: { personId: string; compact?: boolean }) {
   const [open, setOpen] = useState(false);
@@ -60,7 +61,9 @@ export function CallOverlay({ personId, onClose }: { personId: string; onClose: 
         <div className="mt-5 flex justify-center">
           <Monogram name={person.name} id={person.id} size="lg" />
         </div>
-        <h2 className="mt-4 text-4xl">{person.name}</h2>
+        <h2 className="mt-4 text-4xl">
+          <PersonName name={person.name} shimmerClassName="h-8 w-48" />
+        </h2>
         <p className="mt-2 text-sm font-bold">{phase === "ringing" ? "Ringing…" : muted ? "Muted" : "Connected"}</p>
         <div className="mt-6 flex justify-center gap-2">
           <button type="button" className={buttonClass({ tone: muted ? "quiet" : "line" })} onClick={() => setMuted((value) => !value)}>

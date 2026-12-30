@@ -8,6 +8,7 @@ import { assembleCrew } from "@/lib/match";
 import { neighbourById } from "@/lib/people";
 import { askRelay } from "@/lib/run-search";
 import { normQuery, useRelay } from "@/lib/store";
+import { PersonName } from "@/components/person-name";
 
 export const Route = createFileRoute("/crew")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -102,7 +103,9 @@ function CrewPage() {
                       <p className="text-xs text-text">
                         {index + 1} · {member.facet}
                       </p>
-                      <h2 className="font-display text-2xl">{member.person.name}</h2>
+                      <h2 className="font-display text-2xl">
+                        <PersonName name={member.person.name} shimmerClassName="h-6 w-40" />
+                      </h2>
                       <p className="text-sm text-muted">
                         {member.person.role} · {member.person.walkMins} min · {member.person.area}
                       </p>

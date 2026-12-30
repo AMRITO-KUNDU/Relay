@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import { Monogram } from "@/components/monogram";
 import type { Fit, Neighbour } from "@/lib/types";
+import { PersonName } from "@/components/person-name";
 
 const FIT_LABEL: Record<Fit, string> = {
   strong: "Strong match",
@@ -33,7 +34,9 @@ export function PersonCard({
         <Monogram name={person.name} id={person.id} size={featured ? "lg" : "md"} />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-            <h3 className="text-2xl text-text">{person.name}</h3>
+            <h3 className="text-2xl text-text">
+              <PersonName name={person.name} shimmerClassName="h-6 w-40" />
+            </h3>
             <p className="inline-flex items-center gap-1 text-sm font-bold">
               <MapPin className="size-3.5" aria-hidden="true" />
               {person.walkMins} min

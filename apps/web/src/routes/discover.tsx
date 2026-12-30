@@ -10,6 +10,7 @@ import { PostCard } from "@/components/post-card";
 import { AppShell } from "@/components/app-shell";
 import { buttonClass } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { PersonName } from "@/components/person-name";
 
 export const Route = createFileRoute("/discover")({ component: Discover });
 
@@ -102,7 +103,9 @@ function Discover() {
               className="rounded-[16px] border-thick bg-paper px-4 py-4 text-text shadow-[4px_4px_0_#ffd700]"
             >
               <p className="text-xs font-bold uppercase">{member.facet}</p>
-              <p className="mt-2 font-display text-2xl">{member.person.name}</p>
+              <p className="mt-2 font-display text-2xl">
+                <PersonName name={member.person.name} shimmerClassName="h-6 w-40" />
+              </p>
               <p className="mt-1 text-sm font-bold">{member.person.area}</p>
             </li>
           ))}

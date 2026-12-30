@@ -5,6 +5,7 @@ import { Monogram } from "@/components/monogram";
 import { neighbourById } from "@/lib/people";
 import { useRelay } from "@/lib/store";
 import type { ConnectionState } from "@/lib/types";
+import { PersonName } from "@/components/person-name";
 
 const TABS: { id: ConnectionState; label: string }[] = [
   { id: "incoming", label: "Incoming" },
@@ -74,7 +75,7 @@ export function ConnectionList() {
                       search={{ q: "" }}
                       className="font-display text-3xl"
                     >
-                      {person.name}
+                      <PersonName name={person.name} shimmerClassName="h-7 w-44" />
                     </Link>
                     <p className="text-sm font-bold">
                       {person.role} · {person.area}

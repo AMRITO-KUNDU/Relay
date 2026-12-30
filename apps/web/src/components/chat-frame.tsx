@@ -7,6 +7,7 @@ import { AppShell } from "@/components/app-shell";
 import { cn } from "@/lib/utils";
 import { neighbourById } from "@/lib/people";
 import { useRelay } from "@/lib/store";
+import { PersonName } from "@/components/person-name";
 
 function timeLabel(at: number, label?: string): string {
   if (label) return label;
@@ -155,7 +156,7 @@ export function ChatFrame({ activeId, children }: { activeId?: string; children?
                   >
                     <Monogram name={person.name} id={person.id} />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-lg font-bold">{person.name}</span>
+                      <PersonName name={person.name} className="block truncate text-lg font-bold" shimmerClassName="h-6 w-36" />
                       <span className="block truncate text-sm">
                         {row.note || (row.status === "incoming" ? "wants to connect" : "waiting for a reply")}
                       </span>
@@ -191,7 +192,7 @@ export function ChatFrame({ activeId, children }: { activeId?: string; children?
                   >
                     <Monogram name={person.name} id={person.id} />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-lg font-bold">{person.name}</span>
+                      <PersonName name={person.name} className="block truncate text-lg font-bold" shimmerClassName="h-6 w-36" />
                       <span className="block truncate text-sm">
                         {typing[row.id]
                           ? "typing…"
