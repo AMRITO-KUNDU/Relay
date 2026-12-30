@@ -242,7 +242,7 @@ function Landing() {
             </p>
             <ul className="mt-8 grid gap-4 md:grid-cols-3">
               {[
-                ["Your location, not a guess", "Tap Use my location and the browser asks first. Say no and the app still works — it just has no area."],
+                ["Your location, not a guess", "Relay asks your browser once on the first visit. Say no and it falls back to the city your timezone names."],
                 ["OpenStreetMap, live", "Every search asks OpenStreetMap for places near your coordinates that fit the words: tailors, repairs, bookshops, chemists."],
                 ["A map link, nothing more", "Each place opens on the map. Relay does not rank, call, book or rate anyone."],
               ].map(([title, body]) => (
@@ -286,7 +286,7 @@ function Landing() {
               ["What if nobody fits?", "Say it a different way, or ask for a smaller piece of the job. If the board has a note that is close, you can always open it and reply there."],
               ["Can I undo a connection?", "Yes. A request you sent can be withdrawn from the person’s page, and Reset on your profile puts everything back to the example data."],
               ["What happens to my data?", "It stays in this browser. Nothing is sent to us. The one exception is the optional “Ask Relay to explain” button, which sends your sentence and the shortlist to Groq — see the privacy policy."],
-              ["Does Relay need my location?", "Only if you want it. Tap Use my location and the browser asks first; say no and the app works without an area. It is used to name your area and to look up real places nearby."],
+              ["Does Relay need my location?", "It asks once, on the first visit, and your browser asks you. Say no and Relay estimates the city from your timezone instead. It is used to name your area and look up real places nearby."],
               ["Where do the real places come from?", "OpenStreetMap, through its Overpass API. Relay shows what the map has listed near you — it does not rank, book or contact them."],
               ["Who runs Relay?", "A small team. The About page has the rest, and the contact page reaches us."],
             ].map(([q, a]) => (

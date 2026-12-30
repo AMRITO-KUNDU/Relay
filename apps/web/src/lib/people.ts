@@ -1,4 +1,5 @@
 import type { Neighbour } from "@/lib/types";
+import { STORE_KEY } from "@/lib/storage-key";
 
 export const NEIGHBOURS: Neighbour[] = [
   {
@@ -205,4 +206,41 @@ export function neighbourById(id: string): Neighbour | undefined {
 
 export function firstName(name: string): string {
   return name.split(" ")[0] ?? name;
+}
+
+/** The names as written in this file, so an override can always be undone. */
+const ORIGINAL = NEIGHBOURS.map((person) => ({ id: person.id, name: person.name, bio: person.bio }));
+
+/**
+ * Swap the roster's names for ones that fit the place the person is in.
+ * The bio opens with the first name, so that word is swapped too.
+ */
+export function applyNameOverrides(map: Record<string, string> | null) {
+  for (const person of NEIGHBOURS) {
+    const original = ORIGINAL.find((entry) => entry.id === person.id);
+    if (!original) continue;
+    const next = map?.[person.id];
+    if (!next) {
+      person.name = original.name;
+      person.bio = original.bio;
+      continue;
+    }
+    const oldFirst = original.name.split(" ")[0] ?? "";
+    const newFirst = next.split(" ")[0] ?? next;
+    person.name = next;
+    person.bio = original.bio.startsWith(oldFirst)
+      ? `${newFirst}${original.bio.slice(oldFirst.length)}`
+      : original.bio;
+  }
+}
+
+// Names written for the person's own place are applied before the first paint.
+try {
+  if (typeof localStorage !== "undefined") {
+    const raw = localStorage.getItem(STORE_KEY);
+    const map = raw ? (JSON.parse(raw) as { state?: { localNames?: Record<string, string> | null } })?.state?.localNames : null;
+    if (map) applyNameOverrides(map);
+  }
+} catch {
+  // a corrupt store just means the original names
 }

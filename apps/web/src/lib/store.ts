@@ -6,6 +6,7 @@ import type { AiExplanation } from "@/lib/types";
 import { neighbourReply } from "@/lib/server/relay-ai";
 import { neighbourById } from "@/lib/people";
 import type { Place } from "@/lib/location";
+import { STORE_KEY } from "@/lib/storage-key";
 
 export const SEED_ME: MeProfile = {
   name: "Anonymous neighbour",
@@ -99,6 +100,13 @@ type RelayState = {
   /** The person's real position, once they allow it. */
   place: Place | null;
   setPlace: (place: Place | null) => void;
+  /** Whether the automatic location ask has already run this device. */
+  locationTried: boolean;
+  setLocationTried: (value: boolean) => void;
+  /** Neighbour names written for the place the person is in. */
+  localNames: Record<string, string> | null;
+  localNamesFor: string | null;
+  setLocalNames: (forPlace: string, map: Record<string, string> | null) => void;
 };
 
 const seedSlice = {
@@ -109,6 +117,9 @@ const seedSlice = {
   posts: [] as CommunityPost[],
   aiByQuery: {} as Record<string, AiExplanation>,
   place: null as Place | null,
+  locationTried: false,
+  localNames: null as Record<string, string> | null,
+  localNamesFor: null as string | null,
 };
 
 export const useRelay = create<RelayState>()(
@@ -124,6 +135,8 @@ export const useRelay = create<RelayState>()(
       updateMe: (patch) => set({ me: { ...get().me, ...patch } }),
       setPlace: (place) =>
         set({ place, me: place ? { ...get().me, area: place.label } : get().me }),
+      setLocationTried: (value) => set({ locationTried: value }),
+      setLocalNames: (forPlace, map) => set({ localNamesFor: forPlace, localNames: map }),
       requestConnection: (id, note) => {
         const current = get().connections[id];
         if (current === "connected" || current === "outgoing") return;
@@ -264,7 +277,7 @@ export const useRelay = create<RelayState>()(
         }),
     }),
     {
-      name: "relay-demo-v4",
+      name: STORE_KEY,
       skipHydration: true,
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({
@@ -275,6 +288,9 @@ export const useRelay = create<RelayState>()(
         posts: state.posts,
         aiByQuery: state.aiByQuery,
         place: state.place,
+        locationTried: state.locationTried,
+        localNames: state.localNames,
+        localNamesFor: state.localNamesFor,
       }),
       merge: (persisted, current) => {
         const stored = (persisted ?? {}) as Partial<RelayState>;

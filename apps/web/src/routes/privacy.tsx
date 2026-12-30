@@ -97,10 +97,11 @@ function PrivacyPage() {
           body: (
             <>
               <p>
-                Relay only asks for your position when you tap <strong>Use my location</strong>. Your browser asks
-                first; say no and nothing is shared — the app simply has no area. The coordinates you allow are kept
-                in this browser’s storage, used to name your area (OpenStreetMap’s Nominatim service) and to look up
-                nearby places (Overpass). They are not stored on a Relay server.
+                On your first visit Relay asks your browser for your position, and your browser asks you. Say no and
+                nothing is shared: Relay then falls back to the city your device’s timezone names and looks that up on
+                the map. The coordinates are kept in this browser’s storage, used to name your area (OpenStreetMap’s
+                Nominatim service), to look up nearby places (Overpass) and to write the neighbours’ names for your
+                part of the world (sent to Groq as a place name only). They are not stored on a Relay server.
               </p>
             </>
           ),

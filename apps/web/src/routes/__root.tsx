@@ -1,5 +1,7 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import appCss from "../styles.css?url";
+import { useAutoLocation, useLocalNames } from "@/lib/use-location";
+import { useHydrateRelay } from "@/lib/store";
 
 const APP_NAME = "Relay";
 
@@ -28,7 +30,14 @@ export const Route = createRootRoute({
       { rel: "apple-touch-icon", href: "/favicon.svg" },
     ],
   }),
-  component: () => (
+  component: RootDocument,
+});
+
+function RootDocument() {
+  useHydrateRelay();
+  useAutoLocation();
+  useLocalNames();
+  return (
     <html lang="en" className="antialiased" suppressHydrationWarning>
       <head>
         <HeadContent />
@@ -38,5 +47,5 @@ export const Route = createRootRoute({
         <Scripts />
       </body>
     </html>
-  ),
-});
+  );
+}

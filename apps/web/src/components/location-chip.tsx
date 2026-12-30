@@ -17,7 +17,7 @@ export function LocationChip({ className }: { className?: string }) {
     try {
       const position = await askForPosition();
       const geo = await reverseGeocode({ data: position });
-      setPlace({ ...position, label: geo.ok ? geo.label : "Your area" });
+      setPlace({ ...position, label: geo.ok ? geo.label : "Your area", country: geo.country });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not get your location.");
     } finally {

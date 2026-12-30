@@ -22,6 +22,8 @@ function ChangelogPage() {
               <li>Chats opens with requests too: Nisha waiting on you, Kabir’s note sent, Tara’s thread.</li>
               <li>Writing a note on Local picks its kind — request, offer, activity or collaboration.</li>
               <li>Local back to the board alone; the map notes came out.</li>
+              <li>Location is asked for automatically on the first visit — and if you say no, Relay names your city from your timezone.</li>
+              <li>Neighbour names are written for the place you are in: a neighbour in Lisbon is not called Ananya Sen.</li>
             </ul>
           ),
         },
