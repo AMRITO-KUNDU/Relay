@@ -24,6 +24,7 @@ function ChangelogPage() {
               <li>Local back to the board alone; the map notes came out.</li>
               <li>Location is asked for automatically on the first visit — and if you say no, Relay names your city from your timezone.</li>
               <li>Neighbour names are written for the place you are in: a neighbour in Lisbon is not called Ananya Sen.</li>
+              <li>Wording from the film: the search button reads Ask Relay, the composer’s Share nearby, the crew action Invite all three, and a live thread carries a Connected pill.</li>
             </ul>
           ),
         },

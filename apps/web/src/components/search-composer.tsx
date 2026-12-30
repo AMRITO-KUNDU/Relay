@@ -53,7 +53,7 @@ export function SearchComposer({
           autoComplete="off"
           className="w-full bg-transparent py-2 text-base font-medium text-text placeholder:text-text/50 focus:outline-none"
         />
-        <Button type="submit">Find</Button>
+        <Button type="submit">Ask Relay</Button>
       </div>
     </form>
   );

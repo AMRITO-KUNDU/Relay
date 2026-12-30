@@ -202,6 +202,9 @@ export function ChatFrame({ activeId, children }: { activeId?: string; children?
                       </span>
                     </span>
                     <span className="flex shrink-0 flex-col items-end gap-1.5 self-start pt-1">
+                      <span className="rounded-full border-thick bg-sky px-2 py-0.5 text-xs font-bold uppercase shadow-hard-sm">
+                        Connected
+                      </span>
                       {row.last && (hydrated || row.last.label) ? (
                         <span className="text-xs font-bold">{timeLabel(row.last.at, row.last.label)}</span>
                       ) : null}

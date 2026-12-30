@@ -140,7 +140,7 @@ function CrewPage() {
 
           {crew && crew.members.length >= 2 ? (
             <div className="mt-6">
-              <Button onClick={requestCrew}>Request the crew</Button>
+              <Button onClick={requestCrew}>Invite all three</Button>
             </div>
           ) : (
             <p className="mt-8 text-muted">Try a more concrete need — a torn shirt, a dinner, a dead laptop.</p>

@@ -122,7 +122,7 @@ function CommunityPage() {
             className="field mt-1 resize-none"
           />
           <Button type="submit" className="mt-4" disabled={!title.trim() || !body.trim()}>
-            Publish
+            Share nearby
           </Button>
         </form>
       ) : null}
